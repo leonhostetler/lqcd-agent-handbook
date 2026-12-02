@@ -1,9 +1,11 @@
 schema_version: 2
 name: horizon
-summary: TACC NSF LCCF system with Grace Blackwell GPU nodes and CPU-only Vera Vera nodes; in early access, and the live scheduler does not yet match this documented layout (see notes.md).
+summary: TACC NSF LCCF system with Grace Blackwell GPU nodes, each a whole GB200 NVL4 board, and CPU-only Vera Vera nodes; open to early users, and the Vera Vera nodes, the shared GPU queue and $WORK are not yet in service (see notes.md).
 public_login_hosts:
-  # Named by the operator; the guide does not yet publish a login host.
+  # The guide's round-robin name and the two hosts it lists.
+  - horizon.tacc.utexas.edu
   - login1.horizon.tacc.utexas.edu
+  - login2.horizon.tacc.utexas.edu
 scheduler:
   type: slurm
   # TACC's MPI wrapper; machines/horizon/notes.md owns how it launches. It is not the
@@ -40,44 +42,39 @@ filesystems:
     purpose: Node-local storage.
     path: /tmp
 site_policy:
-  access_phase: early access, limited to internal users; queue limits are subject to change without notice.
+  access_phase: open to early users (TACC notice of 2026-11-17); the guide defers Globus until full production (notice of 2026-11-30). Queue limits are subject to change without notice.
   scheduling:
     live_limits_command: qlimits
     ai_agent_workloads: TACC strongly recommends running them on compute nodes; every SU they consume is charged to the allocation.
     partition_limits:
-      gb:
+      gpu-shared:
         node_type: gpu-gb200
-        maximum_nodes_per_job: 128
+        # One to three GPUs of a shared node, requested with --gpus.
+        maximum_gpus_per_job: 3
         maximum_walltime_hours: 48
-      gb-dev:
+      gpu-dev:
         node_type: gpu-gb200
-        maximum_nodes_per_job: 16
+        maximum_nodes_per_job: 8
         maximum_walltime_hours: 2
-      gb-large:
+      gpu:
         node_type: gpu-gb200
-        maximum_nodes_per_job: 512
+        maximum_nodes_per_job: 64
         maximum_walltime_hours: 48
-      vv:
-        node_type: cpu-vv
+      gpu-large:
+        node_type: gpu-gb200
         maximum_nodes_per_job: 256
-        maximum_walltime_hours: 48
-      vv-dev:
-        node_type: cpu-vv
-        maximum_nodes_per_job: 32
-        maximum_walltime_hours: 2
-      vv-large:
-        node_type: cpu-vv
-        maximum_nodes_per_job: 1024
         maximum_walltime_hours: 48
   accounting:
     unit: node-hour (SU)
+    # A GB node is two Grace/Blackwell/Blackwell boards, and TACC charges one SU per board.
     charge_rate_per_node_hour:
-      gb: 1.0
-      gb-dev: 1.0
-      gb-large: 1.0
-      vv: 0.25
-      vv-dev: 0.25
-      vv-large: 0.25
+      gpu-dev: 2.0
+      gpu: 2.0
+      gpu-large: 2.0
+    charge_rate_per_gpu_hour:
+      gpu-shared: 0.5
+    # Every job is billed at least this many hours of wall clock per node.
+    minimum_charge_hours: 0.25
 build_environment:
   login:
     # Grace Grace nodes: neither Horizon compute node type.
@@ -103,11 +100,11 @@ build_environment:
     gpu_arch: sm_100
 node_types:
   gpu-gb200:
-    description: TACC's documented Grace Blackwell node, half of a GB200 NVL4 board. The early-access scheduler allocates a whole board instead; see notes.md.
+    description: TACC's Grace Blackwell node, one GB200 NVL4 platform with four GPUs and two Grace CPUs; the scheduler allocates the same unit.
     cpu:
       vendor: NVIDIA
       model: Grace
-      sockets: 1
+      sockets: 2
       cores_per_socket: 72
       hardware_threads_per_core: 1
     accelerator:
@@ -115,28 +112,29 @@ node_types:
       model: Blackwell (GB200)
       # Compute capability 10.0 for GB200, from NVIDIA's compute-capability table.
       arch: sm_100
-      per_node: 2
-      # TACC quotes 185 GiB of HBM3 per GPU; this is that figure in GB.
+      per_node: 4
+      # TACC quotes 185 GiB of HBM3e per GPU; this is that figure in GB.
       memory_gb: 198.6
-      interconnect: GB200 NVL4 platform, two GPUs and one Grace CPU per documented node
+      interconnect: GB200 NVL4 platform; every GPU pair joined by six NVLinks; GPUs 0-1 on CPU 0, GPUs 2-3 on CPU 1
     queues:
-      - name: gb
-      - name: gb-dev
-      - name: gb-large
+      - name: gpu-shared
+      - name: gpu-dev
+      - name: gpu
+      - name: gpu-large
     build_constraints:
       target: gpu
       gpu_arch: sm_100
       cpu_arch: aarch64
     sizing:
-      installed_nodes: 2000
-      physical_cpu_cores: 72
-      # Host memory is omitted from this documented-node record: the guide gives 120 GiB in
-      # its prose and 240 GiB in its table. The live scheduler node (a whole board) has about
-      # 957 GiB, measured with numactl; see notes.md.
-      network: InfiniBand XDR, 800 Gb/s
-      local_storage_gib: 130
+      installed_nodes: 1000
+      physical_cpu_cores: 144
+      # 478 GiB of LPDDR5X per Grace CPU; numactl in a job agrees (see notes.md).
+      host_memory_gib: 956
+      network: InfiniBand XDR, two 800 Gb/s ports per node, one per CPU socket
+      # A 480 GB NVMe SSD, of which /tmp is about 156 GiB (XFS).
+      local_storage_gib: 156
   cpu-vv:
-    description: NVIDIA Vera Vera node, two 88-core Vera CPUs, no accelerator. Not yet in the early-access scheduler.
+    description: NVIDIA Vera Vera node, two 88-core Vera CPUs, no accelerator. Not in the scheduler, and the guide's queue table lists no queue for it (2026-12-02).
     cpu:
       vendor: NVIDIA
       model: Vera
@@ -145,10 +143,8 @@ node_types:
       # TACC calls it Spatial Multi-Threading.
       hardware_threads_per_core: 2
     accelerator: null
-    queues:
-      - name: vv
-      - name: vv-dev
-      - name: vv-large
+    # The guide no longer names its queues; the earlier vv, vv-dev and vv-large are withdrawn.
+    queues: []
     build_constraints:
       target: cpu
       # Inferred: the guide says the Grace login nodes run the stacks built for these nodes.
@@ -156,16 +152,16 @@ node_types:
     sizing:
       installed_nodes: 4752
       physical_cpu_cores: 176
-      host_memory_gb: 500
+      host_memory_gb: 768
       network: InfiniBand XDR400, 400 Gb/s
       local_storage_gb: 240
 evidence: docs
-observed: "2026-09-28"
+observed: "2026-12-02"
 observed_on:
   machine: horizon
-# Early access: TACC is still changing the layout, so re-check this record against the
-# guide and the live scheduler well before the usual six months.
-review_by: "2026-12-31"
+# Early users: TACC is still changing queues and services, so re-check this record against
+# the guide and the live scheduler well before the usual six months.
+review_by: "2027-03-31"
 sources:
   - https://docs.tacc.utexas.edu/hpc/horizon/
   - https://docs.tacc.utexas.edu/basics/conduct/

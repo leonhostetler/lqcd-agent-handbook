@@ -8893,3 +8893,55 @@ the existing statements about the objects touched were listed.
 - Big Red 200's own notes and profile: the "not read on a node", "not read inside a job" and "no
   node-local temporary directory has been established" sentences are **amended**. The test
   pinning absence of `node_local_tmp_variable` is **amended** to pin `null`. Nothing was deleted.
+
+## 2026-12-02 — Horizon re-profiled against the guide's GB node and `gpu*` queues (X.9, part)
+
+The operator reported that Horizon's early access is over and asked for the handbook to follow.
+TACC's guide, last updated 2026-11-30, does not say so: it says Horizon is open to early users
+(notice of 2026-11-17) and defers Globus until full production. It does now document what the
+scheduler allocates, so the profile's documented-node values were stale.
+
+**Read:** the guide's HTML, converted to text with no summarizer between page and record, and
+bare `sinfo -s` and `scontrol show partition` from a login node. `sacctmgr show qos` fails
+under the agent sandbox and `qlimits` is not installed, so the operator ran `sacctmgr` from their
+own shell: `qgpu-dev` 1 running / 3 submitted / 8 nodes / 2 h, `qgpu` 20 / 40 / 64 / 2 days,
+`qgpu-large` 1 / 4 / 256 / 2 days.
+
+**Profile changes** (`machines/horizon/machine.yaml`): a GB node is one GB200 NVL4 platform,
+two Grace sockets, 144 cores, four GPUs, 956 GiB host memory, two 800 Gb/s ports, 1,000 nodes,
+`/tmp` about 156 GiB of a 480 GB NVMe; queues `gpu-shared` (1 to 3 GPUs), `gpu-dev` (8 nodes,
+2 h), `gpu` (64, 48 h), `gpu-large` (256, 48 h); 2 SUs per node-hour, 0.5 SU per GPU-hour in
+`gpu-shared`, a 0.25 h minimum. The guide's table no longer names Vera Vera queues, so the
+`vv*` entries were withdrawn (`queues: []`); its host memory is now 768 GB. Login hosts follow
+the guide. `review_by` moves to 2027-03-31.
+
+**Live differences kept in the notes:** no `gpu-shared` partition; partition `MaxNodes`
+unlimited, with the node caps per user in the QOS; the QOS per-user limits, which the guide does
+not give; no Vera Vera nodes; `$WORK` names a missing path; no `qlimits`.
+
+**Reconciliation.** Every statement about the objects touched, in `machines/horizon/`:
+- `notes.md`, the early-access table: **amended** into the difference table. The GB node, node
+  count, `debug` queue, `debug` per-user limit and `/tmp` rows were **deleted**, since the guide
+  now agrees with the live machine or the partition is gone.
+- `notes.md`, "Size a job from what the scheduler allocates": **amended**; the profile now
+  carries four GPUs, so the factor-of-two warning was removed.
+- `notes.md`, host memory, "the guide's 120 GiB and 240 GiB describe neither": **amended**; the
+  guide now gives 478 GiB per CPU. The `numactl` measurement and the `free` warnings:
+  **confirmed**, unchanged.
+- `notes.md`, `$WORK`: **amended** wording; the rule (declare no variable) is **confirmed**, and
+  so is the test that pins it.
+- `notes.md`, "Declare the compute target": **amended** wording.
+- `notes.md`, "Submit and account": the QOS `debug` values pointer is **amended** to the `gpu*`
+  row; the job-limit failure modes are **confirmed** and now say they were observed in `debug`; "the profile gives
+  no charge rate for `debug`" was **deleted** and replaced by the 2-SU paragraph.
+- `notes.md`, storage: the `/tmp` pointer is **amended** to the profile; the purge rule is
+  **amended** with the guide's access-time clause.
+- `notes.md`, QIO warning: "`$WORK` is unavailable in early access" **amended** to "not yet in
+  service"; the warning, its position and its links are **confirmed**.
+- The stack records' "early-access layout" scope limits, and
+  `stacks/quda-cuda13-milc-cg-2026q3/notes.md` ("four GPUs and four ranks share one scheduler
+  node during early access"): **confirmed**, unchanged. They record the validation context, and
+  the unit is the same whole board.
+- `incidents/`: searched; no statement about queues, the node definition or the charge.
+- `tests/test_horizon_machine.py`: the node count, GPUs per node and first-section pins were
+  **amended** with the profile and notes.

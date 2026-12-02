@@ -44,31 +44,32 @@ class HorizonMachineTests(unittest.TestCase):
         profile = yaml.safe_load(PROFILE.read_text())
         nodes = profile["node_types"]
         self.assertEqual(sorted(nodes), ["cpu-vv", "gpu-gb200"])
-        self.assertEqual(nodes["gpu-gb200"]["sizing"]["installed_nodes"], 2000)
+        self.assertEqual(nodes["gpu-gb200"]["sizing"]["installed_nodes"], 1000)
         self.assertEqual(nodes["cpu-vv"]["sizing"]["installed_nodes"], 4752)
-        # The documented node holds two GPUs; the early-access scheduler node holds four.
-        # The profile carries the documented value and notes.md carries the live one, so a
-        # change here must be deliberate and made with the notes table.
-        self.assertEqual(nodes["gpu-gb200"]["accelerator"]["per_node"], 2)
+        # Since 2026-11-30 the guide documents the node the scheduler allocates, a whole
+        # NVL4 board with four GPUs. A change here must be deliberate and made with the notes
+        # table, which owns any live difference.
+        self.assertEqual(nodes["gpu-gb200"]["accelerator"]["per_node"], 4)
         self.assertEqual(nodes["gpu-gb200"]["accelerator"]["arch"], "sm_100")
         self.assertIsNone(nodes["cpu-vv"]["accelerator"])
 
-    def test_notes_carry_the_early_access_drift_before_the_node_target(self):
+    def test_notes_carry_the_live_differences_before_the_node_target(self):
         body = NOTES.read_text().split("\n---\n", 1)[1]
         sections = body.split("\n## ")
         titles = [section.split("\n", 1)[0] for section in sections[1:]]
-        self.assertTrue(titles[0].startswith("Early access"), titles)
-        early = " ".join(sections[1].split())
-        self.assertIn("four GPUs", early)
-        self.assertIn("`debug`", early)
+        self.assertTrue(titles[0].startswith("Where the live machine still differs"), titles)
+        live = " ".join(sections[1].split())
+        self.assertIn("four GPUs", live)
+        self.assertIn("`gpu-shared`", live)
+        self.assertIn("Vera Vera", live)
 
     def test_multiple_node_types_require_explicit_declaration(self):
         notes = " ".join(NOTES.read_text().split())
         self.assertIn("explicitly", notes)
 
     def test_unavailable_work_filesystem_declares_no_variable(self):
-        # During early access the shell sets WORK to a path that does not exist, so the
-        # profile must not license a script to reference it.
+        # The shell sets WORK to a path that does not exist (2026-12-02), so the profile
+        # must not license a script to reference it.
         profile = yaml.safe_load(PROFILE.read_text())
         self.assertNotIn("environment_variable", profile["filesystems"]["work"])
         declared = {

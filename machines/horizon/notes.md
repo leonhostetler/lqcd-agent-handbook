@@ -1,6 +1,6 @@
 ---
 title: Working on Horizon
-summary: Early-access drift between TACC's Horizon guide and the live scheduler (4-GPU boards, debug partitions, no $WORK), node-target declaration, submission, per-user job limits and the project-wide allocation check at submission, agent placement, the board's host memory and NUMA layout (sample host memory per NUMA node, never with free), the GPU driver's memory mode (check every board for NUMA mode before timing; a within-process CG slowdown seen on CDMM-mode boards was absent in NUMA mode; Grid's mixed-precision solves were 1.15× slower in NUMA mode, mostly in per-solve setup; GPU memory sits in ZONE_MOVABLE with no kernel reclaim at 95% fill, and pageable copies run at the pinned rate), srun and ibrun rank placement on a four-GPU board, MILC and QUDA ranks launched under numactl --localalloc by default (operator policy), CUDA-aware MPI, Open MPI's HAN collective component (exclude it for large host-buffer allreduces at four ranks per board; Grid's scalar sums barely touch it; an LMI job with it excluded reproduced its outputs), page cache left on one NUMA node pushing a large process into swap (drop input files' cache after reading them), concurrent ibrun launches on disjoint nodes, what a lost node does to a job, profiling with Nsight Systems (unload XALT first, trace every rank, and never trace MPI on only some ranks), build, and storage rules for TACC Horizon, including node-local /tmp and the open defect that makes multi-node QIO single-file writes on its VAST filesystems unsafe.
+summary: Where the live scheduler still differs from TACC's Horizon guide (no gpu-shared partition, no Vera Vera nodes, no $WORK, no qlimits), node-target declaration, submission, the 2-SU node-hour charge, per-user job limits and the project-wide allocation check at submission, agent placement, the board's host memory and NUMA layout (sample host memory per NUMA node, never with free), the GPU driver's memory mode (check every board for NUMA mode before timing; a within-process CG slowdown seen on CDMM-mode boards was absent in NUMA mode; Grid's mixed-precision solves were 1.15× slower in NUMA mode, mostly in per-solve setup; GPU memory sits in ZONE_MOVABLE with no kernel reclaim at 95% fill, and pageable copies run at the pinned rate), srun and ibrun rank placement on a four-GPU board, MILC and QUDA ranks launched under numactl --localalloc by default (operator policy), CUDA-aware MPI, Open MPI's HAN collective component (exclude it for large host-buffer allreduces at four ranks per board; Grid's scalar sums barely touch it; an LMI job with it excluded reproduced its outputs), page cache left on one NUMA node pushing a large process into swap (drop input files' cache after reading them), concurrent ibrun launches on disjoint nodes, what a lost node does to a job, profiling with Nsight Systems (unload XALT first, trace every rank, and never trace MPI on only some ranks), build, and storage rules for TACC Horizon, including node-local /tmp, the purge's access-time rule (login-node reads do not count) and the open defect that makes multi-node QIO single-file writes on its VAST filesystems unsafe.
 scope: [machine:horizon]
 load_when: Building software or preparing a job on Horizon.
 evidence: docs
@@ -35,27 +35,27 @@ sources:
   - an operator-submitted HadronsMILC LMI run on 162 gpu-gb200 boards after the site maintenance, ended by a node failure, with in-job per-NUMA-node meminfo, free and per-node GPU clock samplers, 2026-10-29, reviewed in the working directory
   - live Slurm controller configuration (scontrol show config), read from a login node 2026-10-29
   - https://slurm.schedmd.com/slurm.conf.html
+  - TACC's Horizon guide (last updated 2026-11-30) and live Slurm partition and QOS records (sinfo, scontrol show partition, sacctmgr show qos), read from a login node 2026-12-02
   - operator-submitted HadronsMILC LMI runs on 162 gpu-gb200 boards with Open MPI's HAN excluded, after the site maintenance, compared with a run before it on the same input, 2026-10-28 to 2026-10-30, reviewed in the working directory
   - operator-submitted single-board CUDA allocation, copy and device-fill microbenchmarks on gpu-gb200 boards, with in-job /proc/zoneinfo, per-node meminfo and vmstat samplers, and a one- and two-board Grid mixed-precision CG reproducer, 2026-10-30, reviewed in the working directory
-observed: "2026-10-30"
+observed: "2026-12-02"
 observed_on:
   machine: horizon
-review_by: "2026-12-31"
+review_by: "2027-03-31"
 ---
 
 # Working on Horizon
 
 The machine profile is canonical for the documented hardware, scheduler, filesystem, and
-policy values. During early access the live machine differs from it; this leaf owns those
-differences.
+policy values. Where the live machine still differs from it, this leaf owns those differences.
 
 > **WARNING — open upstream defect
 > ([qio#19](https://github.com/usqcd-software/qio/issues/19),
 > [quda#1655](https://github.com/lattice/quda/issues/1655)).** `$HOME` and `$SCRATCH` are
 > VAST filesystems mounted over NFS, and a multi-node QIO single-file write on NFS silently
 > corrupts the file. That covers every QUDA gauge-field save, QUDA single-file vector saves,
-> and MILC `save_parallel_*`. **Horizon has no Lustre escape**: `$WORK` is unavailable in
-> early access, and TACC's guide lists it as VAST too. Write such files through one writer or
+> and MILC `save_parallel_*`. **Horizon has no Lustre escape**: `$WORK` is not yet in
+> service, and TACC's guide lists it as VAST too. Write such files through one writer or
 > as partfiles; see
 > [`../../software/qio/parallel-singlefile-writes.md`](../../software/qio/parallel-singlefile-writes.md).
 > MILC `save_mpiio` was clean on Vista's VAST NFS because MPI-IO there locks each write; it has
@@ -64,30 +64,28 @@ differences.
 > status 0 and failed its read-back checksum (`-14`); the single-rank test passed.
 > Keep this warning until the upstream issue is fixed and validated on Horizon.
 
-## Early access: the live machine is not the documented one
+## Where the live machine still differs from the guide
 
-Horizon is in early access, limited to internal users. TACC's guide is marked in progress
-and says queue limits may change without notice. On 2026-09-28 the live scheduler differed
-from the guide in ways that change job sizing:
+TACC's guide, last updated 2026-11-30, says Horizon is open to early users and defers its Globus
+endpoint until full production. It now documents the node the scheduler allocates: one GB200
+NVL4 platform with four GPUs and two Grace CPUs, which the profile records. On 2026-12-02 the
+live scheduler still differed from the guide here:
 
-| | TACC's guide (the profile) | Live scheduler, 2026-09-28 |
+| | TACC's guide (the profile) | Live scheduler, 2026-12-02 |
 |---|---|---|
-| GB node | 1 Grace CPU, 72 cores, 2 GPUs | 2 sockets, 144 cores, 4 GB200 GPUs: a whole NVL4 board |
-| GB node count | about 2,000 | 1,008 |
-| GB queues | `gb`, `gb-dev`, `gb-large` | `debug` (whole node) and `debug-shared` (shared) |
-| Vera Vera nodes | 4,752, queues `vv*` | none in the scheduler |
-| `$WORK` | VAST, later in 2026 | the variable is set but names a path that does not exist |
+| GB queues | `gpu-shared`, `gpu-dev`, `gpu`, `gpu-large` | `gpu-dev` (40 boards), `gpu` and `gpu-large` (the same 968 boards); no `gpu-shared` |
+| Maximum nodes per job | 8, 64 and 256 | the partitions set none (`MaxNodes=UNLIMITED`); the QOS cap each user's running jobs at those node counts instead |
+| Per-user limits | not given | `qgpu-dev`: 1 running job, 3 submitted, 8 nodes, 2 h; `qgpu`: 20, 40, 64 nodes, 2 days; `qgpu-large`: 1, 4, 256 nodes, 2 days (`sacctmgr show qos`, read 2026-12-02) |
+| Vera Vera nodes | 4,752, with no queue listed | none in the scheduler |
+| `$WORK` | VAST, not for early users, "late 2026" | the variable is set but names a path that does not exist |
 | `qlimits` | the source of live limits | not installed on the login node |
-| Per-user limits in `debug` | not given | 20 running jobs, 40 submitted, 1000 nodes, 2 days per job (QOS `qdebug`, read 2026-10-10) |
-| Node-local `/tmp` | 130 GiB local storage per node | a local xfs disk, not tmpfs, about 156 GiB free per board (`df -T` in a job on two boards, 2026-10-15) |
 
-**Size a job from what the scheduler allocates, not from the profile.** One scheduler
-node today holds four GPUs, twice the profile's `per_node`. Rank counts, decompositions,
-and memory estimates built on the documented value are wrong by that factor. Before sizing,
-check the live layout with a bare `sinfo -o "%P %D %c %G"` and a bare `scontrol show
-partition`. Once a job runs, reconcile the node with `nvidia-smi`. A scheduler query run
-under the agent sandbox must be the whole command; see
-[`../../conventions/agent-sandbox.md`](../../conventions/agent-sandbox.md).
+**Size a job from what the scheduler allocates.** One scheduler node is a whole board with four
+GPUs, as the profile now records; the stacks validated before 2026-12-02 say "early-access
+layout" for the same unit. Before sizing, check the live layout with a bare
+`sinfo -o "%P %D %c %G"` and a bare `scontrol show partition`. Once a job runs, reconcile the
+node with `nvidia-smi`. A scheduler query run under the agent sandbox must be the whole command;
+see [`../../conventions/agent-sandbox.md`](../../conventions/agent-sandbox.md).
 
 **Inside a job the board looks like this.** `[reproduced ×3]`: in-job `nvidia-smi` and
 `lscpu` on build and validation jobs. Four GB200 GPUs of 185 GiB each, every pair joined by
@@ -102,8 +100,8 @@ reports per board. Each GPU's 184 GiB of HBM appears as a CPU-less NUMA node of 
 (nodes 2, 10, 18 and 26 for GPUs 0-3), and those four account for the rest of the 1692 GiB
 `free` reports. That layout is the GPU driver's **NUMA mode**; a board in CDMM mode shows only
 nodes 0 and 1 (*Check each board's GPU memory mode before timing*, below). So budget about
-957 GiB of host memory per board, about 478 GiB per socket, and do not budget from `free`.
-The guide's 120 GiB (prose) and 240 GiB (table) describe neither.
+957 GiB of host memory per board, about 478 GiB per socket, as the guide now states, and do not
+budget from `free`.
 A whole-node job requesting `--mem=0` is nonetheless granted 1562.5 GiB, and TACC's submit
 filter attaches 200000 MiB per GPU, so neither grant is the board's host memory either
 `[observed]`, 2026-10-09.
@@ -118,18 +116,18 @@ nodes 0 and 1 in `/sys/devices/system/node/node<N>/meminfo`, and subtract `FileP
 cache should not count. A CDMM-mode board's `free` sees only nodes 0 and 1, so a figure taken
 there compares with neither reading.
 
-**Do not write `$WORK` into a script.** The shell sets it during early access, but the
-directory does not exist. The profile therefore declares no variable for it.
+**Do not write `$WORK` into a script.** The shell sets it, but the directory does not exist
+(2026-12-02). The profile therefore declares no variable for it.
 
-Expect every row of the table to change. When TACC opens the documented queues, update the
-profile and this section together.
+When TACC opens `gpu-shared`, the Vera Vera nodes or `$WORK`, update the profile and this
+section together, and delete the section once nothing in it differs.
 
 ## Declare the compute target
 
 Horizon documents two node types, `gpu-gb200` and `cpu-vv`. Select one explicitly before
 resolving a build or stack. The login nodes are Grace Grace nodes, which are neither type,
-so a login host says nothing about the intended target. During early access only
-`gpu-gb200` hardware is schedulable.
+so a login host says nothing about the intended target. Only `gpu-gb200` hardware is
+schedulable (2026-12-02).
 
 ## Submit and account
 
@@ -143,8 +141,9 @@ record shows `gres/gpu:nvidia_gb200:4` `[reproduced ×6]`.
 
 **Keep a submission loop under the per-user job limits.** With `qlimits` absent, read them from
 the QOS records with a bare `sacctmgr -P show qos format=Name,MaxJobsPU,MaxSubmitPU,MaxTRESPU,MaxWall`;
-the early-access table above gives the `debug` values. The two job limits fail differently
-`[observed]`, 2026-10-10:
+the table above gives the `gpu*` values. In `gpu-dev` and `gpu-large` only one job per user
+runs at a time. The two job limits fail differently `[observed]` in the early-access `debug`
+partition, 2026-10-10:
 
 - **Past the running limit, a job is accepted and waits** with reason `QOSMaxJobsPerUserLimit`.
   That is a full allowance, not a stuck queue, and not a reason to cancel.
@@ -161,11 +160,15 @@ project's queued and running jobs, every member's, plus the new job would exceed
 one member's large pending job can block another member's submission, and a loop can be refused
 for budget while far below the job limits. Whether a running job counts at its full time limit
 or only its remaining time has not been established; count the full limit, the conservative
-case. Before a large submission, sum nodes × time limit over a bare
-`squeue -A <project> -h -o "%D %l %P"` and compare it with the balance. The profile gives no
-charge rate for `debug`. The check appears to belong to TACC's submit filter, which prints
-"Checking available allocation" on every submission, not to the Slurm QOS, which carries no
-`GrpTRESMins` `[inferred]`.
+case. Before a large submission, sum nodes × time limit × the partition's charge rate over a
+bare `squeue -A <project> -h -o "%D %l %P"` and compare it with the balance. The check
+appears to belong to TACC's submit filter, which prints "Checking available allocation" on
+every submission, not to the Slurm QOS, which carries no `GrpTRESMins` `[inferred]`.
+
+**A GB node costs 2 SUs per hour, not 1.** The guide charges one SU per Grace/Blackwell/Blackwell
+board and a node holds two, so `gpu-dev`, `gpu` and `gpu-large` charge 2 SUs per node-hour, with
+a 15-minute minimum per job; `gpu-shared` charges 0.5 SU per GPU-hour `[docs]`. A ledger kept in
+node-hours understates the SUs spent by that factor of two.
 
 **`sacct` memory figures miss short steps.** The accounting gather interval is
 `JobAcctGatherFrequency=task=120` (`scontrol show config`, 2026-10-22), so a step shorter than
@@ -701,11 +704,14 @@ the GB compute nodes").
 ## Choose storage by workload
 
 Run jobs from `$SCRATCH`. It purges files whose access time is more than ten days old, and
-deliberately altering access times to evade the purge is prohibited. `$HOME` is small and
-not for parallel or high-intensity I/O. Neither accepts Lustre striping commands.
-Node-local `/tmp` is a local disk, not a memory-backed tmpfs (early-access table), so a file
-written there costs no host memory. It is cleared when the job ends, and lost with a cancelled
-one; copy out anything needed as soon as it is complete.
+deliberately altering access times to evade the purge is prohibited. **Only access on a compute
+node counts:** reading or executing a file on a login node does not update its access time, while
+modifying it anywhere does `[docs]`. So a login-node `tar`, copy or checksum pass leaves an
+output tree exactly as exposed to the purge as before; copy what must be kept off `$SCRATCH`.
+`$HOME` is small and not for parallel or high-intensity I/O. Neither accepts Lustre striping
+commands. Node-local `/tmp` is a local disk, not a memory-backed tmpfs (the profile; about
+156 GiB of XFS per node), so a file written there costs no host memory. It is cleared when the
+job ends, and lost with a cancelled one; copy out anything needed as soon as it is complete.
 
 **Stage a writer that reopens its file per record on `/tmp`, not on `$SCRATCH`.** Such a writer
 pays the shared filesystem's per-open latency every time. During one slow period that latency
