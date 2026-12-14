@@ -128,15 +128,16 @@ then read `ARCHITECTURE.md`, `ROADMAP.md`, `handbook.yaml`, and `modes/developer
 Do not read `DEVLOG.md` at startup; it is opened by name when an episode's evidence is
 needed.
 
-Ask one question only: which current work mode applies — debugging, engineering,
-performance, benchmarking, tuning, or production? State it after the operator answers. A mode changes
-only on another explicit declaration. After the operator answers, read exactly
-`modes/<work-mode>.md` when it exists. If that mode document has not landed during
+Do not ask for a work mode. The work modes are debugging,
+engineering, performance, benchmarking, tuning, and production. They are inferred and announced
+at the first substantive task and at each shift, under `conventions/work-modes.md`: read
+`modes/<work-mode>.md` for each mode announced, when it exists. If the operator states a mode
+at startup, record it and read its document then. If a mode document has not landed during
 bootstrap, report that limitation and use no unrecorded conventions.
 
 ## 6. Resolve targeted Tier-1 context
 
-Only after the current work mode is stated:
+Once the handbook mode is settled:
 
 - when the detected machine is not `unknown`, open only
   `machines/<machine>/machine.yaml`; do not open `machines/INDEX.md` or any other machine
@@ -173,7 +174,14 @@ loads. Naming them at orientation is deliberate: a convention whose only pointer
 standing rule has been observed not to load at the moment it applied.
 
 End with a compact orientation report: frontend, handbook identity/freshness, handbook
-mode, work mode, machine, software/commit, node type, nearest stack and any supersession of
+mode, any work mode the operator already stated, machine, software/commit, node type, nearest stack and any supersession of
 it, any staleness warning, and pending intake — stating the count and tracked state, or that
 the inbox is empty — plus the tool-Python, session-logging and submission-guard states and
 offers when applicable. Never report the inbox as empty on the strength of a clean `git status`.
+
+Close the report with one question about the work. When the already-loaded project instructions
+or the top-level project files checked in step 4 make the logical next action clear, name that
+action and ask whether the operator wants to do it. When the working directory is new or shows
+no clear next action, ask what the operator wants to work on. Do not begin the action before the
+operator answers. Do not widen the bounded check of step 4 to look for one, and do not read
+`session_*.log` for one.

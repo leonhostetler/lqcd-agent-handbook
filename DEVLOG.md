@@ -8980,3 +8980,76 @@ through a facility API differs from that has not been observed, so nothing model
   **confirmed**; this change is what lets the harness run a script that follows it from
   another machine.
 A new bullet was added to step 9. Nothing was amended or deleted.
+
+## 2026-12-14 — Work mode becomes inferred and announced
+
+**Why.** The operator reported the declared-only work mode as too restrictive in use: work that
+fell into none of the six modes still had to be given one, and a mode could not change, or run
+beside another, without an explicit declaration. The startup question was also asked before the
+request that answers it.
+
+**Decision.** The **Work mode** and **Session start** rows of `ARCHITECTURE.md`
+§decisions-operation were rewritten, with §work-mode-currency. A work mode is inferred from the
+immediate decision and announced with its reason at the first substantive task and at every
+shift. Several modes may be in play, or none. Each measurement, claim and deliverable belongs
+to exactly one mode, so the tuning/benchmarking and performance/tuning boundaries now bind the
+evidence and not the session. Three crossings keep operator confirmation: changing a frozen
+benchmark contract, changing a settled production candidate, and moving from analysis-only to
+hands-on work. Startup no longer asks for a mode. It closes with one question about the work:
+it names the next action the working project's instructions or files make evident and asks
+whether to do it, or asks what to work on. Developer mode is unchanged: still declared, never
+inferred.
+
+**Deferred by the operator.** Splitting each mode document into a short contract section and a
+method body, so that several can be loaded together within the Tier-1 budget. To be revisited
+after the new rule has been used.
+
+**Tree.** New leaf `conventions/work-modes.md` owns the operative rule, because a Tier-2
+document may not cite `ARCHITECTURE.md`. Tier 0 names the modes and points to the leaf. Changed
+to match: `playbooks/start-session.md` step 5 and the opening of step 6, both start-session
+skills, the header and the transition sentences of all six work-mode documents,
+`modes/developer.md`, `conventions/repeated-work.md`, `playbooks/tune-solver.md`,
+`playbooks/build-lqcd-stack.md`, `README.md`, and the `--work-mode` help text of
+`tools/check-batch-script.py`, which now takes the mode of the job.
+
+**Statements about declaring or changing a work mode, and what happened to each.**
+- `AGENTS.md`, "Exactly one work mode is current … only when the operator explicitly declares a
+  change", and "ask only for the current work mode": *amended*.
+- `playbooks/start-session.md` step 5, "Ask one question only", and step 6, "Only after the
+  current work mode is stated": *amended*. Tier-1 context now resolves at startup.
+- Each work-mode document's header sentence and its "Done" transition sentence: *amended*.
+- `modes/benchmarking.md`, "remain in benchmarking mode until the operator explicitly declares
+  the transition": *amended* to the first confirmed crossing.
+- `modes/production.md`, "remain in production mode until the operator explicitly declares it":
+  *amended* to the second confirmed crossing.
+- `modes/performance.md`, "Handoff to tuning": *amended*; applying a change from an
+  analysis-only session is the third confirmed crossing.
+- `modes/tuning.md`, "Handoff to benchmarking" step 4: *amended*; the series starts once the
+  frozen contract is recorded.
+- `modes/debugging.md` step 2, asking whether the task is analysis-only or hands-on when the
+  operator has not said: *confirmed*; that question is the third crossing's confirmation.
+- `conventions/batch-scripts.md`, "In every work mode except production": *confirmed*; the leaf
+  states that the mode is the job's.
+- `conventions/repeated-work.md`, the checkpoint "at each work-mode change": *confirmed*; its
+  reason was *amended*, since a shift no longer forces a re-read of a document already loaded.
+- `ROADMAP.md` slice 0 and slice 6 acceptance texts, "asks only for the work mode" and "declares
+  performance mode": *left as written*; they record what was accepted at the time.
+
+**Developer-document budget.** `ARCHITECTURE.md` and `ROADMAP.md` stood at 249,797 of 250,000
+bytes before the change, and the first amendment took them to 253,627, which the validator
+refused. Three trims brought them to 249,836: the new §work-mode-currency text was tightened and
+its "how it is established" table replaced by a sentence; `ROADMAP.md` obligation 4.8, which its
+own row recorded as complete, was removed; and the Slice 7 build-order paragraph was reduced to
+its state, the dated narrative being already recorded here. Tier 0 went from 6,134 to 6,123 of
+6,144 bytes.
+
+**Tests.** `tests/test_work_modes.py` gains `WorkModeInferenceTests`: no entry surface or mode
+document still requires a declared work mode, the entrypoint, the playbook and every work-mode
+document route to the leaf, startup asks about the work and never the mode, and the leaf names the three crossings.
+Four of its five tests fail on the tree before this change, the fifth being the control that the
+retired phrases match the old rule. The mode-list parser now also reads an "and" list.
+`tests/test_slice1.py` pins the new step-5 wording.
+
+**Not checked by any test.** Whether a session actually announces a mode, or stops at a
+crossing. That is behaviour, and the reopen trigger on the Work mode decision is the record of
+what to watch for.

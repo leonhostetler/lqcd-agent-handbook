@@ -53,7 +53,6 @@ not when a session reports it done.
 | 4.5 | `playbooks/run-benchmark.md`, `playbooks/capture-learning.md` | |
 | 4.6 | Append-only submission-budget-ledger format | [§budget-rule](ARCHITECTURE.md#budget-rule); debit at submit, reconcile down at completion |
 | 4.7 | Scheduler-placement guidance in `conventions/running.md` | the `modes/debugging.md` half landed; this half did not |
-| 4.8 | Performance references ([§performance-references](ARCHITECTURE.md#performance-references)): the probe run, which also validates the stacks for the Horizon production build; then Horizon's first `performance.yaml` and `performance.md`, carrying the probe rows and the cleared campaign rows. The campaign rows wait for the stacks: a row is admitted only for a stack with passed record checks, and those stacks exist only after a validation run | **Landed 2026-10-10:** `also_accepts` (the build-profile schema field, its validator check, and `playbooks/build-lqcd-stack.md` composition step 3); the validator's pairing check on `validated_stack` and `equivalent_validated_stack`, after every MILC stack was given one; `tools/check-stack-build-record.py` 1.0.0 with the stack schema's `installed_libraries` and `record_checks`; `schemas/performance.schema.json` with `tools/build-performance-tables.py` 1.0.0 and the validator's row-admission and stale-table checks; and the probe, `software/milc/probes/staggered-cg-throughput.md` with `tools/milc-quda-cg-probe.py` 1.1.0, frozen at probe version 1.0.0 from one calibration on Horizon; then tool 1.2.0 with probe 1.1.0, which removed the QUDA dslash legs and the consistency leg's checksum comparison after the Horizon probe run, and analyzes that 1.0.0 run once its remaining inputs are shown identical; and the two Horizon production stacks that run validated, `quda-cuda13-milc-cg-mrhs-tile3-2026q4` and `milc-cuda13-quda-mrhs-tile3-ks-spectrum-2026q4`, the first stacks with record checks and library hashes; and Horizon's `performance.yaml` and `performance.md` with the eight probe rows and three campaign rows, admitted by the operator's class decision (ARCHITECTURE.md §ensemble-numbers). **Obligation 4.8 is complete.** The probe's mass is calibrated once before its definition freezes. That calibration chooses a parameter from a measurement, so it is tuning, not part of a benchmark series |
 
 **The untraced-control comparison lands in 4.1**, not as a profile subcommand, because it
 combines a profile figure with an application run-log figure. It crossed
@@ -304,17 +303,13 @@ and the post-acceptance defect record are in [`DEVLOG.md`](DEVLOG.md).
 
 ### Slice 7 — automation and enforcement
 
-The loggers, installer and startup check landed early in Slice 0c. The first enforcement landed
-2026-09-24: a `PreToolUse` guard on the scheduler submit command, with a shipped dry-run harness
-that writes the receipt the guard demands (7.1, submit-time half). It was built the day after a
-launcher that had followed the handbook's own recipe died ten seconds into a two-day queue wait —
-the episode is in `DEVLOG.md`. What remains is itemised in [§open-obligations](#open-obligations):
-the write-time guard, knowledge-capture hooks, and the user-mode write guard. Invoked by hand,
-`tools/check-batch-script.py` stays advisory; at the submit command it now enforces. The second
-landing, 2026-10-07, is the upstream-drift triage, `tools/upstream-drift.py`: the day's review
-of six MILC merges had derived its worklist by hand from the leaves' `sources`, which is exactly
-the procedure [§prefer-a-tool](ARCHITECTURE.md#prefer-a-tool) says to ship as a script. Its
-first backlog was drained the same day; the episodes are in `DEVLOG.md`.
+The loggers, installer and startup check landed early in Slice 0c. Two enforcement pieces have
+landed since: the `PreToolUse` guard on the scheduler submit command, with the dry-run harness
+that writes the receipt it demands (7.1, submit-time half), and the upstream-drift triage,
+`tools/upstream-drift.py`. Invoked by hand, `tools/check-batch-script.py` stays advisory; at the
+submit command it enforces. What remains is itemised in [§open-obligations](#open-obligations):
+the write-time guard, knowledge-capture hooks, and the user-mode write guard. The episodes are in
+`DEVLOG.md`.
 
 <a id="open-questions"></a>
 ## 4. Open questions for the operator

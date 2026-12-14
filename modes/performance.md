@@ -3,8 +3,7 @@
 Performance mode answers where a run's time goes and why. It captures or ingests a profiler
 database, extracts a structured summary, and produces a ranked list of hypotheses, each naming
 the evidence it rests on and the fraction of runtime it claims. It diagnoses; it does not
-search. Applying a change and remeasuring is an adaptive search and belongs to tuning. The mode
-changes only when the operator explicitly declares a different work mode.
+search. Applying a change and remeasuring is an adaptive search and belongs to tuning. The mode is inferred and announced, and may run beside others: see [`conventions/work-modes.md`](../conventions/work-modes.md), which also names the crossings that need operator confirmation.
 
 A profile is evidence about one execution, on one machine, under one set of capture options. It
 is not a description of the application, and every number read out of it inherits the conditions
@@ -113,9 +112,9 @@ systematically inflated fraction becomes a detectable defect instead of an invis
 ## Handoff to tuning
 
 Performance mode ends at a ranked, evidenced hypothesis list. Acting on it — changing a runtime
-option, a launch geometry, source, or an algorithm, rebuilding, and remeasuring — is tuning and
-requires an explicit operator declaration. The agent may identify the boundary and recommend the
-transition; it remains in performance mode until the operator declares it.
+option, a launch geometry, source, or an algorithm, rebuilding, and remeasuring — is tuning. The
+agent announces that shift, and where the work so far was analysis-only, applying a change is a
+crossing that needs operator confirmation first.
 
 The handoff carries the ranked hypotheses with their evidence and queries; the capture conditions
 the analysis depended on; the predicted runtime fraction and implied bound for each; which
@@ -132,7 +131,7 @@ the capture could not observe, so tuning does not treat silence as a clean bill.
   walltime, and concurrency against the machine profile and record the scheduler class chosen and
   why.
 - Do not change project code, build options, or runtime parameters in this mode. A change
-  belongs to a declared tuning session, which loads `software/<name>/development.md` before any
+  belongs to tuning, which loads `software/<name>/development.md` before any
   authorized software change.
 - Keep profiles, extracted summaries, queries, hypothesis records, and measured figures in the
   working directory. They are run evidence, not handbook knowledge. Profile paths, job
@@ -203,5 +202,5 @@ runtime fraction or an explicit null; the capture conditions and capability gaps
 and what the capture could not observe is named rather than left as silence. Before closing, run
 the automation checkpoint in
 [`conventions/repeated-work.md`](../conventions/repeated-work.md) and record its outcome,
-including candidates deliberately left manual. A transition to tuning, benchmarking, debugging,
-engineering, or production requires another explicit operator declaration.
+including candidates deliberately left manual. A shift to tuning, benchmarking, debugging,
+engineering, or production is announced under [`conventions/work-modes.md`](../conventions/work-modes.md).

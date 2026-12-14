@@ -12,13 +12,13 @@ working project; preserve project-local evidence under that project's instructio
 Run the `lqcd-start-session` workflow before doing project work. The active frontend
 adapter must verify complete loading, validate handbook identity and freshness, detect the
 machine and software state, report the nearest validated stack when one exists, and ask
-only for the current work mode.
+what to work on.
 Do not infer a node type from a login host. If the matched machine profile has exactly one
 `node_types` entry, use that sole type as the default; otherwise require explicit operator
 declaration.
 
-Exactly one work mode is current: debugging, engineering, performance, benchmarking,
-tuning, or production. It changes only when the operator explicitly declares a change.
+Work modes: debugging, engineering, performance, benchmarking, tuning, production. Infer and
+announce them per `conventions/work-modes.md`; some shifts need operator confirmation.
 
 Exactly one handbook mode is current:
 

@@ -22,5 +22,6 @@ Until orientation completes:
 - do not admit private, unpublished, credential, allocation, or local-path material;
 - do not guess which handbook clone, machine, node type, software, stack, or mode applies.
 
-Report detected facts and ask only for the current work mode. Developer mode is accepted
+Report detected facts, then name the evident next action and ask whether to do it, or ask
+what to work on. Never ask for a work mode; it is inferred from the task. Developer mode is accepted
 only when the operator declares it explicitly.

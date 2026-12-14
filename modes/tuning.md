@@ -4,8 +4,7 @@ Tuning mode searches for an efficient candidate for a declared production worklo
 candidate is the combination of solver and build choices, runtime parameters, resource
 placement, decomposition, batching, I/O, and other workflow choices being evaluated. A gauge
 configuration is part of the workload and never a synonym for a candidate; and `setup` in
-this handbook means a solver's setup phase, which is why a candidate is not called one. The mode changes only when
-the operator explicitly declares a different work mode. Measurements made while selecting the
+this handbook means a solver's setup phase, which is why a candidate is not called one. The mode is inferred and announced, and may run beside others: see [`conventions/work-modes.md`](../conventions/work-modes.md), which also names the crossings that need operator confirmation. Measurements made while selecting the
 next candidate are exploratory; they do not become benchmark claims merely because one candidate
 wins.
 
@@ -154,8 +153,8 @@ production-cost claim:
 2. Reserve independent confirmation data or runs that were not used to select the winner.
 3. Record the tuning search and selection rationale in the working directory so the benchmark
    does not have to reconstruct them.
-4. Recommend a transition to benchmarking mode. Do not change modes until the operator
-   explicitly declares it.
+4. Announce the shift to benchmarking, and start the measured series only after steps 1–3 are
+   recorded.
 
 An exploratory trial may satisfy confirmation only when the candidate and confirmation protocol
 were fixed before its result was observed. A winning run selected from the search may not be
@@ -223,5 +222,5 @@ side of it; its correctness scope, environment, resource cost, warm state, and s
 recorded; rejected and untested alternatives are named; and an independent confirmatory
 benchmark is defined. Before closing, run the automation checkpoint in
 [`conventions/repeated-work.md`](../conventions/repeated-work.md) and record its outcome,
-including candidates deliberately left manual. A transition to benchmarking, production,
-performance, debugging, or engineering requires another explicit operator declaration.
+including candidates deliberately left manual. A shift to benchmarking, production,
+performance, debugging, or engineering is announced under [`conventions/work-modes.md`](../conventions/work-modes.md).

@@ -27,8 +27,8 @@ plain Markdown, YAML and scripts that a person can read, check and correct.
 - **Loaded in tiers.** Reading the whole handbook every session would cost more than it
   saves. A small entrypoint (`AGENTS.md`, mirrored as `CLAUDE.md`) holds only standing rules
   and a routing table and is always loaded. At session start the agent adds the documents
-  for the detected machine, the software in front of it, the nearest validated build and
-  the current work mode. Everything else is loaded on demand through generated per-domain
+  for the detected machine, the software in front of it, and the nearest validated build,
+  then the document for each work mode the task calls for. Everything else is loaded on demand through generated per-domain
   indices.
 - **Organised by subject.** `machines/` holds site capabilities, node types and validated
   software stacks; `software/` holds QUDA, MILC and their dependencies, including solver
@@ -66,9 +66,10 @@ plain Markdown, YAML and scripts that a person can read, check and correct.
    working directory.
 3. The session orients itself. It checks that the handbook loaded completely and is current
    with upstream, fast-forwarding it when that is safe; detects the machine and software;
-   reports the nearest validated stack; and asks one question: the current work mode
-   (debugging, engineering, performance, benchmarking, tuning or production). The mode
-   changes only when you declare a new one.
+   and reports the nearest validated stack. It then proposes the next action your project's
+   files make evident, or asks what you want to work on. The work mode (debugging,
+   engineering, performance, benchmarking, tuning or production) is inferred from what you ask
+   for and announced at each shift, and you can override it at any time.
 4. As the task develops, the agent loads the specific machine, software, solver and
    convention documents it needs.
 5. Sessions run in **user mode** by default, in which the handbook is read-only. When the

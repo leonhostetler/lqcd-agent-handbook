@@ -6,7 +6,7 @@ combination. A stack is recorded only after an actual build and compute-node run
 ## 1. Require completed orientation
 
 Do not start here until `lqcd-start-session` has verified handbook identity and freshness,
-detected the machine and checkout state, and established the current work mode. Preserve
+and detected the machine and checkout state. Preserve
 all instructions from the working project.
 
 Resolve the intended compute-node type before continuing. An explicit operator declaration

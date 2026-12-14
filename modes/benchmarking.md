@@ -4,8 +4,7 @@ Benchmarking mode measures the performance or cost of a candidate and workload f
 before the measured series begins. A candidate is the combination of solver and build
 choices, runtime parameters, resource placement, decomposition, batching, I/O, and other
 workflow choices being measured. A gauge configuration is part of the workload and never a synonym
-for a candidate; `setup` in this handbook means a solver setup phase. The mode changes only when the operator explicitly declares a different work
-mode. If the next candidate depends on a measured result, the work is tuning, not benchmarking.
+for a candidate; `setup` in this handbook means a solver setup phase. The mode is inferred and announced, and may run beside others: see [`conventions/work-modes.md`](../conventions/work-modes.md), which also names the crossings that need operator confirmation. If the next candidate depends on a measured result, the work is tuning, not benchmarking.
 
 ## Establish the benchmark contract
 
@@ -48,9 +47,9 @@ Before preparing, submitting, or analyzing a measured series:
 
 A benchmark may compare a fixed, predeclared candidate set, but it does not adapt the set from
 the observed results. Changing a solver, decomposition, node count, build option, runtime
-parameter, workload definition, or warm-state contract ends the current measured series. The
-agent should recommend tuning mode and remain in benchmarking mode until the operator explicitly
-declares the transition.
+parameter, workload definition, or warm-state contract ends the current measured series, so
+making one is a crossing that needs operator confirmation: name the change, say why, and wait.
+Measurements after it are tuning evidence.
 
 Measurements collected while choosing the next candidate are exploratory tuning evidence. The
 selected winner requires an independent confirmatory benchmark; it may not be relabeled after
@@ -191,5 +190,5 @@ missing or unexpected entries; warm, setup, recurring, and excluded costs are di
 accepted runs have observed ledgers; any production projection is separate and states its
 recurrence model; prediction misses and uncertainty are explained; and the result answers the
 declared comparison or workflow-cost question without claiming beyond the measured scope. Before closing, run the automation checkpoint in [`conventions/repeated-work.md`](../conventions/repeated-work.md) and record its outcome, including candidates deliberately left manual. Any
-adaptive follow-up requires an explicit transition to tuning, performance, debugging,
-engineering, or production mode.
+adaptive follow-up belongs to tuning, performance, debugging, engineering, or production, and is
+announced as that shift under [`conventions/work-modes.md`](../conventions/work-modes.md).

@@ -32,7 +32,7 @@ skipped.
 been done by hand more than twice since the last checkpoint, and should it now be executed?
 
 Those two moments are chosen because they are exactly when the set of repeated actions has
-just shifted, and because a work-mode change already forces the mode document to be re-read.
+just shifted, and because a work-mode change is already announced.
 Keep the answer in the working project's own records, with the checkpoint date, the
 candidates considered, and what was decided for each — including the ones deliberately left
 manual, so the next checkpoint does not re-litigate them.

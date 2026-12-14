@@ -83,13 +83,13 @@ state, and a reader who wants to know "is this still open?" needs to look nowher
 | **Automation of repeated work** | Two rules, deliberately not merged. **Authoring time** ([§prefer-a-tool](#prefer-a-tool)): a mined fact that can be executed ships as a script plus an index line, and a figure escapes the by-hand counter only when no tool in `tools/` could execute the procedure. **Working practice** (`conventions/repeated-work.md`): a procedure a campaign repeats should become a tool, surfaced by a checkpoint at each study or phase closure and each work-mode change rather than by an event trigger, because the set of repeated actions is not visible at the start. A new tool is not trusted on a passing run: it must be made to fail on purpose, and a no-op negative test is vacuous | A checkpoint proves too weak in practice — the next stronger anchor is a required field in an existing mandatory record, not a louder instruction |
 | **Tier-2 never cites a developer document** | A leaf, playbook, mode or convention must not send a reader into `ARCHITECTURE.md`, `ROADMAP.md` or `DEVLOG.md` for operative content: cite the Tier-0 standing rule, which every session already carries, or restate the operative sentence in the leaf. Such a pointer inverts the tier structure, since the leaf is meant to be the smallest thing that answers the question. **The exception is a document whose subject *is* handbook development.** Provenance is not a reason to link | A Tier-2 reader demonstrably needs design rationale that cannot be restated in a sentence — which signals the leaf is missing content, not that the link is wanted |
 | **Context compaction** | Named as a routing trigger in Tier 0, and it must **stay** in Tier 0. A compaction summarizes the conversation while re-supplying the entrypoint, so every leaf, playbook and mode document is lost with it — and the task-time surfaces that make other Tier-0 pointers fire cannot serve here, being removed by the same event they would respond to. The loss is silent, since a summary still supports a confident restatement of a band or a parameter meaning, so the rule carries an explicit no-recall clause rather than only a reload instruction. Full orientation is deliberately **not** re-run: machine, node type, stack and modes are stable and recorded | Moving this rule into a leaf to reclaim Tier-0 bytes — which would silently disable it — or a frontend that demonstrably preserves loaded leaf content across a compaction |
-| **Work mode** | Current, not permanent — may change mid-session, but only by explicit declaration. It follows the immediate decision and deliverable, not every tool used along the way ([§work-mode-currency](#work-mode-currency)) | — |
+| **Work mode** | **Inferred and announced, never asked for**: derived from the immediate decision and deliverable, stated with its reason at the first substantive task and at every shift, and overridden by any operator statement. Several modes or none may be in play, but each measurement, claim and deliverable belongs to exactly one, and three crossings need operator confirmation. A declared-only mode forced work that fit none into one, and was asked for before the request that reveals it ([§work-mode-currency](#work-mode-currency)) | An announced mode is observed to drift — one mode's rules applied to another kind of work, with the announcement missing or wrong — in a way the three confirmed crossings do not catch |
 | **Task-time Tier-2 routing** | Startup loads Tier 1 only. Before substantive analysis or action, and whenever a task narrows or changes, derive the named applications, solvers, ensembles and immediate decision from the request and the active project instructions, then load the smallest Tier-2 leaves whose `load_when` matches. Interpretation waits for this check | A reliable executable task router makes the Tier-0 checkpoint redundant |
-| **Tuning and benchmarking boundary** | Tuning adaptively searches for a candidate; benchmarking measures a candidate and workload frozen before the measured series. A campaign may move from one to the other but never occupies a hybrid mode, and an exploratory winner needs independent confirmation before it supports a benchmark claim ([§work-modes](#work-modes), [§the-loop](#the-loop)) | A durable workflow requires simultaneous adaptive selection and confirmatory measurement with no safe phase boundary |
+| **Tuning and benchmarking boundary** | Tuning adaptively searches for a candidate; benchmarking measures a candidate and workload frozen before the measured series. A session may do both, but no measurement belongs to both: one that informed the choice of a later candidate is exploratory whatever the session announced, and an exploratory winner needs independent confirmation before it supports a benchmark claim ([§work-modes](#work-modes), [§the-loop](#the-loop)) | A durable workflow requires simultaneous adaptive selection and confirmatory measurement with no safe phase boundary |
 | **Trial shape versus production workload** | A tuning or benchmarking trial runs few solves by design: it prices one-time and recurring cost cheaply so production can be costed at counts it never ran. Its own solve count is an instrument setting, and any share, ratio, ranking or winner derived from it carries the count it holds at. **Not a mandatory declaration** — where the production count is unknown the deliverable is `C(N) = I + N·R` and the crossover, so an exploratory campaign discovers its regimes instead of declaring them ([§trial-is-an-instrument](#trial-is-an-instrument)) | An objective appears whose ranking is genuinely solve-count-independent, or the crossover form proves unusable for a real decision |
-| **Engineering work mode** | A sixth work mode for changing, on purpose, the LQCD software a campaign builds and runs — MILC, QUDA and their dependencies — through a capability, a restructuring, an interface, a port, or the review and validation of another author's change, accepted on correctness against a stated contract. **Debugging** owns defects in code that already existed and **tuning** owns a source change kept because it measured better, and software-specific code-change rules stay in `software/<name>/development.md`. **It never covers the handbook itself**: the handbook's tools, schemas, tests and leaves are developed under developer mode alone ([§handbook-modes](#handbook-modes)). Named *engineering*, not *development*, because a near-homonym of developer mode would let a work-mode declaration be read as a grant of handbook write access ([§work-modes](#work-modes), [§handbook-modes](#handbook-modes)) | A session cannot classify a source change as engineering or tuning from its immediate decision, or the mode proves to carry no method beyond `software/<name>/development.md` |
-| **Performance and tuning boundary** | Performance **diagnoses**: it ingests a profile and produces a ranked, evidenced hypothesis list. Tuning **searches**: it applies a change, rebuilds, remeasures and selects. A profile-driven optimisation loop crosses the boundary and is declared at the crossing, never one mode doing both ([§work-modes](#work-modes), [§profile-analysis](#profile-analysis)) | A diagnosis phase proves to carry no decision content distinct from the search that follows it |
-| **Session start** | Machine and software are **detected**, not asked. Only the work mode is a mandatory question; a session logger or submission guard that is not ready produces a non-blocking offer in the orientation report, and in developer mode so does the tool Python, but only when no interpreter the dispatcher selects already carries the developer tools' packages ([§work-mode-currency](#work-mode-currency), [§session-logging](#session-logging)) | — |
+| **Engineering work mode** | A sixth work mode for changing, on purpose, the LQCD software a campaign builds and runs — MILC, QUDA and their dependencies — through a capability, a restructuring, an interface, a port, or the review and validation of another author's change, accepted on correctness against a stated contract. **Debugging** owns defects in code that already existed and **tuning** owns a source change kept because it measured better, and software-specific code-change rules stay in `software/<name>/development.md`. **It never covers the handbook itself**: the handbook's tools, schemas, tests and leaves are developed under developer mode alone ([§handbook-modes](#handbook-modes)). Named *engineering*, not *development*, because a near-homonym of developer mode would let a stated work mode be read as a grant of handbook write access ([§work-modes](#work-modes), [§handbook-modes](#handbook-modes)) | A session cannot classify a source change as engineering or tuning from its immediate decision, or the mode proves to carry no method beyond `software/<name>/development.md` |
+| **Performance and tuning boundary** | Performance **diagnoses**: it ingests a profile and produces a ranked, evidenced hypothesis list. Tuning **searches**: it applies a change, rebuilds, remeasures and selects. A profile-driven optimisation loop crosses the boundary and announces the crossing, so every figure is known as a diagnosis or as a trial result and never both; from an analysis-only session the crossing needs operator confirmation ([§work-modes](#work-modes), [§profile-analysis](#profile-analysis)) | A diagnosis phase proves to carry no decision content distinct from the search that follows it |
+| **Session start** | Machine and software are **detected**, not asked, and startup's **one question is about the work**, never the mode; a session logger or submission guard that is not ready produces a non-blocking offer in the orientation report, and in developer mode so does the tool Python, but only when no interpreter the dispatcher selects already carries the developer tools' packages ([§work-mode-currency](#work-mode-currency), [§session-logging](#session-logging)) | — |
 | **Stale clones** | `lqcd-start-session` **auto-pulls** when upstream is a clean fast-forward and the tree is clean except for qualifying pending intake; otherwise it reports and stops ([§freshness-model](#freshness-model)) | — |
 | **Privacy-screening boundary** | Screen only the exact material crossing into the handbook: a user-mode inbox entry or a direct developer-mode change. Handbook privacy rules never mandate scanning, redacting, or rewriting the working project that holds source evidence ([§privacy-screening](#privacy-screening), [§handbook-modes](#handbook-modes)) | The repository's publication boundary changes |
 | **Concurrency** | Unique filenames for every user-mode write; `base_handbook_commit` on proposals. No branches, no PRs, no curator ([§freshness-model](#freshness-model)) | The handbook gains contributors beyond the operator |
@@ -117,7 +117,7 @@ A handbook that gets read in full costs more tokens than it saves. Three tiers, 
 | Tier | Content | Budget | Loaded |
 |---|---|---|---|
 | 0 | canonical `AGENTS.md` (≤ 5.5 KB) + `INDEX.md` (a few hundred bytes) | **≤ 6 KB combined** | loaded by Codex through its additive pointer or through Claude's exact `CLAUDE.md` mirror ([§loading-chain](#loading-chain)) |
-| 1 | one mode doc + one `machine.yaml` + one `project.yaml` + the nearest `stack.yaml` | ~10–15 KB | once machine and software are **detected** and the mode is stated ([§work-mode-currency](#work-mode-currency)) |
+| 1 | one `machine.yaml` + one `project.yaml` + the nearest `stack.yaml`, then the mode doc of each work mode in play | ~10–15 KB with one mode doc | machine, software and stack once **detected** at startup; a mode doc when its mode is announced ([§work-mode-currency](#work-mode-currency)) |
 | 2 | everything else | unbounded | on demand, by name, from `INDEX.md` |
 
 If canonical `AGENTS.md` starts accumulating facts instead of pointers, the design has failed.
@@ -228,14 +228,14 @@ lqcd-agent-handbook/
 │                              #   steady-state solver series; tunecache state; CONGRAD5
 │                              #   counting; valid benchmark comparisons
 │
-├── modes/                     # two families; ONE FROM EACH is in force at any moment
+├── modes/                     # two families: handbook modes and work modes
 │   ├── debugging.md           #  ┐
 │   ├── engineering.md         #  │
 │   ├── performance.md         #  │ work modes — what the agent is doing.
-│   ├── benchmarking.md        #  │ Current, not permanent: may change mid-session,
-│   ├── tuning.md              #  │ but only by explicit declaration (§work-mode-currency).
+│   ├── benchmarking.md        #  │ Inferred and announced; several or none may be in play,
+│   ├── tuning.md              #  │ and three crossings need confirmation (§work-mode-currency).
 │   ├── production.md          #  ┘
-│   ├── user.md                #  ┐ handbook modes — what it may write
+│   ├── user.md                #  ┐ handbook modes — what it may write; exactly one in force
 │   └── developer.md           #  ┘ (default user; developer is declared, never inferred)
 │
 ├── machines/
@@ -1212,9 +1212,9 @@ instructions differently.
    Claude skill is auto-discovered from the added directory. Codex can start directly from
    the injected pointer; `.agents/skills/lqcd-start-session/` is also the source for an
    optional user-scoped skill symlink.
-4. The shared playbook detects machine and software, loads the applicable mode and nearest
-   stack, and reports `no matching validated stack` when none exists. That is Tier 1;
-   everything later is Tier 2, pulled by name from `INDEX.md`.
+4. The shared playbook detects machine and software, loads the nearest stack, and reports
+   `no matching validated stack` when none exists. That, and the mode doc of each work mode
+   announced later, is Tier 1; everything else is Tier 2, pulled by name from `INDEX.md`.
 
 The launchers deliberately preserve the caller's current directory. The handbook augments a
 working project; it never becomes the working project and never replaces that project's
@@ -1945,12 +1945,13 @@ against the folklore accumulation called out in the requirements.
 <a id="work-modes"></a>
 ### 7.1. Work modes (six: five from the requirements, engineering added in bootstrap)
 
-One is in force at a time, loaded from `modes/`; it may change during a session ([§work-mode-currency](#work-mode-currency)).
+Each is a method and a set of evidence rules, loaded from `modes/` when the work calls for it;
+which are in play is inferred and announced ([§work-mode-currency](#work-mode-currency)).
 Each states: what the agent must ask for up front, what it may do unprompted, what it must
 never do, which tools and playbooks apply, and what "done" looks like. Sketch of the
 distinguishing content:
 
-- **debugging** — needs the problem statement and where the code is; must ask whether it
+- **debugging** — needs the problem statement and where the code is; establishes whether it
   is analysis-only or hands-on (build/run/edit/recompile); `compute-sanitizer`,
   `valgrind4hpc`; **may submit jobs only under an explicit node-hour budget** ([§budget-rule](#budget-rule)).
 - **engineering** — changes LQCD software, never the handbook. Needs the change contract (what
@@ -1958,7 +1959,7 @@ distinguishing content:
   and base under review, and whether the work is analysis-only or hands-on. It inventories the
   interfaces the change crosses and their consumers, builds base and change in separate trees,
   derives the build matrix from dispatch, requires every new test to fail without the change,
-  and validates in layers. A defect in code the change did not touch is a declared debugging
+  and validates in layers. A defect in code the change did not touch is an announced debugging
   phase; a source change kept because it measured better is tuning. Its deliverable is an
   unstaged change, or scoped findings on another author's, never a commit or a review comment
   unless explicitly requested. **May submit jobs only under an explicit node-hour budget**
@@ -1970,7 +1971,7 @@ distinguishing content:
   hypotheses**, each naming the evidence it rests on and the fraction of runtime it claims.
   **Every figure a hypothesis cites is one the extraction tool emitted**
   ([§profile-analysis](#profile-analysis)). It diagnoses and does not search: applying a change
-  and remeasuring is tuning, and that transition is declared, not drifted into
+  and remeasuring is tuning, and that transition is announced, not drifted into
   ([§work-mode-currency](#work-mode-currency)). A capture run consumes allocation like any other,
   so it **may submit jobs only under an explicit node-hour budget** ([§budget-rule](#budget-rule)).
 - **benchmarking** — needs a frozen candidate and workload, the target quantity, the
@@ -2003,7 +2004,8 @@ The mode follows the **immediate decision**, not the presence of a timer or prof
 profile to find out where the time goes is performance. Measuring
 a candidate while deciding what to try next is tuning. Measuring a fixed candidate to estimate
 its performance or cost is benchmarking. A campaign may pass through debugging, engineering,
-performance, tuning, benchmarking, and production in sequence; exactly one governs each phase.
+performance, tuning, benchmarking, and production in sequence or interleave them; exactly one
+governs each measurement, claim and deliverable.
 
 <a id="trial-is-an-instrument"></a>
 ### 7.1a. A trial is an instrument for costing production, not a small production run
@@ -2054,49 +2056,69 @@ and rankings only at solve counts it is explicitly given — so the share detach
 is unavailable to construct, while the exploratory path stays open.
 
 <a id="work-mode-currency"></a>
-### 7.2. Work mode is *current*, not permanent — and mostly not asked about
+### 7.2. Work mode is inferred and announced — and never asked about
 
-**It may change mid-session.** Real work slides from debugging into performance analysis,
-tuning, confirmatory benchmarking, and production without anyone starting a new session, and
-a mode that could only be set once would either route wrongly after the task moved or force
-pointless restarts.
+**It is inferred, because the request reveals it.** The mode follows the immediate decision
+([§work-modes](#work-modes)), which Tier 0 already has the agent derive to route Tier-2 leaves.
+"Run this benchmark" and "debug why this benchmark is wrong" are indistinguishable from the
+environment but not from the request, and a startup question comes before the request exists.
+The agent reads the mode from the request, the working project's instructions and files, and
+what the session is doing.
 
-**But it changes only by explicit declaration.** The agent states the mode it is operating
-under and reloads that mode doc when it changes; it never drifts silently, because the
-conventions differ in ways that would otherwise be applied to the wrong work. The agent may
-identify a phase boundary and recommend the exact next mode, but it remains under the current
-mode until the operator declares the transition.
+**It is announced, because silent drift is the failure.** The modes' conventions differ and
+would otherwise be applied to the wrong work. At the first substantive task and at every shift
+the agent states in one line the modes it is working under and why, and loads each mode doc not
+yet loaded, so a wrong reading costs the operator one sentence to correct. An operator
+statement of the mode wins over any inference. After a context compaction the agent derives and
+announces the mode again, because the mode docs went with the summary.
 
-**What the session asks for, it asks for only once, and only when it cannot know.**
+**It may be several, or none.** An engineering change that uncovers an older defect, or a
+profile read inside a tuning loop, uses two modes' methods and loads both docs. Work that fits
+no mode gets none: the agent says so, loads no mode doc, and works under the standing rules and
+task-time routing.
 
-| | How it is established |
-|---|---|
-| machine | **detected** — `tools/detect-machine.sh` |
-| software + version | **detected** — `pwd`, `git remote -v`, `git rev-parse HEAD` |
-| nearest validated stack | **derived** — current environment vs. `machines/<name>/stacks/` ([§stacks](#stacks)) |
-| work mode | **asked** — not inferable, see below |
-| handbook mode | **defaulted to user**; developer is declared, never inferred ([§handbook-modes](#handbook-modes)) |
+**But each measurement, claim and deliverable belongs to exactly one mode.** The boundaries
+between modes are rules about evidence, so they bind the evidence, not the session. A
+measurement that informed the choice of a later candidate is exploratory whatever the session
+announced, and a benchmark series is confirmatory because its candidate and contract were
+recorded before it ran ([§the-loop](#the-loop)). A rule keyed on a mode likewise binds the act:
+the production exemption from run instrumentation ([§batch-scripts](#batch-scripts)) belongs to
+a job running settled campaign work. Where two modes in play limit one act differently, the
+stricter applies.
 
-`lqcd-start-session` reports what it detected and asks only about what is left. In practice
-that is one question, not three. **Work mode is the one thing the filesystem cannot reveal**
-— "run this benchmark" and "debug why this benchmark is wrong" are indistinguishable from
-the environment and carry different conventions. Removing one mandatory exchange from every
-session is a real saving across hundreds of sessions; asking the one question that carries
-information is not.
+**Three crossings need the operator's confirmation, not only an announcement**, because each
+raises what the agent may change or claim and no gate on submission, accounts or commits
+catches it:
+
+1. **Changing a frozen benchmark contract** — the candidate, workload or measurement contract
+   of a series under way. The change ends the series; what follows is tuning evidence.
+2. **Changing a settled production candidate** — any parameter, build or workflow choice of a
+   campaign in production.
+3. **Moving from analysis-only to hands-on** — editing source, rebuilding, or running the code.
+   The request decides which applies; where it does not, the work is analysis-only.
+
+The agent names the crossing and waits. Every other shift proceeds on its announcement.
+
+**At startup the session asks about the work, not the mode.** Machine, software and stack are
+detected ([§stacks](#stacks)) and the handbook mode defaults to user
+([§handbook-modes](#handbook-modes)). Where the project's instructions or files make the next
+action evident, the agent names it and asks whether to proceed; otherwise it asks what to work
+on.
 
 <a id="handbook-modes"></a>
 ### 7.3. Handbook modes (two, orthogonal to the above)
 
-One work mode **and** one handbook mode are in force at all times. The handbook mode
-decides what the agent may *write*; the work mode decides what it is *doing*.
+Exactly one handbook mode is in force at all times, beside whatever work modes are in play.
+The handbook mode decides what the agent may *write*; a work mode describes what it is *doing*.
 
 **Work modes classify work on LQCD software and campaigns; handbook development is never one of
 them.** Writing the handbook's tools, schemas, tests and leaves is governed by developer mode
 alone — its approval gate, its validator and its change-proposal harness — and by no work
-mode's method or gates, engineering's included. Declaring developer mode leaves the current work
-mode in place, still describing the project work in the working directory. A job that handbook
-work needs, such as a run that validates a stack or calibrates a probe, is project work and
-falls under the current work mode like any other.
+mode's method or gates, engineering's included. Declaring developer mode changes no work
+mode: those keep describing the project work in the working directory, and a session doing only
+handbook development has none. A job that handbook work needs, such as a run that validates a
+stack or calibrates a probe, is project work and falls under the work mode that fits it like
+any other.
 
 - **user mode** (default) — the handbook is read-only. The agent may write to `inbox/`
   and nowhere else in the repo, *even under auto-accept permissions*. Before creating an
@@ -2642,11 +2664,12 @@ production state, repetitions, correctness checks, and uncertainty treatment. A 
 confirmation set whose candidate and protocol were fixed before its results were observed may
 satisfy this requirement; an exploratory winning run may not be relabeled after the fact.
 
-**A measured-series parameter change is a mode boundary.** Once a solver, decomposition,
+**A measured-series parameter change is an evidence boundary.** Once a solver, decomposition,
 node count, build option, runtime parameter, workload definition, or warm-state contract is
-changed adaptively, the current evidence belongs to tuning. A new benchmarking series begins
-only after the candidate and measurement contract are frozen and the operator explicitly
-declares benchmarking mode.
+changed adaptively, the evidence from then on belongs to tuning, and making that change inside
+a frozen series is a confirmed crossing ([§work-mode-currency](#work-mode-currency)). A new
+benchmarking series begins only after the candidate and measurement contract are frozen and
+recorded, before its first measured run.
 
 **Not every prediction record earns a handbook change.** Step 4 is a judgement about value
 and durability, made against [§admission-test](#admission-test), not an automatic promotion.

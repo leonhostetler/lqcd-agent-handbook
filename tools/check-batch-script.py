@@ -505,7 +505,7 @@ def main() -> int:
     parser.add_argument("script", type=pathlib.Path)
     parser.add_argument("--machine", help="machine profile name, enabling directive checks")
     parser.add_argument("--work-mode",
-                        help="current work mode; outside production a missing accelerator "
+                        help="work mode the job belongs to; outside production a missing accelerator "
                              "memory sampler is raised from a note to a warning")
     args = parser.parse_args()
 

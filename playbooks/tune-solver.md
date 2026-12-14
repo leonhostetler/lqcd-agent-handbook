@@ -195,4 +195,4 @@ scope, validated stack, objective, resource placement, warm state, correctness e
 and uncertainty.
 
 The winner is a tuning candidate, not a benchmark result. Freeze it, define independent
-confirmation, and recommend an explicit transition to benchmarking mode.
+confirmation, and announce the shift to benchmarking.

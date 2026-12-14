@@ -117,10 +117,10 @@ class SliceOneMachineTests(unittest.TestCase):
         self.assertIn(detector, text)
         self.assertIn("do not open `machines/INDEX.md`", normalized)
         self.assertIn("any `machines/*/machine.yaml`", normalized)
-        self.assertIn("Only after the current work mode is stated", normalized)
+        self.assertIn("Do not ask for a work mode", normalized)
         self.assertIn("open only `machines/<machine>/machine.yaml`", normalized)
         self.assertIn("Do not inspect stacks for any other machine", normalized)
-        self.assertIn("read exactly `modes/<work-mode>.md`", normalized)
+        self.assertIn("read `modes/<work-mode>.md` for each mode announced", normalized)
         self.assertLess(
             text.index(detector),
             text.index("## 5. Establish modes"),

@@ -4,8 +4,7 @@ Engineering mode changes LQCD software on purpose — MILC, QUDA, and the other 
 campaign builds and runs. It adds or extends a capability, restructures code, changes an
 interface, ports to a new platform, or reviews and validates a change another author proposed.
 Its deliverable is a change whose behavior matches a stated contract, validated to a stated
-scope and ready for review. The mode changes only when the operator explicitly declares a
-different work mode.
+scope and ready for review. The mode is inferred and announced, and may run beside others: see [`conventions/work-modes.md`](../conventions/work-modes.md), which also names the crossings that need operator confirmation.
 
 This is a **work** mode, and it covers that software only. **It never covers developing the
 handbook itself**: the handbook's tools, schemas, tests and leaves are developer-mode work under
@@ -19,13 +18,13 @@ The mode follows the immediate decision, not the fact that source is being edite
 
 - **Debugging** finds the cause of a defect in code that already exists and makes the narrowest
   justified correction. A defect in the change under construction is part of engineering; a
-  defect found in code the change did not touch is a debugging phase, declared as one.
+  defect found in code the change did not touch is a debugging phase, announced as one.
 - **Tuning** keeps a source change *because it measured better* against an objective. When
   candidates are selected by measurement, the work is tuning, and `modes/tuning.md` governs
   trials that change source. When the change is required by a capability, structure, or
   interface contract and is accepted on correctness, it is engineering.
 - **Performance** diagnoses where time goes. Engineering may ask for a performance check of its
-  change, but the profile analysis is a declared performance phase.
+  change, but the profile analysis is an announced performance phase.
 - **Benchmarking** measures a frozen candidate. A claim about the speed of a finished change is
   a benchmark claim and needs that mode's contract.
 - **Building a stack** to run existing software is not engineering. Use
@@ -138,5 +137,5 @@ findings are listed; and the tree is handed off unstaged with a suggested commit
 for another author's change, the verdict and findings are scoped to the head they were
 observed on. Before closing, run the automation checkpoint in
 [`conventions/repeated-work.md`](../conventions/repeated-work.md) and record its outcome,
-including candidates deliberately left manual. A transition to debugging, performance, tuning,
-benchmarking, or production requires another explicit operator declaration.
+including candidates deliberately left manual. A shift to debugging, performance, tuning,
+benchmarking, or production is announced under [`conventions/work-modes.md`](../conventions/work-modes.md).

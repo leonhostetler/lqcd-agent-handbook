@@ -1,7 +1,7 @@
 # Handbook Index
 
 - `conventions/` — shared HISQ vocabulary, running, and measurement rules.
-- `modes/` — current work-mode and handbook-mode behavior.
+- `modes/` — work-mode and handbook-mode behavior.
 - `machines/` — site capabilities, node types, stacks, and incidents.
 - `software/` — intrinsic knowledge, builds, solver implementations, and incidents.
 - `ensembles/` — published ensemble facts and scoped recommendations.

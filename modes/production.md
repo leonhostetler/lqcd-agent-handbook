@@ -3,8 +3,7 @@
 Production mode executes and monitors a settled campaign. The workload, software stack,
 runtime parameters, resource shape, completion contract, and correctness checks are frozen
 before campaign work begins. Production mode does not select among candidates or establish new
-performance claims. It changes only when the operator explicitly declares a different work
-mode.
+performance claims. The mode is inferred and announced, and may run beside others: see [`conventions/work-modes.md`](../conventions/work-modes.md), which also names the crossings that need operator confirmation.
 
 A production campaign may outlive any one agent session. Its authoritative operational memory
 must therefore be durable, structured state in the working project, not an agent's context,
@@ -103,9 +102,9 @@ agent transcripts as the knowledge store.
   executable, workload, execution path, and acceptance contract. Record the defect, repair, and
   affected attempts.
 - A suspected code or input defect requires debugging. Choosing a different candidate requires
-  tuning. Establishing performance or cost for a changed setup requires benchmarking. Recommend
-  the applicable transition, but remain in production mode until the operator explicitly
-  declares it.
+  tuning. Establishing performance or cost for a changed setup requires benchmarking. Announce
+  the shift; anything that would change the settled candidate is a crossing that needs operator
+  confirmation first.
 - Do not silently mix work produced by different software, input, resource, or persistent-state
   identities. Split the manifest into explicitly identified campaign strata when the operator
   approves a necessary change.
@@ -263,6 +262,6 @@ is accepted, explicitly withdrawn by the operator, or recorded with a bounded un
 no duplicate or untracked attempts remain active; scheduler and application evidence and
 resource consumption are reconciled; raw evidence and derived-product provenance are retained;
 and the contract, ledgers, final handoff, and closure summary are consistent and sufficient for
-another operator to audit or resume the campaign safely. Before closing, run the automation checkpoint in [`conventions/repeated-work.md`](../conventions/repeated-work.md) and record its outcome, including candidates deliberately left manual. Any change to the frozen setup or
-investigation beyond failure triage requires an explicit transition to debugging, engineering,
-performance, tuning, or benchmarking mode.
+another operator to audit or resume the campaign safely. Before closing, run the automation checkpoint in [`conventions/repeated-work.md`](../conventions/repeated-work.md) and record its outcome, including candidates deliberately left manual. Any change to the frozen setup
+needs operator confirmation, and investigation beyond failure triage is announced as debugging,
+engineering, performance, tuning, or benchmarking under [`conventions/work-modes.md`](../conventions/work-modes.md).

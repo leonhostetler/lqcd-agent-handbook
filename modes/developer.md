@@ -7,10 +7,10 @@ and the next action. `DEVLOG.md` holds the episode record and is **not** read at
 start; open it by name only when you need the evidence behind a decision.
 
 Developer mode alone governs handbook development, including the handbook's tools, schemas and
-tests. No work mode covers it, engineering included, and declaring developer mode does not
-change the current work mode, which keeps describing the project work. A job that handbook work
-needs, such as a run that validates a stack or calibrates a probe, is project work under that
-work mode.
+tests. No work mode covers it, engineering included, and declaring developer mode changes no
+work mode: those keep describing the project work, and a session doing only handbook development
+has none. A job that handbook work needs, such as a run that validates a stack or calibrates a
+probe, is project work under the work mode that fits it.
 
 ## Before editing
 
