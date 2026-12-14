@@ -755,6 +755,13 @@ the job.
 
 - **Run a copy, never the real job directory.** The point is to reach *past* the preflight,
   which means the script will create and write things.
+- **A job directory that exists only on the machine is named, not faked.** A script prepared
+  away from where it will run names its job directory by its path on the machine. Give the
+  harness that path with `--job-dir-as`; it maps the path onto the job copy, as it maps the
+  script's own directory. Without it the script meets an empty directory and its own
+  job-directory assertion stops the positive control. The option maps a path and nothing
+  else, so the receipt still certifies a start by the scheduler's submit command. `[source]`,
+  harness 1.8.0.
 - **Present the scheduler's environment, not your shell's.** The working directory is what the
   directive pins, or, where the scheduler has none, where its surface record says an unpinned
   job starts; the submission-directory variable names a directory that is *not* the job

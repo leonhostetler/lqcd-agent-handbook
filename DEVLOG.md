@@ -8945,3 +8945,38 @@ not give; no Vera Vera nodes; `$WORK` names a missing path; no `qlimits`.
 - `incidents/`: searched; no statement about queues, the node definition or the charge.
 - `tests/test_horizon_machine.py`: the node count, GPUs per node and first-section pins were
   **amended** with the profile and notes.
+
+## 2026-12-14 — Dry-run harness 1.8.0: a job directory that exists only on the machine
+
+A probe script for Aurora was prepared on a laptop, where the job directory on the machine's
+project filesystem does not exist. The script named that directory by its absolute path, as
+`machines/aurora/notes.md` requires under PBS. The harness maps only the script's own local
+directory onto the job copy, and maps any `--rewrite-root` onto an empty sandbox directory, so
+the script entered an empty directory and its job-directory assertion stopped the positive
+control. The script was right; the harness had no way to be told where the job directory is.
+
+**Change.** `--job-dir-as /ABSOLUTE/PATH` adds one rewrite, from that path to the job copy.
+A relative value is refused. The receipt entry records the value as `job_dir_as`. Nothing else
+in the environment model changes. With the option the same script passed its positive control,
+and a perturbed required-file name fired its assertion. That run then exposed a reference to a
+scheduler variable no surface declares, which was the harness working as intended.
+
+**Tests.** `test_job_directory_named_by_its_path_on_the_machine` and
+`test_job_dir_as_must_be_absolute`; both fail on 1.7.1.
+
+**Not changed, deliberately.** The harness still models a start by the scheduler's submit
+command: a spool copy as `$0`, and the surface's unpinned start directory. How a job started
+through a facility API differs from that has not been observed, so nothing models it.
+
+**Reconciliation.** Every statement about the job directory and its mapping in
+`conventions/batch-scripts.md`, step 9:
+- "Run a copy, never the real job directory": **confirmed**; the option maps onto the copy.
+- "A root rewrite reaches every text file in the copy, hashed inputs included": **confirmed**,
+  and it applies to this rewrite too.
+- "Two things the harness passes through untouched" (`--env`, `--module-env`, `--stub`):
+  **confirmed**, unchanged.
+- The job-directory recipe under "The script's own directory is not `$0`": **confirmed**.
+- `machines/aurora/notes.md`, "Change to the job directory by absolute path first":
+  **confirmed**; this change is what lets the harness run a script that follows it from
+  another machine.
+A new bullet was added to step 9. Nothing was amended or deleted.

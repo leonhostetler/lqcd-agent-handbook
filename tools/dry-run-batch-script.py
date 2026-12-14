@@ -24,6 +24,13 @@ So the environment model is the point, and it is deliberately unlike the shell i
   * the environment is otherwise empty (`env -i`), so a startup file or an exported shell
     function cannot put a real command back ahead of a stub.
 
+The job directory is normally the directory the script sits in. When the script is prepared
+somewhere else -- a staging directory, or a different machine from the one it will run on --
+it names its job directory by a path that does not exist here. `--job-dir-as /ABSOLUTE/PATH`
+gives that path, and it is mapped onto the job copy exactly as the script's own directory is.
+It changes nothing else in the model: the run is still what the scheduler's submit command
+would start.
+
 Modules are a shell function, as Lmod's are, defined in a harness-owned file passed through
 BASH_ENV. It records what the script loads and, when the script runs `module reset` or
 `module load`, exports each `--module-env KEY=VALUE` into the script's own shell. An
@@ -98,7 +105,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "1.7.1"
+VERSION = "1.8.0"
 
 # Frontend tooling paths an agent sandbox materialises as unreadable placeholders in whatever
 # directory the session's shell stands in -- including a job directory. They are never job
@@ -162,6 +169,10 @@ def parse_args(argv=None):
     ap.add_argument("--rewrite-root", action="append", default=[], metavar="REAL=NAME",
                     help="map an absolute root the script names onto a sandbox directory; "
                          "the script's own directory is always mapped")
+    ap.add_argument("--job-dir-as", metavar="/ABSOLUTE/PATH",
+                    help="absolute path the job directory has on the machine, when the script is "
+                         "prepared somewhere else; mapped onto the job copy, like the script's "
+                         "own directory")
     ap.add_argument("--stand-in", action="append", default=[], metavar="PATH:BYTES",
                     help="sparse file of exactly BYTES at PATH (after rewriting); repeatable")
     ap.add_argument("--exclude", action="append", default=[], metavar="NAME",
@@ -497,6 +508,11 @@ def main(argv=None) -> int:
         shutil.copytree(real_dir, job, symlinks=True, ignore=ignore)
 
         rewrites = [(str(real_dir), str(job))]
+        if args.job_dir_as is not None:
+            machine_dir = args.job_dir_as.rstrip("/")
+            if not machine_dir.startswith("/"):
+                raise Refusal(f"--job-dir-as needs an absolute path, got {args.job_dir_as!r}")
+            rewrites.append((machine_dir, str(job)))
         for spec in args.rewrite_root:
             real, _, name = spec.partition("=")
             if not real.startswith("/") or not name or "/" in name:
@@ -622,6 +638,8 @@ def main(argv=None) -> int:
         print(f"    machine {args.machine}; cwd {where};"
               f" {surface['submit_dir_variable']} is not the job directory; $0 is a spool copy;"
               f" {rewritten_files} copied file(s) had roots rewritten")
+        if args.job_dir_as is not None:
+            print(f"    job directory on the machine: {args.job_dir_as}")
         print(f"    module env at reset/load: {', '.join(module_env_keys) or 'none'}")
         if args.script_args:
             print(f"    script arguments: {shlex.join(args.script_args)}")
@@ -706,6 +724,7 @@ def main(argv=None) -> int:
             entry = {"utc": utc_now(), "kind": kind, "detail": detail, "rc": rc,
                      "machine": args.machine, "step_refusals": len(refused),
                      "module_env": module_env_keys, "script_args": args.script_args,
+                     "job_dir_as": args.job_dir_as,
                      "timed_out": timed_out, "leftover_processes": leftover}
             if kind == "positive":
                 entry["passed"] = passed

@@ -244,6 +244,27 @@ class DryRunHarnessTests(unittest.TestCase):
         after = sorted(p.relative_to(self.jobdir) for p in self.jobdir.rglob("*"))
         self.assertEqual(before, after)
 
+    def test_job_directory_named_by_its_path_on_the_machine(self):
+        """A script prepared away from where it will run names a job directory that does not
+        exist here. Before 1.8.0 nothing could map that path onto the job copy."""
+        machine_dir = "/no-such-machine-root/campaign/trial"
+        script = self.jobdir / "job.sbatch"
+        script.write_text((HEAD + PWD_RECIPE + TAIL).format(jobdir=machine_dir, gauge=self.gauge))
+        result = self.run_harness(script)
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertNotIn("POSITIVE CONTROL PASSED", result.stdout)
+        result = self.run_harness(script, "--job-dir-as", machine_dir)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("POSITIVE CONTROL PASSED", result.stdout)
+        self.assertEqual(self.receipt(script)["positive"]["job_dir_as"], machine_dir)
+        self.assertFalse(Path(machine_dir).exists())
+
+    def test_job_dir_as_must_be_absolute(self):
+        script = self.write_script(PWD_RECIPE)
+        result = self.run_harness(script, "--job-dir-as", "campaign/trial", "--no-receipt")
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIn("--job-dir-as needs an absolute path", result.stdout)
+
     def test_sandbox_placeholders_in_the_job_directory_are_not_copied(self):
         """An agent sandbox leaves unreadable tooling placeholders where its shell stands."""
         script = self.write_script(PWD_RECIPE)
