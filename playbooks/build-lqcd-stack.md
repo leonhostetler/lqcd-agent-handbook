@@ -113,6 +113,13 @@ an existing build directory without explicit authorization. For a compute-node b
 the accelerators the build's checks need on the allocation and on the step, as the machine's
 notes require, and run every check before creating the build directory.
 
+**Compare a reference build script with the nearest validated stack before the first build.**
+When the build follows a reference script, such as an upstream sample, a site recipe, or the
+operator's own script, set its toolchain lines beside the stack's: the modules it loads, the
+compilers, the MPI, the accelerator toolkit, and the link flags. Compare an unversioned module
+name by what it loads today. Report every difference to the operator and ask which side to
+build with; do not choose one. Record the answer in the working project.
+
 ## 5. Configure and build
 
 Follow the software's `build.md` and the selected application guide, combining profile-owned
@@ -145,6 +152,27 @@ statuses where applicable, and terminal result.
 A tuning-population run is validation, not a benchmark. Keep raw scheduler outputs, job
 identifiers, allocation data, and user-specific paths in the working directory. Do not
 submit without the budget authority from step 4.
+
+## When a build, link, or launch fails
+
+Do this before any other diagnosis and before proposing any workaround:
+
+1. **Compare what failed with the nearest validated stack on this machine**: the loaded modules
+   with their versions, the compilers, the MPI and its transport library, the link line, and the
+   runtime environment. Read that stack's notes and the machine leaves they link to. A site
+   change since the validation appears as a difference from the stack's record.
+2. **Report the differences, then reproduce with the stack's exact toolchain.** Where the
+   operator chose the other side in the comparison of step 4, report the failure and offer the
+   stack's toolchain as the first candidate; do not switch without asking.
+3. **If the stack's own toolchain fails too, the site has moved.** Find what the stack's
+   libraries need and no longer find, report it, and treat it as a candidate handbook correction.
+4. **A way forward that turns off or downgrades something the stack demonstrates is a
+   capability loss.** Follow
+   [`../conventions/capability-preserving-fixes.md`](../conventions/capability-preserving-fixes.md)
+   before proposing it.
+
+Where no stack exists on this machine, use the nearest stack elsewhere for the software-side
+options and say that the machine side is unvalidated.
 
 ## 7. Record only demonstrated scope
 

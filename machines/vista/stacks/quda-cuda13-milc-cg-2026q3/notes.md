@@ -43,6 +43,11 @@ module load nvidia/26.1 cuda/13.1 openmpi/5.0.9 cmake/4.1.1
 `systems/Vista/compile_quda.sh` does. CMake reports the CUDA compiler as NVIDIA 13.1.80 with
 host compiler NVHPC 26.1.0. Load the same modules at run time.
 
+**Since 2026-12-16 these modules do not put `libhcoll` on the library path, and this Open MPI
+does not load without it.** Add the directory named in
+[`../../cuda-openmpi-libhcoll.md`](../../cuda-openmpi-libhcoll.md) after loading them, at build
+and at run time. The same modules then loaded UCX 1.22.0, not the 1.20.0 recorded here.
+
 ## Configure and build
 
 ```bash
@@ -57,7 +62,8 @@ cmake --build "$QUDA_BUILD_DIR" --target install --parallel 32
 ```
 
 Build on a compute node; the login-node limits in [`../../notes.md`](../../notes.md) rule
-out this parallelism. Configure downloads QMP, QIO, Eigen, and CCCL. Keep
+out this parallelism. A login-node build at 4 parallel jobs took about 31 minutes on
+2026-12-16. Configure downloads QMP, QIO, Eigen, and CCCL. Keep
 `CMAKE_INSTALL_LIBDIR=lib`: the reason is the same as for the cuda12 stack
 ([`../quda-cuda12-milc-cg-2026q3/notes.md`](../quda-cuda12-milc-cg-2026q3/notes.md)).
 Under this toolchain the build ran without errors and the installed tests resolved every

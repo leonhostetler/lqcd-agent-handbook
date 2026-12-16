@@ -19,6 +19,11 @@ Before editing, building, or running anything:
    as leads until reconciled with the current source and environment.
 4. Resolve the machine, node type, and nearest validated stack. No matching stack is normal in
    debugging mode; report the unvalidated scope instead of treating it as established behavior.
+   When the symptom is a build, link, or launch failure and a stack exists, compare with it
+   first, as [`playbooks/build-lqcd-stack.md`](../playbooks/build-lqcd-stack.md) describes under
+   "When a build, link, or launch fails". A way forward that turns off a capability the stack
+   demonstrates follows
+   [`conventions/capability-preserving-fixes.md`](../conventions/capability-preserving-fixes.md).
 
 ## Debugging method
 

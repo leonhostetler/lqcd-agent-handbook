@@ -81,7 +81,9 @@ is therefore not evidence that GDR worked; see below.
   [`stacks/quda-cuda13-milc-cg-2026q3/notes.md`](stacks/quda-cuda13-milc-cg-2026q3/notes.md)
   and
   [`stacks/milc-cuda13-quda-ks-spectrum-2026q3/notes.md`](stacks/milc-cuda13-quda-ks-spectrum-2026q3/notes.md).
-  GDR works there with UCX's default transports.
+  GDR works there with UCX's default transports. Since 2026-12-16 that Open MPI needs one
+  library directory added by hand:
+  [`cuda-openmpi-libhcoll.md`](cuda-openmpi-libhcoll.md).
 - **On an `openmpi/5.0.5` build, set `UCX_TLS=^gdr_copy`.** It removes the failing
   combination and kept registered zero-copy in the one-node check above. It has not been run
   across nodes or timed, and it gives up `gdr_copy`'s small-message path.
@@ -89,7 +91,9 @@ is therefore not evidence that GDR worked; see below.
   device memory through host memory. Results are correct; GPUDirect RDMA is not in use.
 - Restricting QUDA's dslash policies (host-staged `0,1` or zero-copy-pack `10,11`) or setting
   `QUDA_ENABLE_GDR=0` avoided the failure in the tests too, by never handing a device send
-  buffer to MPI. Those are ways around the transport, not fixes.
+  buffer to MPI. Those are ways around the transport, not fixes; using one is a capability
+  loss under
+  [`../../conventions/capability-preserving-fixes.md`](../../conventions/capability-preserving-fixes.md).
 
 ## Checking GDR on one node, without a batch job
 

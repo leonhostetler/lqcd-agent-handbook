@@ -9053,3 +9053,78 @@ retired phrases match the old rule. The mode-list parser now also reads an "and"
 **Not checked by any test.** Whether a session actually announces a mode, or stops at a
 crossing. That is behaviour, and the reopen trigger on the Work mode decision is the record of
 what to watch for.
+
+## 2026-12-16 — A capability loss is not a fix; compare with the validated stack first
+
+**What happened.** A session driving Vista remotely built QUDA and MILC from the upstream
+`systems/Vista` scripts. Their module lines resolve today to two different Open MPI builds,
+neither the validated one. The MILC link failed on `libhcoll.so.1`, needed by the CUDA-aware
+Open MPI. The session diagnosed from scratch, linked against the Open MPI without CUDA support,
+and proposed a run with `QUDA_ENABLE_GDR=0`. The operator refused. The validated stack's
+toolchain then failed the same way until the NVHPC bundle's `hcoll` directory was added to
+`LD_LIBRARY_PATH`; with it both codes built and a four-node run completed with GDR in force.
+
+**Why the handbook did not prevent it.** The facts were present: the Vista notes say to choose
+the MPI from a validated stack, and the runtime leaf lists GDR as on. Nothing bound them to the
+moment of failure. The build playbook loaded the nearest stack at the start and said nothing
+about a failure or about a reference script that disagrees with the stack, and no rule covered
+a workaround that removes a capability.
+
+**Changes.**
+
+- `conventions/capability-preserving-fixes.md`, new: the operator's rule that a
+  capability-removing workaround comes last and needs explicit approval.
+- `playbooks/build-lqcd-stack.md`: a reference script's toolchain is compared with the nearest
+  stack before the first build and every difference is put to the operator as a choice; a new
+  section orders what follows a build, link, or launch failure.
+- `modes/debugging.md` step 4 routes a build, link, or launch failure to both.
+- `software/quda/runtime-environment.md`: the GDR row forbids turning it off to get past a
+  failure.
+- `machines/vista/cuda-openmpi-libhcoll.md`, new, with pointers from `gpu-aware-mpi.md` and the
+  two cuda13 stack notes.
+- `machines/aurora/stacks/quda-sycl-milc-cg-2026q4/notes.md`: a link-flag regression on a newer
+  `feature/sycl`, found the same day.
+
+**Operator rulings on the proposal.** The stack does not win a disagreement with a reference
+script automatically: the difference is the operator's choice. A rule that an untested
+assumption about compute nodes gets the smallest job first was declined as too restrictive. A
+note against copying the upstream Vista module lines was held back.
+
+**Reconciliation with existing statements.**
+
+- `software/quda/runtime-environment.md`, GDR row, "a machine may be the exception":
+  *confirmed*; the new sentence concerns a failure, not a machine's validated verdict.
+- `machines/vista/gpu-aware-mpi.md`, "Those are ways around the transport, not fixes":
+  *amended* with the pointer to the convention.
+- `machines/vista/gpu-aware-mpi.md`, the `openmpi/5.0.9` build "carries `RUNPATH` to UCX 1.20.0
+  and agrees with its environment": *left as written*; it records 2026-09-28. The same modules
+  loaded UCX 1.22.0 on 2026-12-16, which the new leaf records. The library's `RUNPATH` was not
+  re-read.
+- `machines/vista/stacks/quda-cuda12-milc-cg-2026q3/notes.md`, "`QUDA_ENABLE_GDR=0` and the
+  policy restrictions above also avoid it, without GDR": *confirmed* as a statement of fact; the
+  convention governs using it.
+- `machines/vista/stacks/quda-cuda13-milc-cg-2026q3/notes.md`, "the installed tests resolved
+  every library on the first attempt" and "Build on a compute node": *confirmed* as the record
+  of that validation; a dated paragraph and sentence were added beside them.
+- `machines/vista/notes.md`, "Choose the MPI module from a validated stack, not from the module
+  list": *confirmed*.
+- The Vista cuda13 `stack.yaml` files' `ucx` entries: *left as written*; a stack record is not
+  rewritten from a later run.
+- `machines/aurora/stacks/quda-sycl-milc-cg-2026q4/notes.md`, "Configure logs `With user
+  SYCL_LINK_FLAGS:`": *confirmed* at the stack's commit; the newer commit logs `Using
+  SYCL_LINK_FLAGS:`, recorded in the new subsection.
+- `playbooks/build-lqcd-stack.md` step 3, "Escalate to those diagnostics only after a compile or
+  link failure", and step 2, "Never substitute another remote or revision after a failure":
+  *confirmed*; the new section says what comes first after the failure.
+
+**Not changed.** `ARCHITECTURE.md` gains no decision row. Its Reference build scripts decision
+already says a sample script is evidence and the stack notes own the procedure, and the two
+developer documents stood at 249,903 of 250,000 bytes. Tier 0 is unchanged, with 25 bytes free;
+the rule is reached from the playbook, the debugging mode and two leaves.
+
+**Evidence limits.** The `libhcoll` fix rests on one login-node comparison, two builds and one
+four-node run. Whether a job on the validated modules fails at launch without the directory was
+not run. The Aurora fix is one failing and one passing build.
+
+**Not checked by any test.** Whether a session makes the comparison or stops before a
+capability loss. That is behaviour.

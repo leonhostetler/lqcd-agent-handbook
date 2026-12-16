@@ -47,6 +47,8 @@ the same commit rather than cleaning them: MILC compiles inside its source tree.
 
 The executable carries `RUNPATH` to the QUDA install and to Open MPI 5.0.9, so
 `LD_LIBRARY_PATH` can redirect it. Load `nvidia/26.1 cuda/13.1 openmpi/5.0.9` in the job.
+Since 2026-12-16 the link and the job also need the `libhcoll` directory named in
+[`../../cuda-openmpi-libhcoll.md`](../../cuda-openmpi-libhcoll.md).
 
 ## Launch and what the validation shows
 

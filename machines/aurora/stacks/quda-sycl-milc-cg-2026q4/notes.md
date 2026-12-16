@@ -10,6 +10,8 @@ sources:
   - https://github.com/lattice/quda/blob/0616968dec1858307efaa8ff181c9ebead44e0e0/lib/targets/sycl/target_sycl.cmake
   - https://github.com/lattice/quda/blob/0616968dec1858307efaa8ff181c9ebead44e0e0/lib/targets/sycl/comm_target.cpp
   - https://github.com/lattice/quda/blob/0616968dec1858307efaa8ff181c9ebead44e0e0/include/communicator_quda.h
+  - https://github.com/lattice/quda/blob/c13576f60a2dc50984380d1f2c8709cd915061e8/lib/targets/sycl/target_sycl.cmake#L126-L128
+  - https://github.com/lattice/quda/blob/c13576f60a2dc50984380d1f2c8709cd915061e8/lib/targets/sycl/target_sycl.cmake#L173-L184
 observed: "2026-10-01"
 observed_on:
   machine: aurora
@@ -79,6 +81,23 @@ Configure logs `With user SYCL_LINK_FLAGS:` followed by the value in force; chec
 needed at build time: device code is compiled ahead of time for `pvc`, and the installed
 `libquda.so` carries it in a `.tgtimg` section. The `milc-cg` profile values that equal QUDA's
 defaults are passed explicitly so the record does not depend on those defaults.
+
+### On a newer `feature/sycl`, the exported link flags can be ignored
+
+Observed 2026-12-16 at `c13576f60a2dc50984380d1f2c8709cd915061e8`; the stack's own commit is not
+affected. Commit `43280b2f9cecc6450d7bb1defed214e4d8514cc5` ("cache SYCL compile/link flags",
+2026-12-07) moved the exported value into a cache variable `SYCL_LINK_FLAGS`, filled from
+`SYCL_LINK_FLAGS_DEFAULT`. `[source]` The three lines that set the built-in defaults still
+assign a normal variable named `SYCL_LINK_FLAGS`, which is what later references read.
+
+- **Symptom:** configure logs `Using SYCL_LINK_FLAGS:` followed by the three defaults only,
+  and the `libquda.so` link fails with `Error: Device name missing`, because `-Xs "-device pvc"`
+  never reached the linker.
+- **Fix used** `[experiment]`: rename the variable on those three lines to
+  `SYCL_LINK_FLAGS_DEFAULT`. Configure then logged the exported flags and the build passed.
+  This is a local patch; it was not upstream at that commit.
+
+Check the configure line at any commit.
 
 The oneAPI linker writes `DT_RUNPATH`, not `DT_RPATH`, so the installed tests and a MILC
 executable linked against this install can be redirected by `LD_LIBRARY_PATH`. See
