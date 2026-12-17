@@ -9128,3 +9128,44 @@ not run. The Aurora fix is one failing and one passing build.
 
 **Not checked by any test.** Whether a session makes the comparison or stops before a
 capability loss. That is behaviour.
+
+## 2026-12-17 — Remote machines enter the architecture
+
+**What changed.** `ARCHITECTURE.md` gains [§remote-machines](ARCHITECTURE.md#remote-machines)
+and a locked-decision row for it; the Session start and Budget rows, the directory layout and
+the deny-list each gain a pointer. `ROADMAP.md` gains a slice row, obligations R.1 to R.6, and a
+rewritten MCP deferral. `handbook.yaml` raises `developer_docs.max_combined_bytes` from 250,000
+to 275,000. No leaf, playbook, tool or schema changed: the amendment precedes the tree.
+
+**Why now.** The operator had ruled on 2026-12-14 that the handbook was not to change until each
+machine's remote support was understood. By 2026-12-17 one test had passed on Aurora, Vista and
+Perlmutter, driven from a laptop with no login shell: upload the upstream build scripts, build
+QUDA and MILC, run the MILC sample on GPU nodes, analyse the output and copy it back. The three
+passes used three unrelated mechanisms for running a command and two for submitting, which is
+what separates the common rules from each facility's present interface.
+
+**Operator rulings recorded here.** One detected local machine and any number of declared remote
+machines, changeable in a session; every remote action names its machine; the local machine is
+never also remote; session start lists every machine with a remote record, with access and
+health; health is volunteered before a submission (a job had been submitted into an outage whose
+status word read `active`); a command channel is part of remote access, reversing the first
+draft, which had none; published API base URLs and facility transfer collections may enter the
+handbook; ceilings are per machine; remote access does not un-park MCP.
+
+**What the design deliberately leaves out.** No per-facility access schema: within one week one
+facility moved its API from version 1 to version 2 and made every file call a POST, the same
+facility began refusing a header it had accepted, and another's API refused every authenticated
+call throughout. No translation of batch directives into a structured job specification: one job
+on one machine has run that way. The record is prose per capability until a tool consumes it.
+
+**The byte budget.** The two developer documents stood at 249,903 of 250,000 bytes, which is why
+the previous entry added no decision row. This amendment adds 7,979 bytes. The operator set the
+limit to 275,000 as a standing value, in place of trimming unrelated sections in the same change.
+
+**Evidence limits.** The rules rest on three machines and one sample workload each. Frontier has
+a file route only, and Horizon has none. A remote submission is not yet seen by the submission
+guard (R.4), and nothing checks a structured job specification (R.5).
+
+**Not checked by any test.** Whether a session declares a remote machine before opening its
+profile, names the machine in each remote action, or checks health before submitting. Those are
+behaviour until R.1 and R.3 land.

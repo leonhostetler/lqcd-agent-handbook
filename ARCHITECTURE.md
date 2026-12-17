@@ -89,7 +89,8 @@ state, and a reader who wants to know "is this still open?" needs to look nowher
 | **Trial shape versus production workload** | A tuning or benchmarking trial runs few solves by design: it prices one-time and recurring cost cheaply so production can be costed at counts it never ran. Its own solve count is an instrument setting, and any share, ratio, ranking or winner derived from it carries the count it holds at. **Not a mandatory declaration** — where the production count is unknown the deliverable is `C(N) = I + N·R` and the crossover, so an exploratory campaign discovers its regimes instead of declaring them ([§trial-is-an-instrument](#trial-is-an-instrument)) | An objective appears whose ranking is genuinely solve-count-independent, or the crossover form proves unusable for a real decision |
 | **Engineering work mode** | A sixth work mode for changing, on purpose, the LQCD software a campaign builds and runs — MILC, QUDA and their dependencies — through a capability, a restructuring, an interface, a port, or the review and validation of another author's change, accepted on correctness against a stated contract. **Debugging** owns defects in code that already existed and **tuning** owns a source change kept because it measured better, and software-specific code-change rules stay in `software/<name>/development.md`. **It never covers the handbook itself**: the handbook's tools, schemas, tests and leaves are developed under developer mode alone ([§handbook-modes](#handbook-modes)). Named *engineering*, not *development*, because a near-homonym of developer mode would let a stated work mode be read as a grant of handbook write access ([§work-modes](#work-modes), [§handbook-modes](#handbook-modes)) | A session cannot classify a source change as engineering or tuning from its immediate decision, or the mode proves to carry no method beyond `software/<name>/development.md` |
 | **Performance and tuning boundary** | Performance **diagnoses**: it ingests a profile and produces a ranked, evidenced hypothesis list. Tuning **searches**: it applies a change, rebuilds, remeasures and selects. A profile-driven optimisation loop crosses the boundary and announces the crossing, so every figure is known as a diagnosis or as a trial result and never both; from an analysis-only session the crossing needs operator confirmation ([§work-modes](#work-modes), [§profile-analysis](#profile-analysis)) | A diagnosis phase proves to carry no decision content distinct from the search that follows it |
-| **Session start** | Machine and software are **detected**, not asked, and startup's **one question is about the work**, never the mode; a session logger or submission guard that is not ready produces a non-blocking offer in the orientation report, and in developer mode so does the tool Python, but only when no interpreter the dispatcher selects already carries the developer tools' packages ([§work-mode-currency](#work-mode-currency), [§session-logging](#session-logging)) | — |
+| **Session start** | The local machine and its software are **detected**, not asked, a remote machine is **declared** ([§remote-machines](#remote-machines)), and startup's **one question is about the work**, never the mode; a session logger or submission guard that is not ready produces a non-blocking offer in the orientation report, and in developer mode so does the tool Python, but only when no interpreter the dispatcher selects already carries the developer tools' packages ([§work-mode-currency](#work-mode-currency), [§session-logging](#session-logging)) | — |
+| **Remote machines** | A session has one **local machine**, detected, and any number of **remote machines**, each declared by the operator and acted on through that facility's services; a laptop is the case where the local machine is `unknown`. Every remote action names its machine, and the local machine is never also a remote one. What can be done on a machine from elsewhere is recorded **per capability**, from a call or the facility's documentation and never from a published interface alone. Ceilings, accounts and ledgers are per machine, a command channel is part of remote access, and every submission safeguard binds a remote submission as it binds a local one ([§remote-machines](#remote-machines)) | The facilities converge on one interface that every profiled machine implements alike, so a per-capability record would restate a single surface |
 | **Stale clones** | `lqcd-start-session` **auto-pulls** when upstream is a clean fast-forward and the tree is clean except for qualifying pending intake; otherwise it reports and stops ([§freshness-model](#freshness-model)) | — |
 | **Privacy-screening boundary** | Screen only the exact material crossing into the handbook: a user-mode inbox entry or a direct developer-mode change. Handbook privacy rules never mandate scanning, redacting, or rewriting the working project that holds source evidence ([§privacy-screening](#privacy-screening), [§handbook-modes](#handbook-modes)) | The repository's publication boundary changes |
 | **Concurrency** | Unique filenames for every user-mode write; `base_handbook_commit` on proposals. No branches, no PRs, no curator ([§freshness-model](#freshness-model)) | The handbook gains contributors beyond the operator |
@@ -100,7 +101,7 @@ state, and a reader who wants to know "is this still open?" needs to look nowher
 | **Batch submission scripts** | One universal Tier-2 convention leaf, loaded before writing, modifying or reviewing a batch script or preparing a submit command. Reached from a Tier-0 pointer **and from every task-time routing surface that can reach script work**, because the pointer alone was observed not to fire. Mechanically decidable rules move to `tools/check-batch-script.py`, which is **advisory lint, never a sandbox** — so the submit command is **intercepted**: a `PreToolUse` guard refuses it without a clean checker run and a current receipt from the shipped dry-run harness, which presents the scheduler's environment rather than the shell's. **Launch-time assertions are the last line of defence, never the first** ([§batch-scripts](#batch-scripts)) | A frontend without a pre-tool hook surface; the write-time guard landing |
 | **Run instrumentation** | In every work mode but production, a batch script on accelerated nodes starts a background accelerator-memory sampler covering the whole run; production is **exempt, not forbidden**. The rule lives in the batch-script leaf because that is where it binds. Its *presence* half is mechanically decidable and joins `tools/check-batch-script.py` as a note, raised to a warning when a non-production work mode is supplied; period and coverage stay with the reviewer. Motivated by teardown-printed counters: an aborted run yields no memory figure at all, and that is exactly the run that needed one. **Host memory is the same argument with no sampler**: the scheduler already measured per-step resident memory, so every script records its own step accounting at teardown, in every mode and with no production exemption, as a sampled lower bound rather than a peak ([§batch-scripts](#batch-scripts)) | A sampler's own overhead is shown to distort the measurement it serves, or a scheduler supplies equivalent per-device high-water accounting |
 | **Chargeable account** | **Never inferred** — not from a scheduler or environment default, an accounting query, another script in the working directory, or an archived campaign script. Enumerating available accounts is expected; selecting one is not ([§account-rule](#account-rule)) | The operator declares a standing per-campaign default account |
-| **Budget** | **Granted** in the opening message, **scoped** per-campaign, **tracked** in an append-only ledger in the working directory. Debit reserved cost at submit, reconcile down at completion. The handbook ships the format, never the numbers ([§budget-rule](#budget-rule)) | — |
+| **Budget** | **Granted** in the opening message, **scoped** per-campaign and, where a campaign spans machines, per machine ([§remote-machines](#remote-machines)), **tracked** in an append-only ledger in the working directory. Debit reserved cost at submit, reconcile down at completion. The handbook ships the format, never the numbers ([§budget-rule](#budget-rule)) | — |
 | **Test builds** | Build the complete available test suite by default. A reduced test build requires an **explicit operator instruction for that build**; record the opt-out and exact excluded targets. Test execution may remain focused on the validation contract | The complete suite cannot be compiled within available build resources and the operator adopts another standing policy |
 | **Session logging** | One frontend-neutral provenance contract with frontend-specific `Stop` loggers, a shared interpreter dispatcher and checker, and an offer-only installer. Logs are **operator-facing provenance backups**: agents do not read them unless the operator explicitly requests review, and authorized review treats them as private evidence rather than canonical knowledge ([§session-logging](#session-logging)) | The prose-only record proves insufficient for reconstructing what happened — see [§deferred-decisions](ROADMAP.md#deferred-decisions) |
 | **Interpreter selection** | One shared dispatcher probes caller-declared requirements and rejects any candidate that emits diagnostics. It probes the **handbook tool Python** first — a per-user virtual environment built on request from pinned requirements, at a per-user location and never inside a clone — then `PATH`, whose scan never loads a module. A caller whose output a human reads may opt into **discovering** module-provided interpreters, enumerated from the module system and never named in the tool. Operational tools declare no third-party requirement, so any Python 3.10+ serves them ([§session-logging](#session-logging), [§runtime-data](#runtime-data)) | A caller needs an interpreter that neither the tool Python, `PATH` nor the module system exposes |
@@ -224,6 +225,7 @@ lqcd-agent-handbook/
 │   ├── running.md             # env-var capture, verbosity, sacct/scontrol/nvidia-smi
 │   │                          #   logging, session logging (§session-logging),
 │   │                          #   the job-submission budget rule and its ledger
+│   ├── remote-machines.md     # acting on a declared remote machine (§remote-machines)
 │   └── measurement.md         # conditional first-solve exclusion for a homogeneous
 │                              #   steady-state solver series; tunecache state; CONGRAD5
 │                              #   counting; valid benchmark comparisons
@@ -251,6 +253,8 @@ lqcd-agent-handbook/
 │       │       ├── stack.yaml #   e.g. quda-cuda12-2026q3/, milc-quda-2026q3/
 │       │       └── notes.md
 │       ├── notes.md           # prose: gotchas, folklore-with-evidence, workarounds
+│       ├── remote-access.md   # what can be done on this machine from elsewhere, per
+│       │                      #   capability; loaded when it is declared (§remote-machines)
 │       ├── performance.yaml   # PERFORMANCE REFERENCES (§performance-references): reproduced,
 │       │                      #   stack-linked throughput rows; schema-validated, canonical
 │       ├── performance.md     # interpretation, plus a table GENERATED from performance.yaml
@@ -1504,6 +1508,69 @@ from inside, with no external knowledge, identically on every machine.
 
 **The residual failure mode.** Launcher arguments, environment variables, and the loaded adapter can still identify different clones, or a marker can be reset mid-session. The frontend preflight validates the normalized root, declared entrypoint, adapter skill, and common markers together. Any disagreement is trap T2's sibling and takes the same response as [§freshness-model](#freshness-model): **report and stop, never guess.**
 
+<a id="remote-machines"></a>
+### 4.7. Remote machines: one detected, any number declared
+
+A session acts on the machine its shell runs on, and may act on others through a facility's
+services: an API, a transfer service, a command endpoint. The first is the **local machine**,
+detected by `detect-machine.sh` and never declared; a laptop is the case where it is `unknown`.
+Each other is a **remote machine**, declared by the operator and never inferred, and the set may
+change during a session. Working on a machine from its own shell is the case with none.
+
+- **Every remote action names its machine.** There is no current target for a tool to fall back
+  on: with several machines loaded, a default is how a job lands on the wrong one.
+- **The local machine is never also a remote machine**, so each machine has one route in a
+  session and one set of safeguards.
+- **Declaring a machine loads its profile and its remote-access record, and its nearest stack
+  when the work needs one.** No machine but the local one is opened before it is declared, so a
+  session with no remote machine costs what it did; P1's Tier-1 budget is per machine in play.
+- **Session start lists every machine that has a remote-access record, with its current access
+  and its facility's health**, from a tool and never by opening profiles. Health is the status
+  word together with active and planned outages, and it is volunteered again before every
+  submission: a status can read `active` through an outage in which no job starts.
+
+**The record is per capability, not per interface.** `machines/<name>/remote-access.md` states,
+for each of facility health, job state, job submission, listing and reading files, writing
+files, transfer between machines, running a command, and allocation balance, the route that
+provides it and whether it worked. One machine's capabilities come from several services,
+another machine has only some, and these services change faster than anything else the handbook
+records. A capability nobody tried is absent, and one that was tried and refused says so.
+**A published interface declares; a call verifies.** An operation a facility's specification
+lists is `docs` evidence at best, because facilities list operations they answer with "not
+implemented". The record is prose until a tool consumes it and becomes schema-bound YAML then
+([§decisions-foundational](#decisions-foundational)); a schema written while the routes are
+still moving would encode one facility's accidents as structure.
+
+**Published service addresses are public names.** A facility API's base URL and a facility's
+own transfer collection are admissible, like public login hosts ([§deny-list](#deny-list)). An
+endpoint, client, system definition or collection the operator created is working-directory
+state, with every token, key and identifier that came with it.
+
+**Safeguards bind the act, not the transport.** A remote submission consumes allocation exactly
+as a local one does. It needs a ceiling and a declared account **for that machine**, because
+node-hours on two machines are not interchangeable: a campaign that spans machines keeps a grant
+and ledger rows for each ([§budget-rule](#budget-rule), [§account-rule](#account-rule)). It
+needs a script that passed the checker and the dry-run harness, modelled at its path on the
+target ([§batch-scripts](#batch-scripts)). The ledger and the authority records stay in the
+local working directory, which is the campaign. Where a route can submit an ordinary batch
+script by path, that route is used, because every existing check then applies unchanged. Where a
+route takes only a structured job specification, that specification is a second statement of the
+resource request which no checker reads, so it is shown to the operator in full before
+submission. And a remote submission is made only through a shipped tool, so that the guard has a
+command to recognise; a hand-written request is not a sanctioned route.
+
+**A command channel is part of remote access, and a remote command is a shell command.** A
+build, source acquisition and a site query have no other route. It runs on a login node as the
+operator, so the login-node build limits, bounded traversal and the batch-script leaf's rule on
+indirect destructive behaviour apply unchanged. Work that outlives the call is started detached
+and polled through its log, and every file moved in either direction is verified by checksum.
+
+**Route tools are scripts in `tools/`, each named for its route**, like every other procedure
+([§deferred-decisions](ROADMAP.md#deferred-decisions)). They may need a facility's client
+packages, so they are not operational tools ([§runtime-data](#runtime-data)) and no hook imports
+one. They take a credential from the facility's helper or the operator's stored login, never
+print it, and never perform a login, which is an operator act in the operator's own terminal.
+
 ---
 
 <a id="knowledge-atom"></a>
@@ -1789,6 +1856,9 @@ non-public repository or an embargoed dataset; unpublished ensemble parameters; 
 policy stated in confidence rather than published.
 
 Paths in examples use documented placeholders (`$SCRATCH`, `$PROJWORK`, `<user>`).
+
+A facility's published service addresses are public names on the same footing as its login
+hosts, and are admissible ([§remote-machines](#remote-machines)).
 
 <a id="no-escape-hatch"></a>
 ### 6.2. There is no escape hatch, and none is needed
