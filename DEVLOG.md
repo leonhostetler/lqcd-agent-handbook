@@ -9169,3 +9169,45 @@ guard (R.4), and nothing checks a structured job specification (R.5).
 **Not checked by any test.** Whether a session declares a remote machine before opening its
 profile, names the machine in each remote action, or checks health before submitting. Those are
 behaviour until R.1 and R.3 land.
+
+## 2026-12-17 — Remote machines: the convention leaf and the session-start step (R.1, R.6)
+
+**What changed.** New leaf `conventions/remote-machines.md`. `playbooks/start-session.md` says
+that the detector names the local machine, that a remote machine is declared, and where the
+declaration steps live; its report lists remote machines declared or recorded.
+`playbooks/build-lqcd-stack.md` and the job-directory bullet of `conventions/batch-scripts.md`
+route to the leaf. `PRIVACY.md` admits a facility's published service addresses and denies what
+an operator created. `ROADMAP.md` drops R.1 and R.6.
+
+**Why.** The session-start playbook forbade opening any machine profile when the detector
+reported `unknown`, so a laptop session that built and ran on a remote machine had to open that
+machine's profile and stack against the letter of the playbook. And a remote submission passes
+the submission guard unseen, which the leaf now states where the submission is prepared.
+
+**Existing statements about the same objects.**
+
+- `playbooks/start-session.md` step 4, "do not open `machines/INDEX.md`, any
+  `machines/*/machine.yaml`, or any stack record": *confirmed* for the detected machine; the new
+  paragraph scopes it to undeclared machines.
+- `playbooks/start-session.md` step 6, "Do not inspect stacks for any other machine":
+  *confirmed*; the new paragraph says it governs undeclared machines.
+- `conventions/batch-scripts.md`, "A job directory that exists only on the machine is named, not
+  faked": *amended* with the pointer.
+- `conventions/batch-scripts.md`, "No indirect destructive behaviour ... a remote command":
+  *confirmed*; the leaf cites it.
+- `conventions/filesystem-discovery.md`: *left as written*; the leaf extends its bound to an API
+  listing by reference. A sentence there is owed with the first route tool (R.4).
+- `conventions/agent-sandbox.md`: *left as written*. It has no entry for a credential cache
+  mounted read-only; the leaf states the symptom. An entry there is a separate change.
+- `PRIVACY.md`, "internal hostnames beyond documented public login hosts": *amended*.
+
+**Not routed from the mode documents.** Remote work starts when the operator declares a machine,
+which the session-start playbook owns, and every mode already routes submission work to the
+batch-script leaf. If a session is seen to act remotely without the leaf, add the pointer to the
+mode routing sections then.
+
+**Evidence limits.** As for the architecture entry above: three machines, one build and one
+sample job each.
+
+**Not checked by any test.** Whether a session declares before opening, names the machine, or
+checks health. `tests/test_slice1.py` still pins the startup phrases it pinned before.

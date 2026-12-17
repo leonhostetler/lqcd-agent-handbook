@@ -25,7 +25,7 @@ belongs in `ARCHITECTURE.md`; this document never restates a decision, only its 
 | 6 | performance analysis | accepted 2026-09-15, three checks |
 | 7 | automation and enforcement | partly landed — submission guard 2026-09-24, drift triage 2026-10-07 |
 | — | Grid, Hadrons, HadronsMILC and pyfm on Horizon (onboarded as needed) | **in progress** — fork-maintained software decided 2026-10-23 |
-| — | Remote machines ([§remote-machines](ARCHITECTURE.md#remote-machines)) | **in progress** — design decided 2026-12-17; no leaf or tool landed |
+| — | Remote machines ([§remote-machines](ARCHITECTURE.md#remote-machines)) | **in progress** — design decided 2026-12-17; convention leaf and session-start step landed 2026-12-17; no machine record or tool yet |
 
 `handbook.yaml` owns `phase`, which stays `bootstrap` until Slice 5 is accepted. Machines
 after Frontier are onboarded as needed rather than as slices; the order and its reasoning are
@@ -93,12 +93,10 @@ whether that is worth a per-machine install.
 
 | # | Owed |
 |---|---|
-| R.1 | `conventions/remote-machines.md`, and the declared-remote-machine step in `playbooks/start-session.md`, which today forbids opening any profile when the detector reports `unknown`. Reached from the playbooks and mode routing sections, not from Tier 0, which has no room |
 | R.2 | `machines/<name>/remote-access.md` for Aurora, Perlmutter and Vista, written from the verified records in the operator's working project and screened at the boundary; then Frontier's, which covers files only |
 | R.3 | The session-start access and health tool, and the health check before a submission |
 | R.4 | Route tools for running a command, moving files and submitting by path, and the submission guard's recognition of the remote submit tool. Until it lands, a remote submission passes the guard unseen and rests on the agent running the checker and the dry-run harness |
 | R.5 | A check of a structured job specification against the script it launches and the facility's published schema, for routes that take no script |
-| R.6 | `PRIVACY.md`: published service addresses beside public login hosts |
 
 ### Cross-cutting
 

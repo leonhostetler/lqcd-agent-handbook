@@ -9,6 +9,11 @@ Do not start here until `lqcd-start-session` has verified handbook identity and 
 and detected the machine and checkout state. Preserve
 all instructions from the working project.
 
+When the build is on a declared remote machine, read
+[`../conventions/remote-machines.md`](../conventions/remote-machines.md) first. "The machine"
+below is then that machine, its profile and stacks are the ones to load, and each command in
+this playbook runs there through the machine's command route.
+
 Resolve the intended compute-node type before continuing. An explicit operator declaration
 wins; without one, use the sole `node_types` entry in the matching machine profile as the
 default. If the profile has multiple entries, require the operator to select one. A login

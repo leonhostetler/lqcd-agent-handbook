@@ -13,7 +13,10 @@ not-yet-cleared material remains outside the repository.
 
 - allocation, account, or project codes;
 - usernames or user-specific paths;
-- internal hostnames beyond documented public login hosts;
+- internal hostnames beyond documented public login hosts and a facility's published service
+  addresses, such as an API base URL or the facility's own transfer collection;
+- an endpoint, client, system definition, or collection an operator created, and any
+  identifier issued with it;
 - email addresses, tokens, keys, credentials, ticket numbers, or job IDs;
 - material from private repositories or collaborators' unshared work;
 - embargoed datasets, unpublished ensemble parameters, or unpublished measurements;

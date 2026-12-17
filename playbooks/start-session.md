@@ -115,6 +115,11 @@ selection; do not identify the machine by listing or reading profiles. If it rep
 `machines/*/machine.yaml`, or any stack record. The node type is then undeclared and there
 is no matching validated stack.
 
+The detector names the **local machine**, where this shell runs. A machine the session acts on
+from elsewhere is a **remote machine**: it is declared by the operator, never detected, and
+nothing of it is opened before that. `unknown` is the ordinary result on a laptop and does not
+prevent declaring one.
+
 Detect working-directory software and version from `git remote -v`, `git rev-parse HEAD`,
 branch, and recognizable project files. If the working directory is not a Git checkout,
 use the already-loaded project instructions and a bounded check of top-level project
@@ -162,6 +167,14 @@ Once the handbook mode is settled:
   supersession without choosing. A superseded stack stays nearest for work outside the covered
   work and for reproducing its own results.
 
+When the operator declares a remote machine, at startup or later, read
+[`../conventions/remote-machines.md`](../conventions/remote-machines.md) and follow its
+declaration steps: they open that machine's `machine.yaml`, its `remote-access.md` when one
+exists, and its nearest stack when the work needs one. The rule against other machines'
+profiles and stacks above governs undeclared machines. If the working project's instructions
+record remote machines, list them in the orientation report as recorded and unconfirmed, and
+act on none until the operator confirms it.
+
 A login host alone cannot reveal the intended node type. An explicit operator declaration
 wins; without one, resolve the sole `node_types` entry in the matching machine profile as
 the default. If the profile has multiple entries, leave node type undeclared until the
@@ -174,7 +187,7 @@ loads. Naming them at orientation is deliberate: a convention whose only pointer
 standing rule has been observed not to load at the moment it applied.
 
 End with a compact orientation report: frontend, handbook identity/freshness, handbook
-mode, any work mode the operator already stated, machine, software/commit, node type, nearest stack and any supersession of
+mode, any work mode the operator already stated, machine, any remote machines declared or recorded, software/commit, node type, nearest stack and any supersession of
 it, any staleness warning, and pending intake — stating the count and tracked state, or that
 the inbox is empty — plus the tool-Python, session-logging and submission-guard states and
 offers when applicable. Never report the inbox as empty on the strength of a clean `git status`.
