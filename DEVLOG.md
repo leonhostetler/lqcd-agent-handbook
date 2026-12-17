@@ -9242,3 +9242,41 @@ transfer, upload size limits and writing to Frontier were not exercised and have
 
 **Not checked by any test.** That a row is still true. The leaves carry a three-month
 `review_by` because nothing in a session's environment reveals an API change.
+
+## 2026-12-17 — Facility health becomes a tool (R.3, first half)
+
+**What changed.** New operational tool `tools/facility-health.py` with runner
+`tools/run-facility-health` and `tests/test_facility_health.py`. `schemas/machine.schema.json`
+gains an optional `remote_access.health` block, filled in for Aurora, Frontier, Perlmutter and
+Vista. `conventions/remote-machines.md` and `playbooks/start-session.md` name the tool;
+`ARCHITECTURE.md` records that health is the first remote-access fact to become schema-bound.
+
+**Rulings (operator, 2026-12-17).** Health lands before the access check, because it needs no
+login. The health call lives in `machine.yaml`. For the access half: one environment variable
+per route, holding a location.
+
+**Why the tool has three exit states.** The session that prompted the health rule submitted
+into an outage because it never looked. A tool that printed nothing when it could not reach a
+service would recreate that with a tool's authority behind it, so *unknown* is its own state
+and its own exit status, and the message says a sandbox is the likely cause.
+
+**What each interface gives.** NERSC's gives a status word and dated outage records, without a
+time zone; the profile records the zone as an assumption and the tool says so in its output.
+One record on that list was still marked open nine months after its window ended, so a record
+whose window has passed is counted and not shown. ALCF's and OLCF's give a status word only.
+No call was found for TACC, and the Vista profile records that as `interface: none`, which
+reads as unknown. An address for TACC's notice page was tried, did not resolve, and was left
+out.
+
+**Existing statements about the same objects.** The four `remote-access.md` leaves' health
+rows: *confirmed* by a live run of the tool on 2026-12-17, left as written.
+`conventions/remote-machines.md` "Facility health": *amended* to route to the tool.
+
+**Evidence limits.** One live run against three facilities, all healthy at the time; the
+active-outage and unhealthy branches are exercised only by synthetic fixtures. No ALCF or OLCF
+outage has been seen through these interfaces, so "status word only" may be an accident of a
+quiet week.
+
+**Not checked by any test.** That a facility's reply keeps its shape, and that a session
+actually runs the tool before a submission: nothing enforces it until the guard recognises a
+remote submission (R.4).

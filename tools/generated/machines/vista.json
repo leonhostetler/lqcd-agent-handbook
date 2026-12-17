@@ -199,6 +199,13 @@
         }
       }
     },
+    "remote_access": {
+      "health": {
+        "interface": "none",
+        "limits": "No health call was found in TACC's Tapis API when it was looked for.",
+        "observed": "2026-12-16"
+      }
+    },
     "evidence": "docs",
     "observed": "2026-09-28",
     "observed_on": {

@@ -145,6 +145,14 @@ node_types:
       host_memory_gb: 1024
       cpu_hbm_gb: 128
       network: 8 x HPE Slingshot-11 NICs, Dragonfly topology
+remote_access:
+  health:
+    interface: iri-status
+    base_url: https://api.alcf.anl.gov/api/v2
+    resource: Aurora
+    healthy_status: [up]
+    limits: A status word only. No outage or planned-maintenance notice was found on this interface.
+    observed: "2026-12-17"
 evidence: docs
 observed: "2026-09-30"
 observed_on:

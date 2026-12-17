@@ -168,6 +168,88 @@
         "type": "string"
       },
       "uniqueItems": true
+    },
+    "remote_access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "health"
+      ],
+      "description": "What tools read to act on this machine from elsewhere. Optional: an absent key means nobody has established it. Only the facility-health call is schema-bound; the per-capability record stays prose in remote-access.md until a tool consumes more of it.",
+      "properties": {
+        "health": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "interface",
+            "observed"
+          ],
+          "properties": {
+            "interface": {
+              "enum": [
+                "iri-status",
+                "nersc-superfacility-status",
+                "none"
+              ],
+              "description": "Which published health interface tools/facility-health.py reads. none: a call was looked for and not found."
+            },
+            "base_url": {
+              "type": "string",
+              "pattern": "^https://[^ ]+[^/ ]$",
+              "description": "The facility API's published base address, without a trailing slash."
+            },
+            "resource": {
+              "type": "string",
+              "description": "This machine's name in the facility's interface."
+            },
+            "healthy_status": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              },
+              "description": "Status words that mean healthy. Any other word is reported as a concern."
+            },
+            "assumed_timestamp_zone": {
+              "type": "string",
+              "description": "IANA zone in which to read timestamps the interface publishes without one. An assumption, labelled as one."
+            },
+            "limits": {
+              "type": "string",
+              "description": "What this interface does not report, printed with every reading."
+            },
+            "observed": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "description": "When the call was last made and read as recorded here."
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "interface": {
+                    "const": "none"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "limits"
+                ]
+              },
+              "else": {
+                "required": [
+                  "base_url",
+                  "resource",
+                  "healthy_status"
+                ]
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "allOf": [

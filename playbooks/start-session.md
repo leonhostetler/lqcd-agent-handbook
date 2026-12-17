@@ -173,7 +173,9 @@ declaration steps: they open that machine's `machine.yaml`, its `remote-access.m
 exists, and its nearest stack when the work needs one. The rule against other machines'
 profiles and stacks above governs undeclared machines. If the working project's instructions
 record remote machines, list them in the orientation report as recorded and unconfirmed, and
-act on none until the operator confirms it.
+act on none until the operator confirms it. For each machine listed, declared or recorded, run
+`"$LQCD_HANDBOOK/tools/run-facility-health" MACHINE ...` and report what it prints, including
+any machine whose health it could not establish; the tool uses no login and changes nothing.
 
 A login host alone cannot reveal the intended node type. An explicit operator declaration
 wins; without one, resolve the sole `node_types` entry in the matching machine profile as

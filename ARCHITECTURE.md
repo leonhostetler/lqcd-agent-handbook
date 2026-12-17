@@ -1058,7 +1058,8 @@ the validator, the index builders, the change-proposal harness and the test suit
 someone is maintaining the handbook and can build an environment for them
 ([§session-logging](#session-logging)'s tool Python). **Operational tools** run in every
 session, some of them inside hooks: the batch-script checker, the dry-run harness, the
-submission guard, and the session-logging and submission-guard checkers and installers. One
+submission guard, the facility-health tool, and the session-logging and submission-guard
+checkers and installers. One
 that cannot import its parser fails exactly when it is wanted, and the submission guard fails
 closed, so a missing package on a machine blocks every submission made there.
 
@@ -1539,7 +1540,12 @@ records. A capability nobody tried is absent, and one that was tried and refused
 lists is `docs` evidence at best, because facilities list operations they answer with "not
 implemented". The record is prose until a tool consumes it and becomes schema-bound YAML then
 ([§decisions-foundational](#decisions-foundational)); a schema written while the routes are
-still moving would encode one facility's accidents as structure.
+still moving would encode one facility's accidents as structure. **Facility health is the first
+part to cross**: its call lives in the profile as `remote_access.health`, and
+`tools/facility-health.py` reads it. That tool needs no login and no client package, so it is an
+operational tool, unlike the route tools below; it separates *could not find out* from *nothing
+wrong*, because a session that reads an unreachable service as a healthy one submits into an
+outage.
 
 **Published service addresses are public names.** A facility API's base URL and a facility's
 own transfer collection are admissible, like public login hosts ([§deny-list](#deny-list)). An

@@ -53,6 +53,7 @@ runtime_data:
     - tools/check-submission-guard.py
     - tools/install-submission-guard.py
     - tools/runtime_data.py
+    - tools/facility-health.py
 submission_guard:
   # PreToolUse interception of the scheduler submit command: refuses a script that has not
   # passed the checker and the dry-run harness. Offer-only installer; the shim it installs

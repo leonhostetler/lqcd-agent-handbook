@@ -68,6 +68,23 @@ one read `active` through an outage in which no job could start, and a job submi
 sat pending with its reservation on the ledger. Read the outage text and its time window, and
 note that some facilities publish times without a time zone.
 
+**Use the tool; do not write the calls by hand.**
+
+```
+"$LQCD_HANDBOOK/tools/run-facility-health" MACHINE [MACHINE ...]
+```
+
+It needs no login and reads each machine's call from its profile (`remote_access.health`). It
+prints the status word, every active outage with the facility's own text, every planned one
+with the hours until it starts, and what that facility's interface does not report. Its exit
+status is 0 when nothing is wrong now, 1 when there is something to tell the operator, and 2
+when health could not be established: the profile records no call, the facility has none, or
+the service could not be reached. **2 is never "healthy".** Inside an agent sandbox it usually
+means the facility's host needs allowing
+([`agent-sandbox.md`](agent-sandbox.md)); say which machines are unknown rather than leaving
+them out. A planned outage does not change the exit status: compare its start with the job's
+walltime and expected queue wait, and tell the operator either way.
+
 ## A remote command is a shell command
 
 It runs on a login node as the operator. So:

@@ -205,6 +205,19 @@
         }
       }
     },
+    "remote_access": {
+      "health": {
+        "interface": "nersc-superfacility-status",
+        "base_url": "https://api.nersc.gov/api/v1.2",
+        "resource": "perlmutter",
+        "healthy_status": [
+          "active"
+        ],
+        "assumed_timestamp_zone": "America/Los_Angeles",
+        "limits": "A notice explains a pending job and does not predict one; a job has started while a notice saying none would was still listed.",
+        "observed": "2026-12-17"
+      }
+    },
     "evidence": "docs",
     "observed": "2026-09-21",
     "observed_on": {
