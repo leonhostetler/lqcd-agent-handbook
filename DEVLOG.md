@@ -9211,3 +9211,34 @@ sample job each.
 
 **Not checked by any test.** Whether a session declares before opening, names the machine, or
 checks health. `tests/test_slice1.py` still pins the startup phrases it pinned before.
+
+## 2026-12-17 — Remote-access records for Aurora, Perlmutter, Vista and Frontier (R.2)
+
+**What changed.** Four new leaves, `machines/{aurora,perlmutter,vista,frontier}/remote-access.md`,
+each a per-capability table of route, state and what was seen, with the facility's services and
+the behaviours that change how a session works. `machines/INDEX.md` regenerated; `ROADMAP.md`
+R.2 marked.
+
+**Source and screening.** Written from the operator's working-project records of calls made
+between 2026-12-14 and 2026-12-17. Kept out at the boundary: project and allocation names,
+usernames and user paths, job numbers, client and endpoint identifiers, the names of the
+operator's Tapis system and apps, balances, and the test directories left on each machine.
+Admitted under the 2026-12-17 ruling: API base URLs and the facilities' own Globus collection
+names. One public issue link is cited for the NERSC IRI refusal.
+
+**Evidence labels.** Aurora, Perlmutter and Vista are `reproduced`: each route was used on at
+least two days, and each carried one full build and one GPU job. Frontier is `docs`: most of
+its leaf is what OLCF publishes, and the leaf says which three rows were seen in calls (the
+health call and the listing twice, the transfer once). A first draft labelled it `observed`,
+which the validator refused outside `incidents/`.
+
+**Existing statements about the same objects.** `machines/aurora/notes.md` already records the
+`project::suballocation` account form: *confirmed*, and the new leaf restates the form without
+a value. `machines/vista/cuda-openmpi-libhcoll.md`: *confirmed*, linked from the Vista leaf. No
+other handbook file mentions an API, a Globus collection or a remote route for these machines.
+
+**Evidence limits.** One sample workload per machine. Cancelling a job, a failed or overwriting
+transfer, upload size limits and writing to Frontier were not exercised and have no row.
+
+**Not checked by any test.** That a row is still true. The leaves carry a three-month
+`review_by` because nothing in a session's environment reveals an API change.
