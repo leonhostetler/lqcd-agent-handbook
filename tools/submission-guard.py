@@ -43,8 +43,16 @@ still checked. Everything else that tokenises to the submit command is treated a
 does submit and a tokeniser cannot tell the two apart. The refusal says so, and the remedy for
 text is to write it from a file rather than from the command line.
 
+A remote submission is seen when it is made with a route tool listed in `handbook.yaml`
+(`submission_guard.remote_submit_tools`). `<tool> MACHINE submit SCRIPT ...` is a submission:
+SCRIPT, the local copy, must pass the same two tests, with the checker reading MACHINE's
+profile, and its positive control must have been modelled at a path on the machine
+(`--job-dir-as`). `<tool> MACHINE run COMMAND` is refused when COMMAND invokes a scheduler
+submit command, so a remote job has one way in. The tool compares the remote copy with SCRIPT.
+
 This is a strong default, not a sandbox. A submission reached through a variable, an alias, a
-script that calls the submit command itself, or a remote shell is not seen.
+script that calls the submit command itself, a remote shell opened another way, or a
+hand-written request to a facility's API is not seen.
 """
 from __future__ import annotations
 
@@ -72,6 +80,12 @@ _spec.loader.exec_module(_CBS)
 def submit_commands() -> set[str]:
     surfaces = _CBS.runtime_data.scheduler_surfaces(HANDBOOK)
     return {str(s["submit_command"]) for s in surfaces["surfaces"].values() if s.get("submit_command")}
+
+
+def remote_tools() -> set[str]:
+    """File names of the route tools through which a remote submission is made."""
+    block = _CBS.runtime_data.handbook(HANDBOOK).get("submission_guard") or {}
+    return {str(name) for name in block.get("remote_submit_tools") or []}
 
 
 def interactive_by_flag() -> set[str]:
@@ -229,6 +243,99 @@ def find_submission(command: str, submits: set[str], depth: int = 0) -> tuple[li
     return None
 
 
+def find_remote(command: str, tools: set[str], depth: int = 0) -> list[str] | None:
+    """The arguments of a route tool's invocation, `[MACHINE, ACTION, ...]`, or None.
+
+    The tool counts wherever its file name appears, bare or as a path, because it is usually
+    not the command word: an interpreter or a runner precedes it.
+    """
+    tokens = tokenise(command)
+    for i, token in enumerate(tokens):
+        if posixpath.basename(token) in tools and not is_lookup(tokens, i):
+            rest = []
+            for t in tokens[i + 1:]:
+                if is_separator(t):
+                    break
+                rest.append(t)
+            words = [t for t in rest if not t.startswith("-")]
+            if len(words) >= 2 and words[1] in {"submit", "run"}:
+                return rest
+    if depth < MAX_NESTING:
+        for inner in nested_commands(tokens):
+            found = find_remote(inner, tools, depth + 1)
+            if found is not None:
+                return found
+    return None
+
+
+def decide_remote(rest: list[str], cwd: pathlib.Path, machine_arg: str | None) -> tuple[int, str]:
+    words = [t for t in rest if not t.startswith("-")]
+    machine, action = words[0], words[1]
+    at = rest.index(action)
+    if action == "run":
+        lines = [t for t in rest[at + 1:]]
+        for line in lines + [" ".join(lines)]:
+            if find_submission(line, submit_commands()) is not None:
+                return 2, ("submission refused: a remote command may not invoke a scheduler "
+                           f"submit command on {machine}; submit with the route tool's `submit`, "
+                           "which checks the script first")
+        return 0, ""
+    candidates, skip = [], False
+    for token in rest[at + 1:]:
+        if skip:
+            skip = False
+        elif token == "--remote-path":
+            skip = True
+        elif not token.startswith("-"):
+            candidates.append(token)
+    found = []
+    for token in candidates:
+        candidate = pathlib.Path(token)
+        if not candidate.is_absolute():
+            candidate = cwd / candidate
+        if candidate.is_file():
+            found.append(candidate.resolve())
+    if len(found) != 1:
+        return 2, (f"submission refused: a remote submission to {machine} must name exactly one "
+                   "existing local script, the checked copy; found "
+                   + (", ".join(map(str, found)) or "none"))
+    script = found[0]
+    problems = script_problems(script, machine_arg or machine, remote=True)
+    if not problems:
+        return 0, ""
+    lines = [f"submission refused for {script} (remote, {machine}):"]
+    lines += [f"  - {p}" for p in problems]
+    lines.append("  See conventions/batch-scripts.md, 'Review before submission', and "
+                 "conventions/remote-machines.md.")
+    return 2, "\n".join(lines)
+
+
+def script_problems(script: pathlib.Path, machine: str | None, remote: bool = False) -> list[str]:
+    """Why this script may not be submitted: checker errors, then the receipt's.
+
+    `remote` adds what a submission from elsewhere needs: a profiled machine, and a positive
+    control modelled at the job directory's path on that machine.
+    """
+    problems = []
+    if remote and (not machine or _CBS.runtime_data.machine(HANDBOOK, machine) is None):
+        return [f"the handbook has no profile for the machine {machine!r}, so its directives "
+                "cannot be checked"]
+    errors, _, _ = _CBS.check(script, machine)
+    for number, message in errors:
+        where = f"{script.name}:{number}" if number else script.name
+        problems.append(f"checker error at {where}: {message}")
+    problems.extend(receipt_problems(script))
+    if remote and not problems:
+        path = script.with_name(script.name + ".dry-run-receipt.json")
+        positive = json.loads(path.read_text()).get("positive") or {}
+        if not positive.get("job_dir_as"):
+            problems.append("the positive control was not modelled at a path on the machine; "
+                            "re-run the dry run with --job-dir-as (remote-machines.md)")
+        elif positive.get("machine") != machine:
+            problems.append(f"the dry run modelled {positive.get('machine')!r}, not {machine!r}")
+    return problems
+
+
 def find_script(tokens: list[str], submit: str, cwd: pathlib.Path) -> tuple[pathlib.Path | None, str]:
     """The script a submit command names, or (None, reason)."""
     try:
@@ -309,12 +416,15 @@ def decide(event: dict, machine_arg: str | None) -> tuple[int, str]:
     command = tool_input.get("command") if isinstance(tool_input, dict) else None
     if not isinstance(command, str) or not command.strip():
         return 0, ""
+    cwd = pathlib.Path(event.get("cwd") or os.getcwd())
+    remote = find_remote(command, remote_tools())
+    if remote is not None:
+        return decide_remote(remote, cwd, machine_arg)
     found = find_submission(command, submit_commands())
     if found is None:
         return 0, ""
     tokens, at = found
     hit = tokens[at]
-    cwd = pathlib.Path(event.get("cwd") or os.getcwd())
     if posixpath.basename(hit) in interactive_by_flag():
         options = []
         for token in tokens[at + 1:]:
@@ -332,13 +442,8 @@ def decide(event: dict, machine_arg: str | None) -> tuple[int, str]:
                    f"if it only mentions the word, for example in heredoc or echoed text, write that "
                    f"text from a file instead)")
 
-    problems = []
     machine = detect_machine(machine_arg)
-    errors, _, _ = _CBS.check(script, machine)
-    for number, message in errors:
-        where = f"{script.name}:{number}" if number else script.name
-        problems.append(f"checker error at {where}: {message}")
-    problems.extend(receipt_problems(script))
+    problems = script_problems(script, machine)
     if not problems:
         return 0, ""
     lines = [f"submission refused for {script}:"]

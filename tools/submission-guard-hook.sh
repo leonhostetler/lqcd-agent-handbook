@@ -25,7 +25,9 @@ surfaces="$hb/conventions/scheduler-surfaces.yaml"
 if [[ -r "$surfaces" ]]; then
   commands=$(sed -n 's/^[[:space:]]*submit_command:[[:space:]]*//p' "$surfaces" | tr -d '"' | tr '\n' '|')
   commands=${commands%|}
-  if [[ -n "$commands" ]] && ! grep -qE "(^|[^A-Za-z0-9_.-])(${commands})([^A-Za-z0-9_-]|$)" <<< "$input"; then
+  # A remote submission names a route tool instead: every one is called remote-<route>.
+  if [[ -n "$commands" ]] && ! grep -qE "(^|[^A-Za-z0-9_.-])(${commands})([^A-Za-z0-9_-]|$)" <<< "$input" \
+      && ! grep -qE "remote-[a-z0-9]" <<< "$input"; then
     exit 0
   fi
 fi

@@ -55,6 +55,7 @@ runtime_data:
     - tools/runtime_data.py
     - tools/facility-health.py
     - tools/remote-access-status.py
+    - tools/remote-sfapi.py
 submission_guard:
   # PreToolUse interception of the scheduler submit command: refuses a script that has not
   # passed the checker and the dry-run harness. Offer-only installer; the shim it installs
@@ -65,6 +66,10 @@ submission_guard:
   harness_runner: tools/run-dry-run-batch-script
   checker: tools/check-submission-guard.py
   installer: tools/install-submission-guard.py
+  # Route tools through which a remote submission is made, by file name. `<tool> MACHINE
+  # submit SCRIPT` is judged as a submission and `<tool> MACHINE run COMMAND` is refused when
+  # COMMAND submits (conventions/remote-machines.md).
+  remote_submit_tools: [remote-sfapi.py, run-remote-sfapi]
   frontends:
     claude:
       hook: tools/submission-guard-hook.sh

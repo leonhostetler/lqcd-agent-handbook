@@ -1058,8 +1058,8 @@ the validator, the index builders, the change-proposal harness and the test suit
 someone is maintaining the handbook and can build an environment for them
 ([§session-logging](#session-logging)'s tool Python). **Operational tools** run in every
 session, some of them inside hooks: the batch-script checker, the dry-run harness, the
-submission guard, the facility-health and remote-access status tools, and the session-logging
-and submission-guard checkers and installers. One
+submission guard, the facility-health and remote-access status tools, a route tool that needs
+no client package, and the session-logging and submission-guard checkers and installers. One
 that cannot import its parser fails exactly when it is wanted, and the submission guard fails
 closed, so a missing package on a machine blocks every submission made there.
 
@@ -1569,7 +1569,12 @@ script by path, that route is used, because every existing check then applies un
 route takes only a structured job specification, that specification is a second statement of the
 resource request which no checker reads, so it is shown to the operator in full before
 submission. And a remote submission is made only through a shipped tool, so that the guard has a
-command to recognise; a hand-written request is not a sanctioned route.
+command to recognise; a hand-written request is not a sanctioned route. **The route tool's
+`submit` carries the tests itself and the guard repeats them**: the local script must pass the
+checker and hold a receipt modelled at a path on the machine, the copy on the machine must have
+the same checksum, and the facility must read healthy unless the operator has been told
+otherwise. The tool's `run` and the guard both refuse a command line that invokes a scheduler's
+submit command, so a remote job has one way in whether or not the guard is installed.
 
 **A command channel is part of remote access, and a remote command is a shell command.** A
 build, source acquisition and a site query have no other route. It runs on a login node as the
@@ -1578,9 +1583,10 @@ indirect destructive behaviour apply unchanged. Work that outlives the call is s
 and polled through its log, and every file moved in either direction is verified by checksum.
 
 **Route tools are scripts in `tools/`, each named for its route**, like every other procedure
-([§deferred-decisions](ROADMAP.md#deferred-decisions)). They may need a facility's client
-packages, so they are not operational tools ([§runtime-data](#runtime-data)) and no hook imports
-one. They take a credential from the facility's helper or the operator's stored login, never
+([§deferred-decisions](ROADMAP.md#deferred-decisions)). One that needs a facility's client
+packages is not an operational tool ([§runtime-data](#runtime-data)); one that needs none is
+listed as one, and the validator then holds it to the standard library. No hook imports a route
+tool: the guard knows them by file name, from `submission_guard.remote_submit_tools`. They take a credential from the facility's helper or the operator's stored login, never
 print it, and never perform a login, which is an operator act in the operator's own terminal.
 
 ---

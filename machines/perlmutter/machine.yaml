@@ -193,6 +193,8 @@ remote_access:
       label: Superfacility API, read client (job state, files, allocation)
       variables:
         key_file: LQCD_REMOTE_PERLMUTTER_SFAPI_READ_KEY
+      resource: perlmutter
+      grants: [read]
       base_url: https://api.nersc.gov/api/v1.2
       token_url: https://oidc.nersc.gov/c2id/token
       renew: create a new client in NERSC's account portal and replace the key file
@@ -201,6 +203,8 @@ remote_access:
       label: Superfacility API, submit client (commands, upload, submission)
       variables:
         key_file: LQCD_REMOTE_PERLMUTTER_SFAPI_SUBMIT_KEY
+      resource: perlmutter
+      grants: [read, write, command, submit]
       base_url: https://api.nersc.gov/api/v1.2
       token_url: https://oidc.nersc.gov/c2id/token
       renew: create a new red client in NERSC's account portal (it lasts 2 days) and replace the key file

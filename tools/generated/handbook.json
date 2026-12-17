@@ -23,6 +23,10 @@
       "harness_runner": "tools/run-dry-run-batch-script",
       "checker": "tools/check-submission-guard.py",
       "installer": "tools/install-submission-guard.py",
+      "remote_submit_tools": [
+        "remote-sfapi.py",
+        "run-remote-sfapi"
+      ],
       "frontends": {
         "claude": {
           "hook": "tools/submission-guard-hook.sh"

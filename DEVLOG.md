@@ -9323,3 +9323,51 @@ routes. `conventions/agent-sandbox.md` has no entry for a read-only credential c
 still owed.
 
 **Not checked by any test.** That a facility's reply or a helper's output keeps its shape.
+
+## 2026-12-17 — The first route tool, and the guard sees a remote submission (R.4, Perlmutter)
+
+**What changed.** New operational tool `tools/remote-sfapi.py` with runner
+`tools/run-remote-sfapi` and `tests/test_remote_sfapi.py`: `run`, `put`, `get`, `job` and
+`submit` on a NERSC machine through the Superfacility API. `tools/submission-guard.py`
+recognises the route tools listed in `handbook.yaml` (`submission_guard.remote_submit_tools`);
+its hook's prefilter passes them on. The machine schema's access entries gain `grants` and
+`resource`, filled in for Perlmutter. `conventions/remote-machines.md`,
+`conventions/batch-scripts.md`, Perlmutter's `remote-access.md` and `ARCHITECTURE.md` say so.
+
+**Rulings (operator, 2026-12-17).** One route at a time, Perlmutter first. One tool per route
+with the machine always named. A remote submit must satisfy four things: the local script
+passes the checker and has its receipt; the guard judges it as a submission; the remote copy's
+checksum equals the local one; the facility is healthy or the operator has been told. A command
+channel may not carry a scheduler's submit command.
+
+**Why the tool carries the tests and the guard repeats them.** The guard is offer-only and was
+not installed in the session that wrote this, so a rule that lived only in the guard would not
+have run. The tool calls the guard's own functions, so there is one implementation; the guard
+adds refusal before the tool starts, and covers a session that reaches the tool another way.
+
+**What the receipt must now say for a remote submission.** That its positive control was run
+with `--job-dir-as` and for the machine named on the command line. A receipt made for a local
+start is refused, because it certifies a directory that does not exist on the target.
+
+**An installed guard becomes stale.** The hook shim changed, so
+`tools/check-submission-guard.py` reports an installed copy as `stale` until the operator
+reinstalls it. Until then the old shim's prefilter drops a remote submission before the guard
+sees it; the tool's own tests still run.
+
+**Evidence.** Live on Perlmutter from a laptop: `run` (exit status carried back), `run` refusing
+a submit command, `put` and `get` of one small file with matching checksums, `job` on a
+finished job, and `submit --check-only` on the script of a job that had run that day, which
+matched its copy on the machine. **No submission was made with this tool.** The submit call
+itself is the prototype's, which submitted two jobs on 2026-12-14 and 2026-12-17.
+
+**Existing statements about the same objects.** `conventions/remote-machines.md` "The
+submission guard does not see a remote submission": *amended*; true now only where a machine
+has no route tool. `conventions/batch-scripts.md` step 9's `--job-dir-as` bullet: *amended* to
+match. The guard's docstring line that a remote shell is not seen: *amended*.
+
+**Evidence limits.** One machine, one facility API. Upload and download size limits are the
+service's and were not probed. A command that outlives `--wait` is reported as possibly still
+running; nothing reads it back.
+
+**Not checked by any test.** That the ledger was debited, by design. That a remote command
+stays inside a bounded directory: the tool cannot see the filesystem it acts on.

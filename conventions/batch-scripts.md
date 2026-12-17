@@ -762,8 +762,8 @@ the job.
   job-directory assertion stops the positive control. The option maps a path and nothing
   else, so the receipt still certifies a start by the scheduler's submit command. `[source]`,
   harness 1.8.0. A script submitted to a machine from elsewhere is this case; read
-  [`remote-machines.md`](remote-machines.md) before submitting one, because the submission
-  guard does not see that submission.
+  [`remote-machines.md`](remote-machines.md) before submitting one: it is submitted with that
+  machine's route tool, which the submission guard recognises.
 - **Present the scheduler's environment, not your shell's.** The working directory is what the
   directive pins, or, where the scheduler has none, where its surface record says an unpinned
   job starts; the submission-directory variable names a directory that is *not* the job

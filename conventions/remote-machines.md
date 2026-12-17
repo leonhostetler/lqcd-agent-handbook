@@ -152,9 +152,20 @@ What is particular to a remote machine:
 - **Debit the ledger at submission and reconcile from the scheduler's accounting record**, read
   after the job ends. A record the job writes about itself still says it is running.
 
-**The submission guard does not see a remote submission.** It intercepts the scheduler's submit
-command in the local shell. Until a remote submit tool exists that it recognises, the checker,
-the dry run, the health check and the ledger happen only because you run them.
+**Submit only with the machine's route tool**, named in its `remote-access.md`. Its `submit`
+takes the local, checked script and that script's path on the machine, and refuses unless the
+script passes the checker and has a current receipt modelled with `--job-dir-as`, the copy on
+the machine has the same checksum, and the facility reads healthy; with an outage or an unknown
+health it submits only when given `--operator-informed`, which you pass after telling the
+operator what it printed and hearing that they still want the job. `--check-only` runs every
+test and submits nothing, for handing the submission to the operator.
+
+**The submission guard sees that tool**, and judges its `submit` as it judges a local one. It
+also refuses a remote command that invokes a scheduler's submit command, as the tool itself
+does, so a remote job has one way in. It does not see a request written by hand to a
+facility's API, and on a machine with no route tool nothing has changed: the checker, the dry
+run and the health check then happen only because you run them. **The ledger is never read by
+either**: debit it when the tool prints a job number.
 
 ## Afterwards
 

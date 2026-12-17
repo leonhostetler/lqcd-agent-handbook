@@ -56,6 +56,21 @@ A key file is the client's identifier on its first line and the client's private
 form below it, readable by the operator only. The tools sign with the system `openssl` command.
 The IRI API has no variable: it refused every call when last tried.
 
+## The route tool
+
+`"$LQCD_HANDBOOK/tools/run-remote-sfapi" perlmutter ACTION ...` covers the Superfacility rows
+below, with the variables above. It needs only Python and `openssl`.
+
+| Action | Does |
+|---|---|
+| `run 'COMMAND'` | one command line on a login node; refuses a scheduler submit command |
+| `put LOCAL /REMOTE/PATH` | upload one file and compare checksums; `--executable` sets the execute bit |
+| `get /REMOTE/PATH ... --into DIR` | download small files and print each checksum |
+| `job JOBID` | the accounting record, with node-hours for the ledger |
+| `submit SCRIPT --remote-path /REMOTE/PATH` | submit the checked script by path; `--check-only` stops before submitting |
+
+`run` waits two minutes by default (`--wait`); a longer job of work is started detached.
+
 ## Capabilities
 
 | Capability | State | Route | What was seen |

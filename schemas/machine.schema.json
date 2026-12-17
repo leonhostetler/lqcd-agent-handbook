@@ -324,6 +324,24 @@
               "observed": {
                 "type": "string",
                 "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "grants": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "read",
+                    "write",
+                    "command",
+                    "submit"
+                  ]
+                },
+                "description": "What this login is allowed to do, by which a route tool chooses a login for an action."
+              },
+              "resource": {
+                "type": "string",
+                "description": "This machine's name in the route's addresses."
               }
             },
             "allOf": [
