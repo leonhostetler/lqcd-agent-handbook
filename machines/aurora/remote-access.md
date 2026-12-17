@@ -39,6 +39,15 @@ Work that must be seen from elsewhere lives on Flare, and a job's output paths a
 explicitly, because a job submitted through the API starts in a home directory nothing remote
 can read.
 
+## Variables the tools read
+
+| Variable | Holds |
+|---|---|
+| `LQCD_REMOTE_AURORA_IRI_TOKEN_HELPER` | the path of the `alcf-tokens` program |
+| `LQCD_REMOTE_GLOBUS_CLI` | the path of the `globus` command-line client, shared by every machine |
+
+The Globus Compute endpoint has no variable yet: no shipped tool uses it.
+
 ## Capabilities
 
 | Capability | State | Route | What was seen |

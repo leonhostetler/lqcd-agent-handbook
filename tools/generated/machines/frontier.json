@@ -167,7 +167,20 @@
         ],
         "limits": "A status word only. No outage or planned-maintenance notice was found on this interface.",
         "observed": "2026-12-17"
-      }
+      },
+      "access": [
+        {
+          "check": "globus-sign-in",
+          "label": "Globus sign-in for file transfer",
+          "variables": {
+            "cli": "LQCD_REMOTE_GLOBUS_CLI"
+          },
+          "identity_domain": "sso.ccs.ornl.gov",
+          "sign_in_lifetime_days": 3,
+          "renew": "run `globus session update sso.ccs.ornl.gov` in your own terminal",
+          "observed": "2026-12-16"
+        }
+      ]
     },
     "evidence": "docs",
     "observed": "2026-08-17",

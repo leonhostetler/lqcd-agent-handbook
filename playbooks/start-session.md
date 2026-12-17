@@ -176,6 +176,9 @@ record remote machines, list them in the orientation report as recorded and unco
 act on none until the operator confirms it. For each machine listed, declared or recorded, run
 `"$LQCD_HANDBOOK/tools/run-facility-health" MACHINE ...` and report what it prints, including
 any machine whose health it could not establish; the tool uses no login and changes nothing.
+Run `"$LQCD_HANDBOOK/tools/run-remote-access-status" MACHINE ...` for the same machines and
+report each route's state as printed, keeping *not configured* and *could not check* apart
+from *refused*.
 
 A login host alone cannot reveal the intended node type. An explicit operator declaration
 wins; without one, resolve the sole `node_types` entry in the matching machine profile as

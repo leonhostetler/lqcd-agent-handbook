@@ -34,6 +34,12 @@ days. The official Globus command-line client can request it (`globus session up
 OLCF's identity provider); a facility-specific token helper for another site cannot. A checksum
 on Frontier can be read only by Globus during a transfer, so it cannot be checked independently.
 
+## Variables the tools read
+
+| Variable | Holds |
+|---|---|
+| `LQCD_REMOTE_GLOBUS_CLI` | the path of the `globus` command-line client, shared by every machine |
+
 ## Published, not used
 
 - **OLCF's IRI endpoint**, base `https://amsc-moderate.s3m.olcf.ornl.gov/api/v2`. Without a

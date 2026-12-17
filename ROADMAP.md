@@ -94,7 +94,7 @@ whether that is worth a per-machine install.
 | # | Owed |
 |---|---|
 | R.2 | **Landed 2026-12-17** for Aurora, Perlmutter, Vista and Frontier (`machines/<name>/remote-access.md`). Still owed: re-date a row when its route is next used, and a record for Horizon once any route exists |
-| R.3 | **Health landed 2026-12-17** (`tools/facility-health.py`, `remote_access.health` in four profiles). Still owed: the access half, which reports per machine which login works now. Decided for it: each route's login is located by an environment variable that holds a location and never a secret, named in that machine's `remote-access.md`, and an unset variable is reported apart from a refused login. Also owed: a health call for TACC if one is found |
+| R.3 | **Landed 2026-12-17**: `tools/facility-health.py` and `tools/remote-access-status.py`, reading `remote_access` in four profiles. Still owed: checks for the Aurora command endpoint and for NERSC's and OLCF's IRI APIs once a shipped tool uses them; a health call for TACC if one is found |
 | R.4 | Route tools for running a command, moving files and submitting by path, and the submission guard's recognition of the remote submit tool. Until it lands, a remote submission passes the guard unseen and rests on the agent running the checker and the dry-run harness |
 | R.5 | A check of a structured job specification against the script it launches and the facility's published schema, for routes that take no script |
 

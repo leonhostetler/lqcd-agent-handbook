@@ -44,6 +44,18 @@ was seen when it was used. A row is dated by its last successful use.
 So reading can go unattended for weeks, and anything that submits or runs a command needs a
 client the operator recreates every two days.
 
+## Variables the tools read
+
+| Variable | Holds |
+|---|---|
+| `LQCD_REMOTE_PERLMUTTER_SFAPI_READ_KEY` | the path of a key file for a client that may read (yellow or above) |
+| `LQCD_REMOTE_PERLMUTTER_SFAPI_SUBMIT_KEY` | the path of a key file for a red client |
+| `LQCD_REMOTE_GLOBUS_CLI` | the path of the `globus` command-line client, shared by every machine |
+
+A key file is the client's identifier on its first line and the client's private key in PEM
+form below it, readable by the operator only. The tools sign with the system `openssl` command.
+The IRI API has no variable: it refused every call when last tried.
+
 ## Capabilities
 
 | Capability | State | Route | What was seen |

@@ -208,7 +208,7 @@ class OperationalImportRuleTests(unittest.TestCase):
     def test_the_listed_tools_pass(self):
         report = self.check()
         self.assertEqual(report["errors"], [])
-        self.assertEqual(report["count"], 11)
+        self.assertEqual(report["count"], 12)
 
     def test_a_lazy_third_party_import_is_caught(self):
         self.add_to_guard("\n\ndef later():\n    import yaml\n    return yaml\n")

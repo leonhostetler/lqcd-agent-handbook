@@ -9280,3 +9280,46 @@ quiet week.
 **Not checked by any test.** That a facility's reply keeps its shape, and that a session
 actually runs the tool before a submission: nothing enforces it until the guard recognises a
 remote submission (R.4).
+
+## 2026-12-17 — The remote-access status tool (R.3, second half)
+
+**What changed.** New operational tool `tools/remote-access-status.py` with runner
+`tools/run-remote-access-status` and `tests/test_remote_access_status.py`.
+`schemas/machine.schema.json` gains `remote_access.access`, filled in for Aurora, Frontier,
+Perlmutter and Vista. Each machine's `remote-access.md` lists the variables its routes read;
+`conventions/remote-machines.md` gains the four states and what each calls for;
+`playbooks/start-session.md` runs the tool; `ARCHITECTURE.md` records the crossing.
+
+**Rulings (operator, 2026-12-17).** Four routes first: NERSC's Superfacility clients, ALCF's
+token helper, the Tapis login, and the Globus sign-ins. Variables follow
+`LQCD_REMOTE_<MACHINE>_<ROUTE>_<WHAT>`; the Globus client is shared by every machine and has no
+machine in its name. No third-party package: try the standard library first.
+
+**That worked.** The Superfacility token request is an RS256-signed assertion, which the
+prototype made with a JWT package. `openssl dgst -sha256 -sign` on the key file produces the
+same signature, and `openssl` reads past the identifier line above the PEM block, so the key
+never leaves its file. Tapis needs only HTTPS.
+
+**Why four states and not two.** In the session that wrote this tool, the ALCF helper and the
+Globus client both failed inside the agent sandbox because their caches are mounted read-only
+there, with messages that name a database or a connection. Earlier the same day that had been
+reported to the operator as a login that might have expired. A helper whose output mentions a
+read-only store is therefore *could not check*, and anything else without a token is *refused*.
+
+**Evidence limits.** Live, from inside a sandbox: both Superfacility clients and the Tapis
+login worked; the ALCF helper was *could not check*; the Globus sign-ins were not run, because
+the client could not open its store. The operator then ran the tool in their own terminal:
+all six routes on Aurora, Perlmutter and Vista reported `works`, and Frontier's sign-in, three
+days old, reported `refused` with the renewal command. So every check has one live run, and
+only the refused branch of the Globus check has been seen live. The Globus table layout the
+check parses is still the one thing a client upgrade could silently break. The read-only wording is
+matched by three substrings and will miss a helper that phrases it otherwise, which then reads
+as *refused*.
+
+**Existing statements about the same objects.** `conventions/remote-machines.md` declaration
+step 5 ("one read-only call per route"): *amended* to name the tool. Its paragraph on ruling
+out the sandbox before reporting an expired login: *confirmed*, and now mechanised for these
+routes. `conventions/agent-sandbox.md` has no entry for a read-only credential cache: *left*,
+still owed.
+
+**Not checked by any test.** That a facility's reply or a helper's output keeps its shape.

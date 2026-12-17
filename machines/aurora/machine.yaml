@@ -153,6 +153,21 @@ remote_access:
     healthy_status: [up]
     limits: A status word only. No outage or planned-maintenance notice was found on this interface.
     observed: "2026-12-17"
+  access:
+    - check: token-helper
+      label: ALCF IRI API (job state, submission, reading files)
+      variables:
+        token_helper: LQCD_REMOTE_AURORA_IRI_TOKEN_HELPER
+      base_url: https://api.alcf.anl.gov/api/v2
+      helper_arguments: [get-token, iri]
+      renew: run `alcf-tokens login iri` in your own terminal (about weekly)
+      observed: "2026-12-16"
+    - check: globus-sign-in
+      label: Globus sign-in for file transfer
+      variables:
+        cli: LQCD_REMOTE_GLOBUS_CLI
+      identity_domain: alcf.anl.gov
+      observed: "2026-12-16"
 evidence: docs
 observed: "2026-09-30"
 observed_on:

@@ -43,13 +43,30 @@ Three rules hold throughout:
    what it says cannot. **With no record, say so**: every route is then unestablished, and
    establishing one is work to agree with the operator, recorded in the working project from
    actual calls.
-5. Check access with one read-only call per route you intend to use, and report the result.
+5. Check access with `"$LQCD_HANDBOOK/tools/run-remote-access-status" MACHINE` and report what
+   it prints. For a route it does not cover, make one read-only call yourself.
 
 **A login is the operator's act, in the operator's own terminal.** Never run one, never print a
 token or key, and never ask for one to be pasted into the session. Before telling the operator
 that a login has expired, rule out the sandbox: one that mounts a credential cache read-only
 makes a valid login fail to refresh, and the error names connectivity or the login, not the
 sandbox ([`agent-sandbox.md`](agent-sandbox.md)).
+
+**Where a login lives is told to the tools through environment variables**, one per route, each
+named in that machine's `remote-access.md`. A variable holds a location or a name the operator
+chose, never a secret, and the operator sets it where sessions start. The access tool reports
+each route as one of four states, and they call for different things:
+
+| State | Meaning | What to do |
+|---|---|---|
+| `works` | one read-only call was answered | use the route |
+| `refused` | the service or the login helper said no | tell the operator; the line says how to renew |
+| `not configured` | a variable is unset; the line names it | ask the operator to set it, or say the route is unused |
+| `could not check` | the check failed here, not the login | usually the sandbox: ask the operator to run the tool in their own terminal |
+
+Its exit status is 0 when every recorded route works, 1 when one is refused, and 2 otherwise.
+It prints no token, key or reply, and starts no login. Never report `could not check` or
+`not configured` as an expired login.
 
 ## Records, in the working project
 

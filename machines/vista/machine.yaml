@@ -164,6 +164,14 @@ remote_access:
     interface: none
     limits: No health call was found in TACC's Tapis API when it was looked for.
     observed: "2026-12-16"
+  access:
+    - check: tapis-login
+      label: Tapis (login-node commands, files)
+      variables:
+        login_directory: LQCD_REMOTE_VISTA_TAPIS_LOGIN
+        system: LQCD_REMOTE_VISTA_TAPIS_SYSTEM
+      base_url: https://tacc.tapis.io
+      observed: "2026-12-17"
 evidence: docs
 observed: "2026-09-28"
 observed_on:

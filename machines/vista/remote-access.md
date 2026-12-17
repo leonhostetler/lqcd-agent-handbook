@@ -32,6 +32,17 @@ seen when it was used. A row is dated by its last successful use.
   (`TMS_KEYS`). That system, its apps and its credential are the operator's working state and
   are never recorded here.
 
+## Variables the tools read
+
+| Variable | Holds |
+|---|---|
+| `LQCD_REMOTE_VISTA_TAPIS_LOGIN` | the directory of the stored Tapis login |
+| `LQCD_REMOTE_VISTA_TAPIS_SYSTEM` | the name of the operator's private Tapis system |
+
+The login directory holds either `client.json` (fields `client_id`, `client_key`) with
+`credential.json` (field `refresh_token.refresh_token`), from which a short token is made in
+memory and nothing is written, or a file `token` holding a short access token.
+
 ## Capabilities
 
 | Capability | State | Route | What was seen |

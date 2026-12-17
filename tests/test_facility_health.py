@@ -121,6 +121,7 @@ class CommandLine(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
         self.base = f"http://127.0.0.1:{self.server.server_port}"
         _Handler.replies = {}

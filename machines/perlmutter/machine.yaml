@@ -188,6 +188,29 @@ remote_access:
     assumed_timestamp_zone: America/Los_Angeles
     limits: A notice explains a pending job and does not predict one; a job has started while a notice saying none would was still listed.
     observed: "2026-12-17"
+  access:
+    - check: nersc-superfacility-client
+      label: Superfacility API, read client (job state, files, allocation)
+      variables:
+        key_file: LQCD_REMOTE_PERLMUTTER_SFAPI_READ_KEY
+      base_url: https://api.nersc.gov/api/v1.2
+      token_url: https://oidc.nersc.gov/c2id/token
+      renew: create a new client in NERSC's account portal and replace the key file
+      observed: "2026-12-17"
+    - check: nersc-superfacility-client
+      label: Superfacility API, submit client (commands, upload, submission)
+      variables:
+        key_file: LQCD_REMOTE_PERLMUTTER_SFAPI_SUBMIT_KEY
+      base_url: https://api.nersc.gov/api/v1.2
+      token_url: https://oidc.nersc.gov/c2id/token
+      renew: create a new red client in NERSC's account portal (it lasts 2 days) and replace the key file
+      observed: "2026-12-17"
+    - check: globus-sign-in
+      label: Globus sign-in for file transfer
+      variables:
+        cli: LQCD_REMOTE_GLOBUS_CLI
+      identity_domain: nersc.gov
+      observed: "2026-12-16"
 evidence: docs
 observed: "2026-09-21"
 observed_on:
