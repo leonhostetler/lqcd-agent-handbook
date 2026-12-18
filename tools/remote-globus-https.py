@@ -36,6 +36,8 @@ from remote_route import Stop, absolute, sha256  # noqa: E402
 
 AGENT = "lqcd-agent-handbook remote-globus-https"
 READ_ONLY = ("readonly", "read-only", "permission denied")
+UNREACHED = ("connectionerror", "connection error", "connection refused", "name resolution",
+             "could not resolve", "network is unreachable", "timed out")
 ASK = ("import importlib, sys\n"
        "module, name = sys.argv[1].split(':')\n"
        "print(getattr(importlib.import_module(module), name)(sys.argv[2])"
@@ -90,6 +92,9 @@ class Route:
             if "ImportError" in said or "ModuleNotFoundError" in said or "AttributeError" in said:
                 raise Stop(f"the helper's package no longer offers {self.entry['files_token_call']}; "
                            "correct files_token_call in the machine profile")
+            if any(mark in said.lower() for mark in UNREACHED):
+                raise Stop("the token helper could not reach its service; inside an agent sandbox "
+                           "the host may need allowing")
             raise Stop("the token helper gave no authorisation for the collection; the login or "
                        f"its transfer consent may have expired. The operator: "
                        f"{self.entry.get('files_renew', 'log in again with the transfer consent')}")

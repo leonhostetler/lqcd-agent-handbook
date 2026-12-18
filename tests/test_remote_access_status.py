@@ -296,6 +296,16 @@ else echo '{shown}'; fi
         self.machine("n", self.route(identity_domain="nowhere.example"))
         self.assertIn("no sign-in with an identity at nowhere.example", self.run_tool("n").stdout)
 
+    def test_a_client_that_cannot_reach_its_service_is_unchecked_not_refused(self):
+        self.machine("m", self.route())
+        self.env["LQCD_REMOTE_T_GLOBUS"] = self.script(
+            "globus", "echo 'error_type: GlobusConnectionError' >&2\n"
+                      "echo 'message: ConnectionError on request' >&2\nexit 1\n")
+        result = self.run_tool("m")
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIn("could not reach its service", result.stdout)
+        self.assertNotIn("refused", result.stdout)
+
     def test_a_client_that_cannot_write_its_store_is_unchecked(self):
         self.machine("m", self.route())
         self.env["LQCD_REMOTE_T_GLOBUS"] = self.script(

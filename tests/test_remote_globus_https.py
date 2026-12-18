@@ -127,6 +127,8 @@ class Tests(unittest.TestCase):
         self.assertIn("agent sandbox", self.run_tool(*target).stdout)
         self.interpreter("echo \"AttributeError: module has no attribute 'authorizer'\" >&2; exit 1")
         self.assertIn("files_token_call", self.run_tool(*target).stdout)
+        self.interpreter("echo 'ConnectionError on request' >&2; exit 1")
+        self.assertIn("could not reach its service", self.run_tool(*target).stdout)
         self.interpreter("echo 'login required' >&2; exit 1")
         self.assertIn("may have expired", self.run_tool(*target).stdout)
         self.env["LQCD_REMOTE_T_HELPER"] = str(self.work / "fake-python.missing")

@@ -50,6 +50,8 @@ AGENT = "lqcd-agent-handbook remote-iri"
 CHECK = "token-helper"
 WAITING = {"pending", "active", "running", "queued", "new"}
 READ_ONLY = ("readonly", "read-only", "permission denied")
+UNREACHED = ("connectionerror", "connection error", "connection refused", "name resolution",
+             "could not resolve", "network is unreachable", "timed out")
 
 
 class Route:
@@ -88,6 +90,9 @@ class Route:
             if any(mark in said for mark in READ_ONLY):
                 raise Stop("the token helper could not write its credential cache, which is "
                            "usual inside an agent sandbox; run this in the operator's own terminal")
+            if any(mark in said.lower() for mark in UNREACHED):
+                raise Stop("the token helper could not reach its service; inside an agent sandbox "
+                           "the host may need allowing")
             raise Stop("the token helper gave no token; the login may have expired. The "
                        f"operator: {self.entry.get('renew', 'log in again')}")
         self._token = token

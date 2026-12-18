@@ -9540,3 +9540,20 @@ script by path, and the job ran to completion; its state and accounting were the
 the same tool's `job`. Until now only `--check-only` had run on any route. Not shown by this:
 the submit calls of `remote-tapis.py` and `remote-iri.py`, which share those tests but send
 the job their own way; `ROADMAP.md` R.4 still lists both.
+
+## 2026-12-18 — A login client that cannot reach its service is not a refused login
+
+**What changed.** `tools/remote-access-status.py`, `tools/remote-iri.py` and
+`tools/remote-globus-https.py` recognise a client's connection failure and report "could not
+reach its service", as `could not check` in the access tool, where they reported a refused or
+expired login. One test each.
+
+**Why.** From an agent sandbox that had not allowed the sign-in host, the access tool reported
+a machine's Globus sign-in as `refused` while the same sign-in worked in the operator's
+terminal. The client had said `GlobusConnectionError`; only a read-only credential store was
+being recognised. `conventions/agent-sandbox.md` already says a login that fails inside a
+sandbox is not checked; the tools now apply that to the second way it happens.
+
+**Limit.** Recognition is by the client's words: a connection error, a name that does not
+resolve, a refused or unreachable network, a timeout. A client that words it otherwise still
+reads as refused. Seen live for the Globus client only; the token-helper case is by stand-in.

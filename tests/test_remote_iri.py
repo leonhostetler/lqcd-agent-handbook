@@ -263,6 +263,10 @@ class OtherActions(Base):
         result = self.run_tool("job", "4242")
         self.assertEqual(result.returncode, 2)
         self.assertIn("agent sandbox", result.stderr)
+        helper.write_text("#!/usr/bin/env bash\necho 'ConnectionError on request' >&2\nexit 1\n")
+        result = self.run_tool("job", "4242")
+        self.assertIn("could not reach its service", result.stderr)
+        self.assertNotIn("expired", result.stderr)
 
 
 if __name__ == "__main__":

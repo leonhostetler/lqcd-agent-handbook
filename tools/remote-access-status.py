@@ -44,6 +44,8 @@ AGENT = "lqcd-agent-handbook remote-access-status"
 WORKS, REFUSED, UNSET, UNCHECKED = "works", "refused", "not configured", "could not check"
 SANDBOX = "usual inside an agent sandbox; run this in the operator's own terminal"
 READ_ONLY = ("readonly", "read-only", "permission denied")
+UNREACHED = ("connectionerror", "connection error", "connection refused", "name resolution",
+             "could not resolve", "network is unreachable", "timed out")
 
 
 class Outcome(Exception):
@@ -96,6 +98,9 @@ def helper_failure(proc: subprocess.CompletedProcess, what: str) -> Outcome:
     text = proc.stderr.decode("utf-8", "replace") + proc.stdout.decode("utf-8", "replace")
     if any(mark in text.lower() for mark in READ_ONLY):
         return Outcome(UNCHECKED, f"{what} could not write its credential cache ({SANDBOX})")
+    if any(mark in text.lower() for mark in UNREACHED):
+        return Outcome(UNCHECKED, f"{what} could not reach its service; inside an agent sandbox "
+                                  "the host may need allowing")
     return Outcome(REFUSED, f"{what} gave no usable answer; the login may have expired")
 
 
