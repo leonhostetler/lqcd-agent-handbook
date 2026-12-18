@@ -17,7 +17,7 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/ks_spectrum/control.c#L361-L363
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/ks_spectrum/Make_template
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/ks_measure/Make_template
-  - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/ks_imp_rhmc/Make_template
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/ks_imp_rhmc/Make_template
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/wilson_flow/Make_template
   - operator's DeltaAI build records for the PR #102 branch
   - the dynamic section of a ks_spectrum_hisq linked through NVHPC 26.9's mpicc on Horizon, and a controlled -fopenmp link there, 2026-10-21
@@ -25,7 +25,7 @@ observed: "2026-10-21"
 observed_on:
   software:
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -101,7 +101,10 @@ stack's value when they matter at link time.
 `libraries/Make_vanilla` maps `COMPILER` to a C compiler. The application's `libmake` rule
 passes `APP_CC`, `PRECISION`, `ARCH` and `COMPILER` to it, never `CC`, and `Make_vanilla` reads
 `APP_CC` nowhere, so the `COMPILER` mapping alone selects the library compiler, whatever the
-application compiler is. Confirm it on the library compile lines of the build log.
+application compiler is. That holds when the application compiler is chosen through `MY_CC`.
+A `CC=` assignment on the application's make command line propagates to the recursive library
+make and overrides the mapping `[inferred]` from GNU Make's rules, not run. Confirm it on the
+library compile lines of the build log.
 
 From `d17e9559` through `a5f8f9fa` an uncommented `CC = mpicc` (which entered through merge
 `87e4529d`) overrides the mapping, so every `su3` library build at those revisions compiles with
@@ -177,7 +180,8 @@ let the target-specific MILC dependency rules rebuild what the resolved configur
   `ks_spectrum_hisq` then built from a clean tree at `-j16` every time, the
   `ks-spectrum-hisq-quda` profile's target included, and each of the 31 applications that
   change ended a clean build the same way at `-j16` as at `-j1` `[observed]`; some of them fail
-  both ways, on errors unrelated to the race. Nine legacy applications whose
+  both ways, on errors unrelated to the race. Nine legacy applications, and
+  `ludmila/onium_spectrum`, whose
   `Make_template` names unsuffixed `su3.a` and `complex.a` are not covered; they do not link
   serially either. The validated stacks still record `-j1` builds, so parallel builds are not
   yet part of any stack's validation.
@@ -188,7 +192,9 @@ let the target-specific MILC dependency rules rebuild what the resolved configur
   `ab5011f5` those uses, and `ks_spectrum`'s `QIO_verbose` call before the QUDA eigenvector
   load, are guarded on `HAVE_QIO`, and without QIO the function opens the file as a plain MILC
   file. A CPU `ks_spectrum_hisq` with `WANTQIO=false` then compiles and links, compiled and not
-  run. The profiles keep `WANTQIO=true`.
+  run. That covers `ks_spectrum` only: `ks_measure` still does not compile without QIO at
+  `75ae2b12`, because `ks_measure/setup.c` includes the QIO header unguarded; see
+  [`applications/ks-measure.md`](applications/ks-measure.md). The profiles keep `WANTQIO=true`.
 
 ## Preserve timing and linkage evidence
 

@@ -21,7 +21,7 @@ observed_on:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
-      commit: a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -113,7 +113,8 @@ export QUDA_MILC_HISQ_RECONSTRUCT_SLOPPY=9
 ```
 
 **That pair is the established convention, measured once, and the distinction still matters.**
-All seven of MILC's own sample submission scripts under `systems/` use exactly `13`/`9`, as does
+All seven of MILC's own QUDA sample submission scripts under `systems/` use exactly `13`/`9`
+(the other two systems there are CPU-only and set neither), as does
 every stack record in this handbook that carries the pair. **One controlled comparison exists**
 `[experiment]`, the pair being the only variable moved: plain mixed-precision CG (`inv_type UML`,
 double/single, point source) on a 64³×96 HISQ ensemble near physical light mass, on one Perlmutter

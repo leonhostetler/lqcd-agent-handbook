@@ -17,13 +17,17 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/ks_measure/control.c#L82-L170
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic_ks/eigen_stuff_QUDA.c#L131-L134
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_helpers.c#L565-L665
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/f_meas_current.c#L1572-L1900
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/f_meas_current.c#L2030-L2060
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/f_meas_current.c#L1577-L1905
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/f_meas_current.c#L2035-L2065
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/f_meas_current.c#L2199-L2209
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/ks_measure/setup.c#L12-L17
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/include/io_scidac.h#L1-L5
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/f_meas_current.c#L304-L364
 observed: "2026-10-09"
 observed_on:
   software:
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -53,19 +57,22 @@ job identifier, and any compiled geometry. It then loops over ordered input sets
 
 At the observed revision, an input set describes:
 
-1. starting and ending gauge-field handling, smearing, coordinate origin, and temporal boundary
-   condition. From `d17e9559` (PR #99, 2026-10-06) a QIO build reads two more directives after
+1. starting and ending gauge-field handling, the tadpole factor `u0`, smearing, coordinate
+   origin, and temporal boundary condition. From `d17e9559` (PR #99, 2026-10-06) a QIO build reads two more directives after
    the APE smearing parameters: a fat-link file command (`fresh_fat`, `continue_fat`,
    `reload_serial_fat`, or `reload_parallel_fat`, the reload forms followed by a file name) and
    the `_long` equivalents; the reload forms overwrite the links just built from the gauge field;
-2. optional eigenpair input, calculation, and output. From `d17e9559` a build with the
-   accelerated eigensolver and either the accelerated CG or current path also reads
-   `tol_restart`, and on reload `file_number_of_eigenpairs` and `eigensolver_prec`;
+2. optional eigenpair input, calculation, and output. A build with the accelerated eigensolver
+   and the accelerated CG also reads `tol_restart`, and on reload `file_number_of_eigenpairs`.
+   From `d17e9559` a build with the accelerated eigensolver and the current path reads them
+   too, and every such build reads a new `eigensolver_prec` after `file_number_of_eigenpairs`;
 3. `number_of_sets` observable sets; and
 4. for each observable set, repetition count, solver limits, precision, mass count, and the mass,
    Naik correction, absolute residual, and relative residual for every member. From `d17e9559`,
-   when eigenpairs are requested, each set also reads `deflate yes|no`; before it every set
-   deflated whenever eigenvectors existed.
+   when eigenpairs are requested, every mass member also reads `deflate` between its Naik
+   correction and its residuals. Only the value `yes` enables deflation; any other word is
+   taken as no, with no error. Before that merge every solve deflated whenever eigenvectors
+   existed.
 
 Compile-time features can add current, susceptibility, chemical-potential, eigenvector, U(1), or
 other controls. Use the current `setup.c` and executable's printed options to establish the
@@ -78,10 +85,12 @@ contracts beyond ordinary solver validation.
 
 From `d17e9559`, a build with `WANT_CURRENT_GPU` computes the exact low-mode current through
 `qudaExactCurrent` and projects the low modes out of stochastic sources through `qudaProject`,
-both from a deflation space of both parities that the application loads at mass zero at
-start-up; with the accelerated eigensolver as well, the host eigenvector arrays stay empty.
+both from a deflation space of both parities that the application loads at mass zero in every
+input set that requests eigenpairs; with the accelerated eigensolver as well, the host
+eigenvector arrays stay empty.
 The same merge makes the five-mass current writers emit a separate strange-mass record in both
-the low-mode and the high-mode output, so the expected record count changes across it. Each
+the low-mode and the high-mode output, so the expected record count changes across it. The
+`jdotA` writers of the `_u1_loop` target did not change and still write three records. Each
 input set reloads the space through QUDA, and through `a5f8f9fa` QUDA restores a space it
 already holds without checking that the links changed, so at those revisions hold one gauge
 configuration per process. Measured at `a5f8f9fa`: on the second gauge configuration of a
@@ -90,8 +99,33 @@ stochastic solves diverged, while the run reported `RUNNING COMPLETED` and exite
 `ab5011f5` (PR #102) `load_evecs_quda` clears the preserved space at the start of every call,
 and the same two-set run then converged every solve. Mechanism and measurements are in
 [`../../quda/internals/milc-deflation-space.md`](../../quda/internals/milc-deflation-space.md).
+
+**From `57a1782c` (2026-10-10) through `75ae2b12`, the current targets compile only with
+`WANTQUDA` and `WANT_CURRENT_GPU`, and only under GNU Make.** The CMake build defines
+`USE_CURRENT_GPU` nowhere, so there these targets cannot compile at all `[source]`. That commit
+added a guard to the host `project_out` in `generic_ks/f_meas_current.c`. It was meant to
+terminate at run time when that routine is reached in a build with `WANT_EIG_GPU` and without
+`WANT_CURRENT_GPU`; with `WANT_FN_CG_GPU` as well, the host eigenvector arrays it projects with
+are never allocated. The
+guard's `#if` line has an unbalanced parenthesis, and its `terminate(1)` has no semicolon. The
+host `project_out` is compiled whenever `HAVE_QUDA` and `USE_CURRENT_GPU` are not both defined, so
+every such build of a target that compiles this file stops in the preprocessor with
+`missing '(' in expression`, CPU builds included. The targets are `ks_measure_current_hisq`,
+`ks_measure_current_eigcg_hisq`, `ks_measure_current_hisq_u1` and
+`ks_measure_current_hisq_u1_loop`. `[observed]` by preprocessing the file with the flags of a
+default CPU `ks_measure_current_hisq` build at `75ae2b12`; a full build was not completed.
+`ab5011f5` does not contain the guard. With both switches set, the QUDA `project_out` is compiled
+in its place and the guard is never read.
 The exact current also needs a QUDA built with `QUDA_DIRAC_COVDEV`, which the QUDA `milc-cg`
 profile leaves off; against such a build it stops at run time, not at link time.
+
+**No `ks_measure` target compiles without QIO at `75ae2b12`.** `ks_measure/setup.c` includes
+`include/io_scidac.h` outside its `HAVE_QIO` guard, and that header includes `qio.h`
+unconditionally; the include dates from `e7b4231e` (2025-05-08). A default CPU
+`ks_measure_current_hisq` build with `WANTQIO` unset stopped there with
+`qio.h: No such file or directory` `[observed]`, one build. `setup.o` is in every target's
+object list, so the others are expected to stop the same way `[inferred]`. Build `ks_measure`
+with `WANTQIO=true`.
 
 ### Proofread the input before submitting, not at run time
 
@@ -108,16 +142,21 @@ submission have been spent.
 
 **Judge by the log, never by the exit code.** On an input error MILC sets a stop flag, the
 work loop is never entered, and it reaches `normal_exit(0)` — a rejected input and a clean
-run both exit `0`. A clean proofread ends with `EOF on input`, which is the parser reaching
-the end of the file; require that positively rather than only checking for errors.
+run both exit `0`. An error in the preamble instead calls `terminate(1)`. A clean proofread
+ends with `ask_starting_lattice(0): EOF on input.`, which is the reader of the next set's first
+directive reaching the end of the file; require that line positively rather than only checking
+for errors. The same words under any other reader name, such as `get_i(0): EOF on input.`, mean
+an input set was cut short.
 
-Errors are printed in several shapes and **inconsistent case** — a lowercase
-`error in input:` from the application's own setup, an uppercase `ERROR IN INPUT:` and a
-trailing `INPUT ERROR.` from the shared reader. Matching only one shape misses the others.
+Errors are printed in several shapes: an uppercase `ERROR IN INPUT:` and a trailing
+`INPUT ERROR.` from the shared reader, and free-form lines from this application's own setup
+that carry no common marker, such as `Expecting 'periodic' or 'antiperiodic'`,
+`num_set = ... must be <= ...`, `Unrecognized response` and `Source spacing must be at least 2`.
+Matching error strings is therefore not exhaustive; the end marker above is the test.
 
 **What it covers:** the whole input grammar — keyword order, malformed or missing fields,
 unknown keyword values, and every position where a comment is illegal. MILC strips `#`
-comments in exactly one reader, `get_next_tag`; keywords read by a bare `scanf` do not
+comments in `get_next_tag`, and in `get_prompt` ahead of the `prompt` line; keywords read by a bare `scanf` do not
 tolerate a preceding comment line, and a comment placed above one is consumed **as** that
 keyword's value. Count those positions in this application's own parameter
 reader before assuming a comment is safe anywhere; the starting-lattice filename is one of
@@ -149,7 +188,10 @@ calculation, lattice output, and optional eigenvector work. `CGTIME` and backend
 needed when solve-level attribution is required; the combined observable phase alone does not
 separate masses or repetitions. From `d17e9559` the current paths add unconditional
 `Time to ...` lines of their own: deflation-space loading, other-parity reconstruction, source
-collection, the one-link dslash, and one measurement step per block of random sources.
+collection, the one-link dslash, and one measurement step per block of random sources. The two
+deflation-space lines come from `load_evecs_quda` and so appear in any QUDA build with
+`WANT_FN_CG_GPU` or `WANT_CURRENT_GPU` when eigenpairs are requested. The one-link line appears
+only in the u/d and l/s difference path. `Time to project out low modes` needs `CGTIME`.
 
 ## Tuning and benchmarking interpretation
 

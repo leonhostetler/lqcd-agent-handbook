@@ -9,10 +9,10 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/setup.c#L78-L264
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/setup.c#L993-L1389
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/ks_spectrum/control.c#L76-L1134
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/make_prop.c#L286-L333
+  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/make_prop.c#L72-L375
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/spectrum_ks.c#L644-L1252
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/spectrum_ks.c#L1357-L1662
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/ks_multicg.c#L760-L823
+  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/ks_multicg.c#L760-L820
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/mat_invert.c#L222-L529
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/layout_hyper_prime.c#L278-L314
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_helpers.c#L664-L705
@@ -20,7 +20,7 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/test/ks_spectrum_hisq.fpi.2.sample-in
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/test/ks_spectrum_hisq.fpi.2.sample-out
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/setup.c#L121-L126
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_helpers.c#L843-L853
+  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_helpers.c#L843-L868
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/ks_spectrum/control.c#L131-L134
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/quark_source.c#L462-L472
   - operator's screened cold- and warm-tunecache spectroscopy runs on Horizon (MILC a5f8f9fa) and DeltaAI (MILC 6bd16fce), 2026-10
@@ -40,7 +40,8 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/ks_meson_mom.c#L290-L356
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/ks_baryon.c#L219-L245
   - operator's campaign records (the pre-2024 gauge-fixing comparison)
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/spectrum_ks.c#L1216-L1247
+  - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/ks_spectrum/spectrum_ks.c#L1218-L1249
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/ks_spectrum/spectrum_ks.c#L1236-L1245
   - https://github.com/milc-qcd/milc_qcd/commit/08b263db
   - https://github.com/milc-qcd/milc_qcd/commit/6bd16fce292a3bda9d65b426b3d263ee184d3a9a
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/setup.c#L748-L826
@@ -73,7 +74,7 @@ observed: "2026-10-09"
 observed_on:
   software:
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
     quda:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
@@ -93,7 +94,8 @@ The application directory is `ks_spectrum`, and its upstream targets are defined
 `ks_spectrum/Make_template`. The named profile `ks-spectrum-hisq-quda` covers two targets, each
 building the executable of the same name: `ks_spectrum_hisq`, and
 `ks_spectrum_hisq_gb_baryon_blind_no_sink_links`, whose own `Make_template` rule adds the
-GB-baryon, memory-map, blinding and no-sink-links defines and objects. Resolve the shared
+GB-baryon, memory-map, blinding, no-sink-links and `EIGEN_QIO` defines and the GB-baryon
+objects. Resolve the shared
 invocation in `../build.md` with:
 
 ```text
@@ -125,9 +127,10 @@ revision its major sections are:
 
 1. starting and ending gauge-field handling, tadpole factor, gauge fixing, smearing controls,
    coordinate origin, and temporal boundary condition.
-   The reload keyword in this section is a correctness choice, not a performance one: only
-   two of the three detect a SciDAC/LIME gauge configuration, and the third reads it as MILC binary
-   while the log reports the format correctly identified. See
+   The reload keyword in this section is a correctness choice, not a performance one: of the
+   three binary reload keywords only `reload_serial` and `reload_parallel` detect a SciDAC/LIME
+   gauge configuration, and `reload_mpiio` reads it as MILC binary while the log reports the
+   format correctly identified. See
    [`../internals/gauge-read-dispatch.md`](../internals/gauge-read-dispatch.md);
 2. optional eigenpair and chiral-condensate measurements;
 3. base sources and modified sources;
@@ -196,9 +199,11 @@ labelled otherwise.
   [`milc-gauge-reconstruct.md`](../../quda/internals/milc-gauge-reconstruct.md). A wrong `u0`
   is inert for HISQ spectroscopy on this path. **One unguarded exception:**
   `ks_eigensolve_QUDA` (`generic_ks/eigen_stuff_QUDA.c`) sets the tadpole coefficient, and the
-  long-link scale from it, to `u0` with no HISQ condition. Through `6b9b8a06` a QUDA-deflation
-  build reached it; from `d17e9559` that build loads the space through `load_evecs_quda`,
-  which passes `1.0` for HISQ, and the exception remains only for a build with `USE_EIG_GPU`
+  long-link scale from it, to `u0` with no HISQ condition. A QUDA-deflation build has never
+  called it from `ks_spectrum`: through `6b9b8a06` the call was compiled out for a build with
+  `USE_CG_GPU` and `USE_EIG_GPU`, and from `d17e9559` that build loads the space through
+  `load_evecs_quda`, which passes `1.0` for HISQ. The exception applies only to a fresh
+  eigensolve in a build with `USE_EIG_GPU`
   and neither `USE_CG_GPU` nor `USE_CURRENT_GPU`. That function loads every link field with
   reconstruct 18, so read from source the mis-set scale reaches no solver arithmetic and the
   exception is latent: it would take effect if that load moved to a compressed reconstruct.
@@ -274,19 +279,28 @@ submission have been spent.
 
 **Judge by the log, never by the exit code.** On an input error MILC sets a stop flag, the
 work loop is never entered, and it reaches `normal_exit(0)` — a rejected input and a clean
-run both exit `0`. A clean proofread ends with `EOF on input`, which is the parser reaching
-the end of the file; require that positively rather than only checking for errors.
+run both exit `0`. An error in the preamble (`prompt`, the dimensions, `iseed`, `job_id`)
+instead calls `terminate(1)`: a `termination:` stamp and exit status 1. A clean proofread ends
+with `ask_starting_lattice(0): EOF on input.`, which is the reader of the next set's first
+directive reaching the end of the file; require that line positively rather than only checking
+for errors. The same words under any other reader name, such as `get_i(0): EOF on input.`, mean
+an input set was cut short, and that case prints no error line.
 
 Errors are printed in several shapes and **inconsistent case** — a lowercase
 `error in input:` from the application's own setup, an uppercase `ERROR IN INPUT:` and a
-trailing `INPUT ERROR.` from the shared reader. Matching only one shape misses the others.
+trailing `INPUT ERROR.` from the shared reader. Matching only one shape misses the others, and
+many parser failures carry none of the three: `Format error reading value for`,
+`Unrecognized ...`, `... must be <= ...`. Matching error strings is not exhaustive; the end
+marker above is the test.
 
 **What it covers:** the whole input grammar — keyword order, malformed or missing fields,
 unknown keyword values, and every position where a comment is illegal. MILC strips `#`
-comments in exactly one reader, `get_next_tag`; keywords read by a bare `scanf` do not
-tolerate a preceding comment line, and a comment placed above one is consumed **as** that
-keyword's value. There are ten such positions in `ks_spectrum`'s parameter reader alone,
-plus the starting-lattice filename.
+comments in `get_next_tag`, and in `get_prompt` ahead of the `prompt` line; a keyword read by a
+bare `scanf` does not tolerate a preceding comment line, and a comment placed above one is
+consumed **as** that keyword's value. In `ks_spectrum`'s parameter reader the gauge-fixing
+command is the one standalone keyword read that way, plus the starting-lattice filename. Nine
+further bare `scanf` calls, seven without `GB_BARYON`, read the remaining fields of a line
+already begun, so a `#` cannot appear inside a quark, `correlator` or momentum record.
 
 **One layout rule is checked statically, because the parse returns before it.** Every
 `node_geometry` extent must be divisible by the matching `ionode_geometry` extent;
@@ -345,11 +359,12 @@ With the corresponding component instrumentation:
 
 From `d17e9559` a QUDA-accelerated build also emits `srcs = <n>` on every `CONGRAD5` line from
 the QUDA CG path, including single-source solves, because that entry now wraps the multi-source
-one; and, when eigenpairs are requested, `Loading deflation spaces into QUDA` and `Time to load
-deflation space = ...` once per input set and one `Solving for <n> source(s) with|without
-deflation for parity <p>` line per solve. Those are observed at `a5f8f9fa`; the rest of this
+one; one `Solving for <n> source(s) with|without deflation for parity <p>` line per QUDA CG
+solve, whether or not eigenpairs are requested; and, when they are, `Loading deflation spaces
+into QUDA` and `Time to load deflation space = ...` once per input set. Those are observed at
+`a5f8f9fa`; the rest of this
 paragraph is read from source: QIO debug-level output during the eigenvector load, which
-the application switches on just before it and the next MILC SciDAC call switches off; and,
+the application switches on just before it and the next MILC SciDAC open resets; and,
 through `a5f8f9fa`, in a `WANT_KS_CONT_GPU` build, several lines from every rank around each
 contraction call, which `ab5011f5` removes. Saved eigenvector files from a build with
 `USE_EIG_GPU` are written at `eigensolver_prec` (single unless it is 2), not at the build
@@ -440,7 +455,8 @@ append mode, writes all of its reported correlators, and closes it again
 `spectrum_ks.c`). An input with thousands of pairs therefore opens and closes its few
 destinations thousands of times per gauge configuration, serially on one rank; the other ranks wait
 for it at their next collective `[inferred]`. The cost lands in `Time for printing
-correlator`, so when a shared filesystem's per-open latency rises that phase grows while the
+correlator` (`Time for printing gb correlator` on the `GB_BARYON` path), both `PRTIME`
+records, so when a shared filesystem's per-open latency rises that phase grows while the
 solves and contractions stay normal. In one campaign it went from seconds to most of a
 gauge configuration's walltime during a filesystem slow period `[observed]`. Where that exposure
 matters, point the destinations at node-local storage in the submitted input and copy the
@@ -465,8 +481,8 @@ as a vector, then again per time slice — so the printed and FNAL-written value
 count times the true sum. The factor is exact, so effective masses are unaffected, but
 amplitudes from runs with different rank counts disagree. Mesons and the `GB_BARYON` path reduce
 once and are unaffected. The second sum arrived with merge `08b263db` (2023-08-23); it is present
-at the observed revision and at `6b9b8a0`, the tested commit of the validated `ks_spectrum`
-stacks, and `6bd16fc` removes it; that commit reached `develop` as PR #101 (merge `bcab3de7`,
+at `6b9b8a0`, the tested commit of the validated `ks_spectrum`
+stacks, and absent at the observed revision: `6bd16fc` removes it, and that commit reached `develop` as PR #101 (merge `bcab3de7`,
 2026-10-06), so every `develop` checkout from there on is free of it. For a build without that
 commit, divide the
 baryon correlators by the run's rank count, or confirm with a one-rank and a two-rank run of the
@@ -524,8 +540,9 @@ propagator and quark fields are host-resident together, and they are the part of
 workflow can restructure. `control.c` allocates and solves every propagator of every set before
 any sink operator runs. Each quark is a new field, and a propagator is freed only once no later
 quark derives from it. Every quark then stays resident through the meson and baryon phases and is
-freed only after `RUNNING COMPLETED`. Between input sets only the lattice, gauge field and fermion
-links survive. A propagator or quark with `nc` colours holds `nc` colour vectors per site: 144
+freed only after `RUNNING COMPLETED`. Between input sets only the lattice and gauge field
+survive on the host; the fermion links and APE links are destroyed and rebuilt in every input
+set, a `continue` set included. A propagator or quark with `nc` colours holds `nc` colour vectors per site: 144
 bytes per site for three colours in a double-precision build.
 
 **A host-memory limit that forces extra nodes can sometimes be met by splitting an input set
@@ -558,7 +575,7 @@ host memory for file I/O. Multi-rank single-file writes on NFS-mounted filesyste
 
 A `WANT_KS_CONT_GPU` build replaces the CPU contraction with `ks_meson_mom_quda.c`. Its cost
 structure differs from what moving a contraction to the GPU suggests. At the observed revisions,
-for every sink spin-taste group of every meson pair, it:
+for every sink spin-taste group of every source colour of every meson pair, it:
 
 - allocates a fresh host colour-vector field;
 - applies the sink operator to it on the host, as the CPU path also does;

@@ -17,7 +17,7 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic/milc_to_quda_utilities.c#L50-L62
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/eigen_stuff_QUDA.c#L112-L255
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic_ks/eigen_stuff_QUDA.c#L112-L260
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/f_meas_current.c#L1572-L1604
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/f_meas_current.c#L1577-L1635
   - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L1928-L1943
   - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp#L279-L303
   - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L1506-L1592
@@ -31,7 +31,7 @@ observed_on:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -151,8 +151,8 @@ zero-mass snapshot.
 
 MILC's `finalize_quda` calls the cleanup routine before `qudaFinalize` (under
 `USE_CG_GPU` through MILC `6b9b8a06`; under any of `USE_CG_GPU`, `USE_EIG_GPU`,
-or `USE_CURRENT_GPU` from `d17e9559`), and nothing else in `ks_spectrum` or
-`ks_measure` calls it. Finalization is too late to protect multiple distinct
+or `USE_CURRENT_GPU` from `d17e9559`), and through `a5f8f9fa` nothing else in
+`ks_spectrum` or `ks_measure` calls it. Finalization is too late to protect multiple distinct
 operators processed within one QUDA lifetime. The caller that changes operator
 identity owns that earlier lifecycle boundary, and from `d17e9559` through
 `a5f8f9fa` neither application takes it: each input set calls `load_evecs_quda`,
@@ -246,9 +246,10 @@ the adapter.
 Having a zero-mass snapshot is not a substitute for those first two
 conditions: the actual parity spaces must be loaded and tagged at mass zero
 before the exact-current call. MILC's caller exists from `d17e9559`:
-`ks_measure` built with `WANT_CURRENT_GPU` loads both parities at mass zero at
-start-up (`load_evecs_quda(fn, 1)`) and calls `qudaExactCurrent` once per
-mass group.
+`ks_measure` built with `WANT_CURRENT_GPU` or `WANT_FN_CG_GPU` loads both parities
+at mass zero in every input set that requests eigenpairs (`load_evecs_quda(fn, 1)`).
+It calls `qudaExactCurrent` once per mass, or one to three times per mass-difference
+group depending on the mass count.
 
 The exact-current path uses eigensolver precision for its device fields and
 operators, even when MILC's solve precision differs. Its host mass and current

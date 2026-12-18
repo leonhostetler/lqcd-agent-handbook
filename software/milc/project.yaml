@@ -37,13 +37,15 @@ build_options:
       Enables the MILC-to-QUDA interface; defines HAVE_QUDA. The WANT_*_GPU switches below
       produce USE_*_GPU defines whether or not WANTQUDA is set, and the Grid back end reads some
       of them too, so QUDA code is guarded on HAVE_QUDA as well as the USE_*_GPU define.
-      A staggered target built with WANTQUDA=true also needs an accelerated, Grid, or QPhiX CG
-      switch: WANTQUDA drops -DDBLSTORE_FN from KSCGSTORE, while the CPU branch of
+      A staggered target built with WANTQUDA=true also needs WANT_FN_CG_GPU, a QPhiX CG switch,
+      or QOP: WANTQUDA drops -DDBLSTORE_FN from KSCGSTORE, while the CPU branch of
       Make_template_combos still selects dslash_fn_dblstore.o, which refuses to compile without
       that define. The CMake build documented in README_CMAKE.md (PR #95, merge d2fd151f,
       2026-10-06) mirrors the Makefile, including that constraint, but spells the GPU switches
-      GPU_FN_CG, GPU_FL, GPU_GF, GPU_FF, GPU_GA, GPU_EIG, GPU_GSMEAR, and GPU_CL_BCG, with
-      GPU_DEFAULT setting all of them at once; its README lists the targets that fail under
+      GPU_CL_BCG, GPU_FN_CG, GPU_GA, GPU_GF, GPU_FL, GPU_FF, GPU_EIG, GPU_GSMEAR, GPU_KS_CONT,
+      GPU_SHIFT, GPU_SPIN_TASTE, GPU_GAUGEFIX_OVR, and GPU_MULTIGRID, with GPU_DEFAULT setting
+      all of them at once. It has no counterpart of WANT_CURRENT_GPU, and it defines the
+      USE_*_GPU macros only inside WANTQUDA. Its README lists the targets that fail under
       either build system.
     type: boolean
     capabilities: [QUDA interface]
@@ -117,8 +119,11 @@ build_options:
       From d17e9559: routes ks_measure's exact low-mode current through qudaExactCurrent and
       its low-mode source projection through qudaProject; defines USE_CURRENT_GPU, added
       through OCFLAGS rather than CGPU. Needs a QUDA-resident deflation space of both
-      parities, which ks_measure loads at start-up when eigenpairs are requested, and a QUDA
-      built with QUDA_DIRAC_COVDEV, which the quda milc-cg profile does not enable.
+      parities, which ks_measure loads in every input set that requests eigenpairs, and a QUDA
+      built with QUDA_DIRAC_COVDEV, which the quda milc-cg profile does not enable. From
+      57a1782c through 75ae2b12, generic_ks/f_meas_current.c compiles only with this switch
+      and WANTQUDA, because a guard added to the host project_out is malformed; see
+      applications/ks-measure.md.
     type: boolean
     capabilities: [QUDA exact current]
   WANT_KS_CONT_GPU:
@@ -129,7 +134,7 @@ build_options:
     type: boolean
     capabilities: [QUDA staggered contractions]
   WANT_CL_BCG_GPU:
-    meaning: Enables accelerated clover BiCG solves; defines USE_CL_GPU and also USE_GAUGEFIX_OVR_GPU.
+    meaning: Enables accelerated clover BiCG solves; defines USE_CL_GPU. It does not define USE_GAUGEFIX_OVR_GPU; set WANT_GAUGEFIX_OVR_GPU for that.
     type: boolean
     capabilities: [QUDA clover solves]
   WANT_GA_GPU:
@@ -140,7 +145,8 @@ build_options:
     capabilities: [QUDA gauge observables]
   WANT_MULTIGRID:
     meaning: >-
-      In a WANTQUDA build, adds -DMULTIGRID, which compiles MILC's QUDA multigrid solve paths. A
+      Adds -DMULTIGRID, which compiles MILC's QUDA multigrid solve paths. The Makefile adds it
+      whether or not WANTQUDA is set; the define takes effect only with HAVE_QUDA. A
       KSCGMULTI value carrying -DMULTIGRID has the same effect.
     type: boolean
     capabilities: [QUDA staggered multigrid]
@@ -193,7 +199,7 @@ observed: "2026-10-09"
 observed_on:
   software:
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
     quda:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
@@ -214,7 +220,7 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Makefile#L1098-L1102
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Make_template_combos#L325-L347
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/dslash_fn_dblstore.c#L26-L28
-  - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/CMakeLists.txt#L20-L43
+  - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/CMakeLists.txt#L20-L48
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/CMakeLists.txt#L207-L217
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/CMakeLists.txt#L207-L265
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/template_combos.cmake#L235-L239

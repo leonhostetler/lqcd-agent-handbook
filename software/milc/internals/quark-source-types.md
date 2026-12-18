@@ -5,12 +5,12 @@ scope: [software:milc]
 load_when: Constructing or debugging a MILC base quark source, determining its staggered parity, selecting an inverter for it, or comparing random-source correlators with output from older MILC builds.
 evidence: source
 sources:
-  - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/include/generic_quark_types.h#L25-L83
+  - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/include/generic_quark_types.h#L25-L86
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic/quark_source.c
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/libraries/gaussrand.c
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic/ranstuff.c
   - https://github.com/milc-qcd/milc_qcd/commit/9683296ca73334d0805bc3f2ba0feec22594e0bd
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/libraries/gaussrand.c#L42-L113
+  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/libraries/gaussrand.c#L43-L105
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic/quark_source.c#L458-L476
   - https://github.com/milc-qcd/milc_qcd/commit/5c6ab6ee
   - operator's comparison against archived pre-2011-11 output
@@ -25,7 +25,7 @@ observed: "2026-10-09"
 observed_on:
   software:
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -167,8 +167,17 @@ Upstream commit `9683296ca73334d0805bc3f2ba0feec22594e0bd` adds the missing
 `r == 0.0` rejection to the active complex routine. It reached `develop` in
 PR #99 (merge `d17e9559`, 2026-10-06), so every `develop` checkout from there
 on has the guard in `complex_gaussian_rand_no`; the validated `ks_spectrum`
-stacks at `6b9b8a06` do not. The scalar `gaussian_rand_no` and both
-`OLD_GAUSSRAND` loops still omit the origin guard at `a5f8f9fa`.
+stacks at `6b9b8a06` do not. The scalar `gaussian_rand_no` still omits the origin
+guard at `75ae2b12` in both branches: the current one, and the `OLD_GAUSSRAND`
+one, which the old complex routine calls twice.
+
+A second NaN route is read from source and has not been run. In
+`random_complex_wall` the unit-modulus normalization sits outside the time-slice
+test, so for a single `t0` every off-slice entry of the zeroed complex source
+field evaluates 0 × (1/0) `[source]`; the code has stood since 2014.
+`random_color_wall` normalizes inside the test and is unaffected. Before using
+`random_complex_wall` on a single time slice, check the constructed source for
+NaN.
 
 For a checkout without the merge, or for the scalar and legacy routines:
 

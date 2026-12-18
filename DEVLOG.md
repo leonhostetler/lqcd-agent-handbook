@@ -9671,3 +9671,98 @@ macro. Its whole diff was read. No existing statement needed amending; the calls
 in `software/quda/interface-layers.md`. Citations into the four files it touched, and
 `observed_on` on every leaf already at `c1224c588`, moved to `1739a0b6b`; citations into files
 it did not touch stay at `c1224c588`.
+
+## 2026-12-18 — MILC `develop` drain, `ab5011f5` to `75ae2b12`
+
+The MILC leaves were brought up to `develop` at `75ae2b12`: one direct commit (`57a1782c`) and
+pull requests #103, #105, #106, #107 and #112 past the commit most of them were observed at.
+`tools/run-upstream-drift` flagged 14 leaves. The whole upstream diff was read, and each flagged
+citation's claim was read against the new source before it was moved. Nothing was run on a
+machine. One commit, as for the QUDA drain; the edits were shown and approved as one diff.
+
+**What was admitted.**
+
+- The force-gradient targets of `ks_imp_rhmc` (PR #112): targets, the two extra input lines, the
+  run-time record, the requirement on QUDA, and the `n_pseudo 0` fix. `source` evidence; not
+  built or run.
+- A compile failure from `57a1782c`: the guard added to the host `project_out` in
+  `generic_ks/f_meas_current.c` is malformed, so the `ks_measure` current targets compile only
+  with `WANTQUDA` and `WANT_CURRENT_GPU`. Checked by preprocessing the file with the flags of a
+  default CPU `ks_measure_current_hisq` build; the full build stopped earlier, on the QIO header.
+- The index fix in MILC's host read of a QUDA-written eigenvector file (PR #103).
+- The MPI-IO piece size (PR #106). The reason, an integer overflow in the ROMIO of Open MPI 4 and
+  earlier, is the pull request's own statement and was not reproduced.
+
+**Existing statements reconciled.**
+
+- `software/quda/interface-layers.md`: "MILC `develop` at `75ae2b12` has no caller", written in
+  the QUDA drain the same day, was wrong at the commit it names and was amended. The three
+  properties of the save and restore calls were confirmed.
+- `WANT_CURRENT_GPU`: the entry in `software/milc/project.yaml` was amended. The statements in
+  `software/milc/applications/ks-measure.md`, `software/milc/quda-host-helpers.md`,
+  `software/quda/internals/milc-deflation-space.md`, `software/milc/applications/ks-spectrum.md`
+  and `software/quda/build-profiles.yaml` were confirmed: each concerns a build with the switch
+  set, or a revision before the guard.
+- `reload_mpiio` and `save_mpiio`: `software/milc/internals/gauge-io-cost.md` was amended, its
+  summary included. The locking statements in `software/qio/parallel-singlefile-writes.md` and
+  `machines/vista/notes.md` were confirmed; the piece size does not bear on them.
+- Eigenvector files: "a regular file is read as a MILC SciDAC file" in
+  `software/milc/internals/eigenvector-sources.md` was amended to include the QUDA-written case.
+- `free_lattice()`: the statement in `software/milc/quda-host-helpers.md` was amended; the order
+  before `finalize_quda()` and the sole managed-memory caller were confirmed.
+- No statement about `n_pseudo`, the integrator, or the Polyakov loop existed before this entry.
+
+**Citations.** 33 citations into changed files moved to `75ae2b12`, with six in-body line
+numbers. Two in the RHMC guide had pointed past the end of their files and were given real
+ranges. `observed_on` moved on eleven leaves. It stayed on
+`software/qio/parallel-singlefile-writes.md` and `software/qmp/binary-reduction.md`, which record
+runs at their commit. The drift tool then reported no MILC leaf to review.
+
+**What was not done.** PR #107 and `free_nn_gathers` from PR #105 were not admitted: no handbook
+statement concerns them. Leaves the tool did not flag keep their MILC commit, their cited files
+being identical at `75ae2b12`. Stack records were not touched. The full re-read and the
+`ks_measure` QIO fact, both left out of the first pass, followed in the second pass below.
+
+**Second pass.** At the operator's request five reviewers re-read all 31 files that cite MILC
+against `75ae2b12`, each statement against the source: about 580 statements, of which about
+510 held. Each finding acted on was checked again against the source before the edit. All the
+defects predate the drain except one in the `project_out` warning above.
+
+Statements that were wrong and were amended:
+
+- `software/milc/applications/ks-measure.md`: `deflate` is read per mass, not per set;
+  `tol_restart` and `file_number_of_eigenpairs` predate `d17e9559` for a CG-plus-eigensolver
+  build; `ks_measure`'s own setup prints no lowercase `error in input:`.
+- `software/milc/applications/ks-spectrum.md`: the double baryon sum is absent at the observed
+  revision, not present; fermion links do not survive between input sets; a QUDA-deflation
+  build never called `ks_eigensolve_QUDA` from `ks_spectrum`.
+- `software/milc/project.yaml` and `software/milc/quda-host-helpers.md`: `WANT_CL_BCG_GPU` does
+  not define `USE_GAUGEFIX_OVR_GPU`; the multigrid cleanup in `finalize_quda()` was under
+  `USE_CG_GPU` before `d17e9559` too.
+- `software/qio/parallel-singlefile-writes.md`: the eigenvector reload's status is acted on
+  from `d17e9559`; the "unchanged at `a5f8f9fa`" statement was narrowed to match.
+- `software/milc/internals/gauge-read-dispatch.md`: the LIME header is zero-filled, not
+  unassigned, so the parallel reader sees natural order.
+- `software/quda/solvers/staggered-multigrid.md` and `software/quda/solvers/staggered-cg.md`:
+  the first solve after creation no longer reports an update line, which the leaf's own
+  earlier section already said; a block multigrid solve prints `fn_QUDA`, not `fn_QUDA_MG`.
+
+The `project_out` warning written in the first pass was amended: the current targets cannot
+compile under CMake at all, and the guard was meant as a run-time stop, not a build stop.
+
+About thirty statements were made more exact without changing their sense, among them the
+clean-proofread end marker, the comment positions a bare `scanf` forbids, `GS_TIME` and the
+default `CTIME`, `WANT_MULTIGRID` outside `WANTQUDA`, the literal eigensolver struct size, and
+MILC's L2-only convergence flag. Two facts were admitted: no `ks_measure` target compiles
+without QIO at `75ae2b12`, observed in one build, with `software/milc/build.md` amended to say
+its no-QIO statement covers `ks_spectrum` only; and the `random_complex_wall` normalization
+runs off the time slice, read from source and not run.
+
+Ten citation ranges were corrected: seven were too short for their claim, two ran past the
+end of the file, and one showed the fixed baryon code where the bug was meant. `observed_on`
+moved to `75ae2b12` on the fourteen re-read leaves that still carried an older MILC commit; it
+stayed on the QIO and QMP leaves, as before, and on the two build-profile files.
+
+Not acted on: findings that were observations with no wrong statement, and four statements the
+reviewers could not verify from MILC source alone. The QUDA leaves were read for their
+MILC-side statements only.

@@ -15,16 +15,16 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/CMakeLists.txt#L207-L217
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/CMakeLists.txt#L207-L265
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/ks_meson_mom_quda.c#L337-L385
-  - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic/make_lattice.c#L25-L30
-  - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic/make_lattice.c#L67-L71
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/make_lattice.c#L26-L31
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/make_lattice.c#L61-L78
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/ks_spectrum/control.c#L1132-L1135
-  - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/ks_imp_rhmc/lattice.h#L31
-  - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/ks_imp_rhmc/update_rhmc.c#L150-L156
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/ks_imp_rhmc/lattice.h#L31
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/ks_imp_rhmc/update_rhmc.c#L154-L160
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic/ranmom.c#L42-L46
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Makefile#L593-L617
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Makefile#L776-L786
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Makefile#L1278-L1344
-  - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Makefile#L1422-L1428
+  - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Makefile#L1422-L1432
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic/gauge_stuff.c#L257
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Makefile#L1161-L1164
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Make_template_combos#L121-L128
@@ -42,7 +42,7 @@ observed: "2026-10-09"
 observed_on:
   software:
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
     quda:
       commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
@@ -53,7 +53,8 @@ observed_on:
 
 MILC's side of the QUDA boundary has two pieces:
 
-- `include/generic_quda.h`, which every QUDA-calling file includes;
+- `include/generic_quda.h`, which most QUDA-calling files include; `shift_field.c`,
+  `spin_taste_ops.c` and `ks_imp_dyn/control.c` include `quda_milc_interface.h` directly;
 - `generic/milc_to_quda_utilities.c`, which starts and stops QUDA.
 
 Where the work itself belongs, in QUDA's core or in its MILC adapter, is decided in
@@ -93,15 +94,20 @@ The device field it sets to 0 is commented "only valid for single-gpu build".
 
 `finalize_quda()` first frees QUDA-side MILC state: the deflation spaces (under `USE_CG_GPU`
 through `6b9b8a06`; under any of `USE_CG_GPU`, `USE_EIG_GPU`, or `USE_CURRENT_GPU` from
-`d17e9559`), and the multigrid hierarchy under `MULTIGRID` (and `USE_CG_GPU`, from
-`d17e9559`). Only then does it call `qudaFinalize`. A new cache that MILC asks QUDA to keep
+`d17e9559`), and the multigrid hierarchy under both `USE_CG_GPU` and `MULTIGRID` at every
+revision read. Only then does it call `qudaFinalize`. A new cache that MILC asks QUDA to keep
 needs its cleanup added here, before `qudaFinalize`.
 
 ## Under QUDA the whole site lattice is pinned, and QUDA starts with it
 
 In a `HAVE_QUDA` build, `make_lattice()` calls `initialize_quda()` and then allocates the
 **entire site array** with `qudaAllocatePinned`. `free_lattice()` releases it with
-`qudaFreePinned`, and the applications call it before `finalize_quda()`. So:
+`qudaFreePinned`, and `clover_invert2`, `ks_eigen`, `ks_imp_rhmc`, `ks_measure`, `ks_spectrum`
+and `wilson_flow` call it before `finalize_quda()`; `ks_imp_utilities` never frees the lattice,
+and `ks_imp_dyn` calls `qudaFinalize()` directly, bypassing `finalize_quda()` and its cleanups.
+From PR #105 (merge
+`155bf1f9`) it skips a pointer that is already `NULL` and sets each one to `NULL` after freeing
+it, so a second call does nothing. So:
 
 - QUDA is initialized when the lattice is made, before any measurement code runs. Code that
   must act before QUDA starts has to run before `make_lattice()`.
@@ -167,16 +173,18 @@ Five things about how the switches compose are not visible from any single switc
      `WANT_FN_CG_GPU` and without `WANT_EIG_GPU` does not compile `[observed]`. From `ab5011f5`
      those reads are guarded on `USE_EIG_GPU`, with MILC's own precision as the fallback, and
      the build compiles. Guard any new reader of those fields on `USE_EIG_GPU` the same way.
-   - `WANT_CL_BCG_GPU` also defines `USE_GAUGEFIX_OVR_GPU`.
-4. **`-DMULTIGRID` has two sources.** `WANT_MULTIGRID=true` adds it in a `WANTQUDA` build, and so
-   does a `KSCGMULTI` value that carries it. Both multigrid solve paths in
+   - `WANT_CL_BCG_GPU` defines only `USE_CL_GPU`. It does not turn on `USE_GAUGEFIX_OVR_GPU`;
+     upstream removed that coupling in `96c837da` (2024-06-27).
+4. **`-DMULTIGRID` has two sources.** `WANT_MULTIGRID=true` adds it, whether or not `WANTQUDA` is
+   set, and so does a `KSCGMULTI` value that carries it. Both multigrid solve paths in
    `generic_ks/mat_invert.c` are compiled only under it: the single-source path, and the block
    path that reaches `qudaInvertMsrcMG`. Some application makefiles still put `-DMULTISOURCE` in
    `KSCGMULTI`, but no source file reads that macro at the observed revision, and the top-level
    Makefile lists it as deprecated. Do not treat it as a switch.
 5. **All of these reach the compiler through `CGPU`**, which `DARCH` puts into both `CFLAGS` and
    `CXXFLAGS`, except `WANT_CURRENT_GPU` (from `d17e9559`), whose `-DUSE_CURRENT_GPU` goes
-   through `OCFLAGS`. Check a build's guards by reading the compile line or the generated
+   through `OCFLAGS`. `OCFLAGS` feeds `CFLAGS` only, so `USE_CURRENT_GPU` is invisible to C++
+   files. Check a build's guards by reading the compile line or the generated
    object, not the make variables.
 
 ## A local copy of a QUDA declaration is unchecked

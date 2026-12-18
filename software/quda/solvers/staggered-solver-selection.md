@@ -21,7 +21,7 @@ observed_on:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
-      commit: a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -159,8 +159,9 @@ compare iteration counts or nominal FLOP rates across CG and GCR-MG as though th
 represented equal work.
 
 **Count timer lines per delivered propagator, not per line.** MILC's `inv_type CG` and
-`UML` emit two `CONGRAD5` lines per right-hand side, one per parity, while `inv_type MG` emits
-one, and a propagator from a three-colour source is three right-hand sides; so a
+`UML` emit two `CONGRAD5` lines per solve call, one per parity, while `inv_type MG` emits
+one. A call is one right-hand side in `single` and `multimass` sets and one block in
+`multisource` and `multicolorsource` sets, where the line's `srcs = <n>` gives the width; and a propagator from a three-colour source is three right-hand sides; so a
 comparison built per line understates CG by about a factor of two and silently favours
 multigrid. See
 [`MILC staggered inverter types`](../../milc/internals/staggered-inverter-types.md).

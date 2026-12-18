@@ -15,7 +15,7 @@ observed: "2026-10-21"
 observed_on:
   software:
     milc:
-      commit: a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
     quda:
       commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
@@ -36,7 +36,9 @@ anyone intending to.
 ## Mechanism
 
 MILC adds the library search path with a bare `-Wl,-rpath` and never passes
-`--enable-new-dtags` — `Makefile` for QUDA, `Make_template_scidac` for QMP and QIO. The tag
+`--enable-new-dtags` — `Makefile` for QUDA, `Make_template_scidac` for QMP and QIO. The
+Makefile's default `LIBQUDA` spells it `-Wl,-rpath <dir>`, with a space; `Make_template_scidac`
+uses `-Wl,-rpath,<dir>`. The tag
 type is then decided by the linker default, not by MILC.
 
 That default is what makes this bite. A controlled link on the Cray wrappers, moving only

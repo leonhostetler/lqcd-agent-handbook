@@ -8,12 +8,12 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Makefile#L975-L998
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/ks_spectrum_includes.h#L33-L40
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_measure/ks_measure_includes.h#L25-L31
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_imp_rhmc/ks_imp_includes.h#L37-L43
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/ks_imp_rhmc/ks_imp_includes.h#L37-L43
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/gauss_smear_ks_QUDA.c#L73-L130
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/setup.c#L78-L100
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_measure/setup.c#L59-L79
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_imp_rhmc/setup.c#L162-L182
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/com_mpi.c#L612-L626
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/ks_imp_rhmc/setup.c#L162-L182
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/com_mpi.c#L618-L635
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/d_congrad5_fn_quda.c#L49
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/d_congrad5_fn_quda.c#L207-L211
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/ks_multicg_offset_quda.c#L53
@@ -22,7 +22,7 @@ observed: "2026-10-07"
 observed_on:
   software:
     milc:
-      commit: a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -44,7 +44,8 @@ path were compiled and exercised.
 ## Macro families
 
 At the observed revision, the source-tree `CTIME` default contains the following principal
-families. A build profile may add, remove, or rename members as the software changes.
+families, all but `GS_TIME`. A build profile may add, remove, or rename members as the software
+changes.
 
 | Definition | Timing scope |
 |---|---|
@@ -55,7 +56,7 @@ families. A build profile may add, remove, or rename members as the software cha
 | `GFTIME` | Gauge-force work. |
 | `IOTIME` | Supported gauge-field, source, propagator, or related I/O paths. |
 | `WMTIME` | Supported staggered-meson contraction work. |
-| `GS_TIME` | QUDA two-link Gaussian-smearing work when an application-specific build bundle enables it. |
+| `GS_TIME` | QUDA two-link Gaussian-smearing work. No upstream makefile sets it: add `-DGS_TIME` to `CTIME` by hand, or use the CMake `TIME_GS` option. |
 | `REMAP` | Remapping subcosts emitted by implementations that support them, usually in conjunction with another timer. |
 
 Backend libraries may print additional timing, tuning, convergence, throughput, and memory

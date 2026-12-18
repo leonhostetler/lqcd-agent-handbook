@@ -29,7 +29,7 @@ observed_on:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -160,7 +160,8 @@ MILC must compile with QUDA CG and eigensolver support (`HAVE_QUDA`, `USE_CG_GPU
 `WANT_FN_CG_GPU`; from `d17e9559` it does not, and the switch must be set; the CMake build forces
 `GPU_EIG` through `a5f8f9fa` and honours it from `ab5011f5`. The source keeps a
 branch for a build without `USE_EIG_GPU`, in which MILC reads host eigenvectors, a Grid eigenpack
-among them, and hands them to QUDA (`QUDA_MILC_EIG_LOAD`); that build refuses a fresh eigensolve.
+among them, and hands them to QUDA (`QUDA_MILC_EIG_LOAD`); that build refuses a fresh eigensolve
+unless MILC was also built with PRIMME or ARPACK.
 Through `a5f8f9fa` a Make build with `USE_CG_GPU`
 and without `USE_EIG_GPU` does not compile, so that branch is unreachable there `[observed]`;
 from PR #102 (merge `ab5011f5`, 2026-10-09) it compiles and has run on DeltaAI; see
@@ -203,8 +204,8 @@ Do not use or reuse this path when:
   parameters and logs.
 
 Do not treat successful return from an unconverged eigensolver run as proof of
-a useful deflation space. The observed MILC path sets `require_convergence` true; other
-callers may not.
+a useful deflation space. The observed MILC path sets `require_convergence` true when QUDA
+runs a fresh eigensolve and false when vectors are loaded; other callers may not set it.
 
 ## Tunables and hard invariants
 
@@ -292,7 +293,9 @@ Inspect per-source QUDA summaries when diagnosing one member of a block.
 Through `6b9b8a06` the MILC call site deflated only the even-parity CG call; from `d17e9559`
 it deflates every parity the propagator asks for. Its `QudaEigensolverArgs_t` size is checked
 across the interface, so a QUDA/MILC header mismatch fails deliberately rather than remaining
-ABI-compatible by accident.
+ABI-compatible by accident. MILC passes the size as the literal `1192`, not `sizeof`, so
+recompiling MILC does not clear a mismatch: the literal in
+`generic/milc_to_quda_utilities.c` must be updated to the linked QUDA's struct size.
 
 Parity reconstruction, mass-shift caching, cleanup, and the repeated-deflation trigger
 are exact-current behaviors. Re-audit them when either repository changes. This page

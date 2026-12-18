@@ -12,10 +12,10 @@ sources:
   - https://github.com/usqcd-software/qio/blob/273841537392f9465d229c957228755e923408eb/lib/qio/QIO_open_write.c#L203-L214
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_scidac.c#L380-L410
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_scidac.c#L494-L500
-  - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic/io_lat4.c#L2023-L2045
-  - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic/io_lat4.c#L829
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/io_lat4.c#L2026-L2048
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/io_lat4.c#L832
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_ansi.c#L20-L37
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/com_qmp.c#L483-L490
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/com_qmp.c#L485-L492
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/io_helpers_ks.c#L849-L892
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/io_helpers_ks_eigen.c#L373-L379
   - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/io_test.cpp#L242-L277
@@ -144,8 +144,10 @@ damaged until it is read back.
 - **QUDA reads abort the job** through `errorQuda`. `[source]`
 - **Only the master compares the checksum**, and QIO hands every rank its data before the
   comparison. `[source]` An application that ignores the master's status can use damaged data.
-  MILC's own CPU eigenvector reload (`reload_ks_eigen_file`) and the Wilson-propagator reload are
-  such callers `[source]`; neither is exercised on the Vista stacks.
+  MILC's Wilson-propagator reload is such a caller `[source]`. MILC's CPU eigenvector reload
+  (`reload_ks_eigen_file`) returns the status: through `6b9b8a06` `ks_spectrum` ignored it, and
+  from `d17e9559` `ks_spectrum` and `ks_measure` terminate on it `[source]`. Neither reload is
+  exercised on the Vista stacks.
 - **MILC-format readers** print `Checksum violation` and continue `[source]`. For a gauge field,
   the unitarity check then stops the run `[observed]`.
 
@@ -214,8 +216,9 @@ before counting a pass. The gtest summary line is colored; strip escape codes be
 ## Not claimed
 
 - A change of behaviour at a later MILC revision. The MILC legs ran at `6b9b8a06`; the keyword
-  dispatch, writers, and reader status handling cited above are unchanged at `a5f8f9fa`, read
-  2026-10-07, and nothing was re-run there.
+  dispatch and writers cited above are unchanged at `a5f8f9fa`, read
+  2026-10-07, and nothing was re-run there. The eigenvector-reload status handling changed at
+  `d17e9559`, as stated above.
 
 - Why t-split QIO gauge files show head zeros from the third node on and never at the second; why
   t-split propagator files do not.

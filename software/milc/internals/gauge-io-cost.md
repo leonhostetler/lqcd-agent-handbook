@@ -1,11 +1,12 @@
 ---
 title: MILC lattice I/O cost is a keyword choice, not a filesystem problem
-summary: reload_parallel redistributes a lattice site by site over the message layer after reading it, so it is slow for reasons striping cannot fix; reload_mpiio maps each rank's sub-block onto the file with one collective read and costs a local-volume host buffer to do it.
+summary: reload_parallel redistributes a lattice site by site over the message layer after reading it, so it is slow for reasons striping cannot fix; reload_mpiio maps each rank's sub-block onto the file with collective reads and costs a local-volume host buffer to do it; before merge a877b963 each collective call could carry 8 GiB, which upstream reports overflows the ROMIO in Open MPI 4 and earlier.
 scope: [software:milc]
 load_when: Choosing a MILC reload or save keyword for a large lattice, diagnosing slow gauge configuration I/O, or sizing host memory for a run that reads or writes a lattice.
 evidence: experiment
 sources:
-  - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic/io_lat4.c
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/io_lat4.c
+  - https://github.com/milc-qcd/milc_qcd/pull/106
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_helpers.c
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/include/milc_datatypes.h
 observed: "2026-10-09"
@@ -13,7 +14,7 @@ observed_on:
   machine: perlmutter
   software:
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -86,6 +87,15 @@ measure:
 | 8 | `21,233,664` | `5.70` GiB | `1.125` MiB |
 | 144 | `1,179,648` | `324` MiB | `1.125` MiB |
 
+**The transfer is issued in pieces, and the piece size changed.** Each collective call moves at
+most a fixed count of single-precision complex numbers: 2^30, which is 8 GiB, through `76ca3b70`,
+and 2^27, which is 1 GiB, from PR #106 (merge `a877b963`, 2026-12-09), in `r_mpiio` and `w_mpiio`
+alike. Upstream's stated reason is that ROMIO 3.2.1, the MPI-IO layer of Open MPI 4 and earlier,
+overflows an integer on an 8 GiB call `[docs]`, from the pull request's description; not
+reproduced here. With such an MPI, use a revision at or after that merge before reading or writing
+a large lattice on few ranks through these keywords. The 8-rank read in the table is six
+collective calls from that merge where it was one; its timing was not repeated.
+
 **Budget it at few ranks.** The buffer is a per-rank local-volume object, so it shrinks as the
 job grows; the expensive case is a large lattice read by a small job, which is exactly the shape
 of a preparatory or single-node run. Nothing here says the whole run's peak is higher under
@@ -115,7 +125,7 @@ turn it into a rule of thumb. What generalises is the mechanism and the sign, no
 
 **Read only.** Both timings above are reloads, taken at MILC `6b9b8a06`. The `r_parallel`,
 `r_mpiio` and `w_mpiio` paths are unchanged at `a5f8f9fa`, read 2026-10-07; the timings were not
-repeated there.
+repeated there. At `75ae2b12`, read 2026-12-18, the piece size above is the only change to them.
 
 **`reload_mpiio` is not a universal replacement.** It does not detect a SciDAC or LIME file and
 will read one as MILC binary — see

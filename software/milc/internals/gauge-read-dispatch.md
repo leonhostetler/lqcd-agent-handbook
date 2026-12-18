@@ -5,14 +5,14 @@ scope: [software:milc]
 load_when: Choosing or auditing a MILC reload keyword, reading a SciDAC or ILDG gauge configuration, or writing a launcher guard over a gauge input.
 evidence: source
 sources:
-  - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic/io_lat4.c
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/io_lat4.c
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic/io_lat_utils.c
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/include/file_types.h
 observed: "2026-10-09"
 observed_on:
   software:
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -44,12 +44,13 @@ reader unconditionally, so a SciDAC file is parsed as MILC binary.
 The format check that would catch it has already been skipped by the time the data is read.
 `read_gauge_hdr` recognises the LIME magic number and **returns immediately**, by design — its
 own comment is *"We do not read any further here: Set flag and return"*. It sets the header's
-magic number and nothing else, so the field order, dimensions and byte offsets stay unset.
+magic number and nothing else. The header was zero-filled when it was allocated, so the field
+order reads as natural order and the dimensions and header length read as zero.
 
 **The asymmetry is inside the readers, not only at the entry points.** The serial reader checks
 the flag after broadcasting the header and returns before reading the site list. **The parallel
-reader has no such check**: it broadcasts the unpopulated header and calls `read_site_list`,
-which branches on a field order that was never assigned. This is why `restore_parallel` must do
+reader has no such check**: it broadcasts the zeroed header and calls `read_site_list`,
+which sees natural order and reads no site list. This is why `restore_parallel` must do
 its own test and re-open the file, and why `restore_mpiio` — which uses the same reader and
 omits the test — has nothing standing between it and the data.
 

@@ -25,7 +25,7 @@ observed: "2026-10-09"
 observed_on:
   software:
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
     quda:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
@@ -161,8 +161,9 @@ validated one in the DeltaAI stack; validate the saved field directly before rel
 validated DeltaAI smoke test used `forget` ending-lattice handling. It had one `reload_parallel`
 input set and did not test save or continuation.
 
-**The reload keyword is a correctness choice.** Only two of the three detect a
-SciDAC/LIME gauge configuration; `reload_mpiio` reads one as MILC binary and the log still
+**The reload keyword is a correctness choice.** Of the three binary reload keywords only
+`reload_serial` and `reload_parallel` detect a SciDAC/LIME gauge configuration;
+`reload_mpiio` reads one as MILC binary and the log still
 reports the format correctly identified — see
 [`../internals/gauge-read-dispatch.md`](../internals/gauge-read-dispatch.md).
 

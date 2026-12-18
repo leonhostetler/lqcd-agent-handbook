@@ -32,7 +32,7 @@ sources:
   - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/communicator_quda.h#L722-L761
   - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L237-L242
   - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/milc_interface_internal.hpp#L351-L366
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/milc_to_quda_utilities.c#L14-L25
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/milc_to_quda_utilities.c#L14-L25
 observed: "2026-10-07"
 observed_on:
   software:
@@ -221,7 +221,8 @@ grep -n "<first solve marker>" <log> | head -1
 force when the kernel tunes. Inside a multigrid level that is the level's `mg_verbosity`, pushed on
 entry, where MILC's `true` means `QUDA_VERBOSE`. Everywhere else — CG, the outer solve, link
 construction, BLAS outside a level — it is the verbosity MILC initialises QUDA with, which is
-`QUDA_SUMMARIZE` unless MILC was built with `SET_QUDA_VERBOSE`. So under MILC defaults a CG
+`QUDA_SUMMARIZE` unless MILC was built with `SET_QUDA_SILENT`, `SET_QUDA_VERBOSE` or
+`SET_QUDA_DEBUG_VERBOSE`. So under MILC defaults a CG
 invocation can tune with no `Tuned` line at all, and an MG invocation prints only the tuning that
 happens inside a level. In one campaign an MG tuning invocation printed over a thousand `Tuned`
 lines while a CG tuning invocation printed none and still added dozens of rows to the cache

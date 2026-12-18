@@ -15,6 +15,9 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic/milc_to_quda_utilities.c#L103-L184
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic_ks/eigen_stuff_QUDA.c#L131-L134
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/eigen_stuff_helpers.c#L577-L625
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/io_scidac_ks_eigen.c#L395-L422
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/io_scidac_ks_eigen.c#L774-L817
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/io_helpers_ks_eigen.c#L149-L181
   - operator's screened DeltaAI run records for the Grid eigenpack route
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Make_template_combos#L171-L198
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Make_template_combos#L330-L340
@@ -25,7 +28,7 @@ observed_on:
   machine: deltaai
   software:
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
     quda:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
@@ -106,8 +109,14 @@ with `USE_EIG_GPU` defined reads SciDAC eigenvector files and nothing else.
 treats a `reload_serial_ks_eigen` or `reload_parallel_ks_eigen` argument that is a **directory**
 as a Grid multi-file eigenpack: it reads `<dir>/v<i>.bin` for each requested vector and sets the
 eigenvector parity to **odd**, the Grid convention. A regular file is read as a MILC SciDAC file and
-taken as even parity. The reader, `io_grid_ks_eigen.o`, is linked whenever QIO is and needs no
-Grid library. Grid's single-file eigenpack format is not supported. Without QIO only MILC's ASCII
+taken as even parity. A SciDAC file whose file XML carries no positive vector count is treated as a
+file QUDA wrote: all its vectors are read as one record, and MILC computes the eigenvalues itself,
+since that format does not store them. **Through `5ba70ca6`, ask for exactly as many vectors as
+such a file holds.** The copy into the host arrays indexed the read buffer by the requested count
+instead of the file's count, so a request for fewer vectors filled them from the wrong offsets,
+with no error from the reader `[source]`. PR #103 (merge `551dc479`, 2026-10-15) fixed the index.
+The reader is split between `io_scidac_ks_eigen.o` and `io_grid_ks_eigen.o`; both are linked
+whenever QIO is and neither needs a Grid library. Grid's single-file eigenpack format is not supported. Without QIO only MILC's ASCII
 and serial formats can be read.
 
 ## Loading a Grid eigenpack into QUDA deflation

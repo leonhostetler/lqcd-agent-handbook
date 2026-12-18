@@ -32,7 +32,7 @@ observed_on:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -125,8 +125,8 @@ with MILC supplying host eigenvectors and no QUDA eigensolver. Either way the
 coupling does not turn every solve into a deflated solve: runtime deflation is inactive when
 the deflation count MILC passes is zero. Through `6b9b8a06` a build without `USE_EIG_GPU`
 called the plain inverter; from `d17e9559` every QUDA CG call goes through the deflatable
-entry with `n_ev_deflate` zero unless the set requests deflation and sets no relative
-residual.
+entry with `n_ev_deflate` zero unless the propagator says `deflate yes`, eigenpairs were
+requested, and no relative residual is set.
 
 Build-option presence proves only that the path was compiled. A machine stack should
 also validate one representative staggered solve at each precision and communication
@@ -171,8 +171,8 @@ initial-guess policy.
 Keep these invariants explicit:
 
 - CG requires a matrix that reports Hermitian.
-- A zero-norm source is handled as a trivial solution by the MILC parity wrapper before
-  the QUDA call.
+- A zero-norm source is handled as a trivial solution by MILC's block parity wrapper before
+  the QUDA call. The test is on the norm summed over all sources of the block.
 - When advanced features are disabled for preconditioning, QUDA disables reliable
   updates and pipelining and forces a zero initial guess.
 - The separate heavy-quark CG path does not support CG as a preconditioner and disables
@@ -204,7 +204,9 @@ Every solve first grinds the L2 residual to the precision floor, and only then d
 heavy-quark test decide it. In one production-scale benchmark, on an earlier QUDA `develop`
 revision with an L2 target of 1e-16, every heavy-quark solve logged `L2 breakdown` and ended
 near the double-precision floor. To stop on the heavy-quark criterion alone, set
-`error_for_propagator 0`. Which to use is a precision decision, not an error to fix: treat
+`error_for_propagator 0`. MILC's own convergence flag tests the L2 residual only, so it is 0
+on every such solve, and MILC's status line passes when either target is met `[source]`; judge
+a heavy-quark solve from the returned residuals. Which to use is a precision decision, not an error to fix: treat
 `L2 breakdown` on such solves as expected, and judge them by their final heavy-quark and true
 residuals.
 
@@ -253,8 +255,10 @@ stack.
 Confirm the executed path from output and returned state:
 
 1. At verbose logging, look for `Creating a CG solver` and `CG` iteration/summary lines.
-2. In MILC timing output, identify the relevant `fn_QUDA` parity or block call; do not
-   confuse it with `fn_QUDA_MG`.
+2. In MILC timing output, identify the relevant `fn_QUDA` parity or block call. A
+   single-source MG solve prints `fn_QUDA_MG`, but a block MG solve prints `fn_QUDA ... srcs =
+   <n>` exactly as block CG does: tell those apart by line count, one per block for MG and two
+   for CG or UML, or by the `mat_invert_block_mg:` lines.
 3. Record selected parity, mass, Dslash type, source count, precise/sloppy precision,
    tolerance, iteration cap, and whether the initial guess was nonzero.
 4. Check `num_iters`, the returned true residual, MILC's convergence flag, and an

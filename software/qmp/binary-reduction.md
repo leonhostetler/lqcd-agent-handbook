@@ -7,13 +7,13 @@ evidence: experiment
 sources:
   - https://github.com/usqcd-software/qmp/blob/3010fef5b5784b3e6eeec9fff38cb9954a28ad42/lib/mpi/QMP_comm_mpi.c#L295-L327
   - https://github.com/usqcd-software/qmp/blob/3010fef5b5784b3e6eeec9fff38cb9954a28ad42/lib/mpi/QMP_comm_mpi.c#L252-L259
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/com_qmp.c#L611-L620
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/com_qmp.c#L725-L731
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/com_mpi.c#L780-L790
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/com_qmp.c#L613-L622
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/com_qmp.c#L727-L733
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/com_mpi.c#L787-L797
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/nersc_cksum.c#L28-L55
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_helpers.c#L232-L250
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_lat4.c#L2096-L2124
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_lat4.c#L795-L811
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/io_lat4.c#L2100-L2128
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/io_lat4.c#L798-L814
   - operator's screened Horizon test-program run, probe run and production outputs, 2026-10-10
 observed: "2026-10-10"
 observed_on:
@@ -59,8 +59,8 @@ some rank count proves nothing: the probe's 8-rank point happened to print the o
 
 ## What it reaches in MILC
 
-With QMP, MILC's `g_uint32sum` calls `QMP_binary_reduction` (`com_qmp.c` L611–L620); MILC built
-on MPI alone sums with a native `MPI_UNSIGNED` reduction (`com_mpi.c` L780–L790) and is not
+With QMP, MILC's `g_uint32sum` calls `QMP_binary_reduction` (`com_qmp.c` L613–L622); MILC built
+on MPI alone sums with a native `MPI_UNSIGNED` reduction (`com_mpi.c` L787–L797) and is not
 affected. The one caller is `nersc_cksum` (`nersc_cksum.c` L28–L55), so:
 
 - **The printed CKSUM is meaningless on more than one rank.** MILC prints it with the plaquette
@@ -69,12 +69,12 @@ affected. The one caller is `nersc_cksum` (`nersc_cksum.c` L28–L55), so:
   plaquette, link trace and correlators agreed; two production campaigns on 4 ranks printed
   different checksums for every lattice file both had read.
 - **A NERSC archive saved from more than one rank carries a wrong header checksum.**
-  `save_serial_archive` writes `nersc_cksum()` into the header (`io_lat4.c` L2096–L2124). MILC's
+  `save_serial_archive` writes `nersc_cksum()` into the header (`io_lat4.c` L2100–L2128). MILC's
   own archive reader sums on the reading node alone, prints `Archive style checksum violation`, and
-  continues (L795–L811); another reader may refuse the file. `[inferred]` from source; no archive
+  continues (L798–L814); another reader may refuse the file. `[inferred]` from source; no archive
   was written.
 - **File integrity checks are unaffected.** MILC's own file checksums reduce with `g_xor32`
-  (`com_qmp.c` L725–L731), which QMP runs as a native `MPI_BXOR` (`QMP_comm_mpi.c` L252–L259).
+  (`com_qmp.c` L727–L733), which QMP runs as a native `MPI_BXOR` (`QMP_comm_mpi.c` L252–L259).
   `[observed]`: every finished production read on 4 and 8 ranks printed `Checksums … OK`.
 
 ## What to do

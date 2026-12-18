@@ -102,7 +102,7 @@ profiles:
           io: [qio]
     notes:
       - This profile differs from ks-spectrum-hisq-quda in exactly two respects, and both matter. KSCGMULTI adds -DMULTIGRID (it also carries -DMULTISOURCE, which no source reads at the observed revision), and the composed QUDA profile is mg-staggered rather than milc-cg.
-      - -DMULTIGRID compiles MILC's QUDA multigrid paths. In the observed GNU Make path it comes from either this profile's KSCGMULTI or WANT_MULTIGRID=true in a WANTQUDA build; the base profile's WANT_* set leaves WANT_MULTIGRID at its default of false, so it compiles no MG dispatch.
+      - -DMULTIGRID compiles MILC's QUDA multigrid paths. In the observed GNU Make path it comes from either this profile's KSCGMULTI or WANT_MULTIGRID=true, which the Makefile adds whether or not WANTQUDA is set and which takes effect only with HAVE_QUDA; the base profile's WANT_* set leaves WANT_MULTIGRID at its default of false, so it compiles no MG dispatch.
       - The multi-right-hand-side dispatch that reaches qudaInvertMsrcMG is compiled under HAVE_QUDA and MULTIGRID and selected at run time by an MG inverter type on a multi-source set. It is independent of the QUDA_MULTIGRID_MRHS_LIST compiled shapes and of the runtime use_mma switch.
       - Capabilities describe compiled paths; each stack records which paths its runtime validation actually exercised.
       - WANT_EIG_GPU is explicit here for the same reason as in ks-spectrum-hisq-quda; the native-CG deflation path is compiled even when a run supplies no eigenspace.

@@ -88,7 +88,7 @@ observed_on:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -756,15 +756,19 @@ declared scope and measure setup and solve high-water on the target stack.
 Confirm all of the following from output or returned state:
 
 1. MILC reports `setting up the MG inverter` and `MG inverter setup complete` for a new
-   hierarchy, or clearly reports reuse.
+   hierarchy, or clearly reports reuse. The first line alone is printed on every fresh-link
+   event; reuse follows it with `MG inverter already set up.  Skipping.`
 2. QUDA reports the configured level count, effective transfer block sizes, near-null
    generation/load, coarse construction, and any coarsest eigensolve.
 3. An invalidation reports `Performing a full MG solver update` or `Performing a thin MG
-   solver update` as intended — and the first solve after creation always reports one of
-   them. A `full` line where `THIN` was requested means the request never reached the
+   solver update` as intended. Through MILC `6b9b8a06` the first solve after creation always
+   reported one of them; from `db6adc7d` it reports neither, and MILC prints `fresh-link signal
+   consumed by hierarchy creation; no first-solve MG update`. A `full` line where `THIN` was requested means the request never reached the
    interface, which is the set-type rule above, not a QUDA decision.
-4. The outer path identifies GCR with an MG preconditioner, and MILC timing identifies
-   `fn_QUDA_MG` rather than the CG/UML fallback.
+4. The outer path identifies GCR with an MG preconditioner, and MILC timing shows
+   `fn_QUDA_MG` for single-source MG solves. Block MG solves print `fn_QUDA ... srcs = <n>`,
+   one line per block, as block CG does; confirm those from the `mat_invert_block_mg:` lines
+   and the absence of the CG/UML fallback warning.
 5. The parameter file, build cache, local lattice, rank/GPU geometry, effective
    aggregation blocks, `nvec`, precisions, source count, batch size, and rebuild choice
    are recorded.

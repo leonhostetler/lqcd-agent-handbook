@@ -26,7 +26,8 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic/milc_to_quda_utilities.c#L13-L48
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic_ks/d_congrad5_fn_quda.c#L115-L150
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Makefile#L591-L629
-  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/f_meas_current.c#L1577-L1609
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/f_meas_current.c#L1577-L1635
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/ks_imp_rhmc/update_fg.c#L66-L89
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Makefile#L604-L619
   - upstream QUDA maintainer guidance on the interface boundary, relayed by the operator
   - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda_milc_interface.h#L1128-L1164
@@ -40,7 +41,7 @@ observed_on:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
-      commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
 ---
 
@@ -122,8 +123,9 @@ adapter.
   is the host-side twin of the storage bug above.
 - **MILC reaches QUDA through one header and one initializer.** `include/generic_quda.h`,
   guarded by `HAVE_QUDA`, includes `quda_milc_interface.h`, and that header includes `quda.h`.
-  `initialize_quda()` in `generic/milc_to_quda_utilities.c` is lazy and idempotent, and the
-  QUDA-calling routines invoke it first. Makefile `WANT_*_GPU` switches become `USE_*_GPU`
+  `initialize_quda()` in `generic/milc_to_quda_utilities.c` is idempotent. `make_lattice()`
+  calls it before pinning the site array, so every `HAVE_QUDA` build starts QUDA at lattice
+  allocation; most QUDA-calling routines, not all, call it again. Makefile `WANT_*_GPU` switches become `USE_*_GPU`
   defines; `WANT_FN_CG_GPU`, for example, becomes `USE_CG_GPU`. Through MILC `6b9b8a06` enabling
   QUDA CG also forced the eigensolver switch on; from `d17e9559` the Makefile does not, and from
 `ab5011f5` neither does CMake. The header's
@@ -162,8 +164,11 @@ executable binds the QUDA it was linked against; see
   `qudaGaugeResidentRestore`, and defines `QUDA_MILC_HAVE_FG_RESIDENT` beside them so a MILC
   source can test for them. Each is a thin wrapper over a new public call
   (`saveResidentMomQuda`, `restoreResidentMomQuda`, `saveResidentGaugeQuda`,
-  `restoreResidentGaugeQuda`), which is the layering this page asks for. MILC `develop` at
-  `75ae2b12` has no caller. Three properties matter to whoever writes one. A save cannot be
+  `restoreResidentGaugeQuda`), which is the layering this page asks for. MILC's caller is the
+  force-gradient integrator in `ks_imp_rhmc/update_fg.c`, from MILC PR #112 (merge `75ae2b12`,
+  2026-12-17); MILC `develop` through `155bf1f9` has none. Its use is described in
+  [`../milc/applications/ks-imp-rhmc.md`](../milc/applications/ks-imp-rhmc.md). Three properties
+  matter to a caller. A save cannot be
   nested: a second save before the restore stops in `errorQuda`, as does a momentum save with
   no resident momentum. The momentum save swaps in a scratch field that stays allocated on the
   device until `endQuda`, and the gauge save holds a full device copy of the resident gauge

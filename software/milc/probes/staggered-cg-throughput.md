@@ -9,10 +9,11 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_helpers.c#L751-L773
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_helpers.c#L232-L250
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/ranstuff.c#L123-L136
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/make_lattice.c#L49
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic/make_lattice.c#L50
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/layout_hyper_prime.c#L122-L135
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/layout_hyper_prime.c#L494-L508
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/setup.c#L517-L529
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/ks_spectrum/make_prop.c#L296-L330
   - https://github.com/usqcd-software/qmp/blob/3010fef5b5784b3e6eeec9fff38cb9954a28ad42/lib/mpi/QMP_topology_mpi.c#L51-L62
   - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/utils/command_line_params.cpp#L682-L686
   - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/utils/command_line_params.cpp#L535
@@ -25,7 +26,7 @@ observed: "2026-10-10"
 observed_on:
   software:
     milc:
-      commit: a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785
+      commit: 75ae2b128ded1f128dc3d4ceb0c34b95216b70e6
       branch: develop
     quda:
       commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
@@ -69,7 +70,7 @@ a remaining leg needs new runs.
 - **A generated, disordered gauge field.** MILC's `warm` start (`generic/io_helpers.c`
   L206–L208, L751–L773) puts Gaussian noise of width 0.7 on every link and reunitarizes. Each
   site's generator is seeded from the input seed and the site's global lexicographic index
-  (`ranstuff.c` L123–L136, `make_lattice.c` L49), so a given seed and global volume build the
+  (`ranstuff.c` L123–L136, `make_lattice.c` L50), so a given seed and global volume build the
   same field at every geometry. No file is shipped or written. **Never a unit gauge**: the free
   operator's degenerate spectrum lets CG converge in a handful of iterations for structured
   sources, and identical links hide layout and halo errors from a correctness check.
@@ -83,7 +84,8 @@ a remaining leg needs new runs.
   same volume.
 - **Two right-hand-side counts.** 1, from a `single` set, which MILC solves one colour at a
   time; and 12, from `multicolorsource` sets of four same-parity corner-wall sources, solved as
-  one block (`ks_spectrum/setup.c` L517–L529). 12 is a multiple of every multi-RHS tile in use,
+  one block (set types in `ks_spectrum/setup.c` L517–L529, dispatch in
+  `ks_spectrum/make_prop.c` L296–L330). 12 is a multiple of every multi-RHS tile in use,
   so no stack ends on a partial tile.
 - **The first solve of each kind is excluded** from every statistic, because it can carry
   allocation and tuning; the tuning itself is a separate, earlier run.
