@@ -9557,3 +9557,35 @@ sandbox is not checked; the tools now apply that to the second way it happens.
 **Limit.** Recognition is by the client's words: a connection error, a name that does not
 resolve, a refused or unreachable network, a timeout. A client that words it otherwise still
 reads as refused. Seen live for the Globus client only; the token-helper case is by stand-in.
+
+## 2026-12-18 — First live submission with the IRI route tool
+
+`tools/remote-iri.py submit` sent its first real job, on Aurora, under an operator's declared
+account and ceiling. The job specification built from the script's `#PBS` lines was accepted
+as generated, and the job ran to completion; the scheduler's own record showed the queue,
+account, walltime and filesystems as generated, with the placement and per-node selection the
+facility adds. This settles the point the tool's first entry left open: **a script that
+carries `#PBS` lines runs, as `/bin/bash -l SCRIPT`, exactly as one without them.** The script
+was uploaded and its outputs copied back with `tools/remote-globus-https.py`, and copies were
+compared with checksums from `remote-iri.py checksum`.
+
+**What could not be done.** The budget ledger was bounded, not reconciled. This API reports a
+job's state and exit code and no walltime; a scheduler query run inside the job is taken
+before the job ends; and the machine's command route was unavailable that day. The reserved
+amount was reduced to an upper bound from the times at which polling saw the job start and
+finish, and marked provisional. `ROADMAP.md` R.4 now lists a way to read a finished job's
+walltime without a command route.
+
+## 2026-12-18 — First live submission with the Tapis route tool
+
+`tools/remote-tapis.py submit` sent its first real job, on Vista, under an operator's declared
+account and ceiling. The facility's health could not be read, so the tool submitted only with
+`--operator-informed`, after the operator had been told so and had been shown the partition's
+state from a login node. The job waited for a full partition, ran to completion, and its
+state and accounting were read with the same tool's `job`. With this, each of the three route
+tools has submitted a job that ran.
+
+**A cost worth knowing.** Every `run` and `job` call through Tapis takes about a minute,
+because Tapis runs it as a job of its own on the login node. Watching a queued job by polling
+is therefore slow and leaves one Tapis job directory per poll; ask the scheduler for its
+estimated start once and wait for it.
