@@ -186,7 +186,29 @@ def check_tapis(route: dict[str, Any]) -> str:
                       {"X-Tapis-Token": token})
     if code == 404:
         raise Outcome(REFUSED, "the login works but the named system was not found")
-    return answered(code)
+    detail = answered(code)
+    if "command_app" not in route["variables"]:
+        return detail
+    # Commands and submission go through an app the operator created; without it they fail
+    # only when first used, so its absence is reported here.
+    name = route["variables"]["command_app"]
+    app = os.environ.get(name, "").strip()
+    if not app:
+        raise Outcome(UNSET, f"the login and the system work; set {name} for commands and "
+                             "submission")
+    ident, _, version = app.partition(":")
+    if not ident or not version:
+        raise Outcome(UNCHECKED, f"{name} must hold ID:VERSION")
+    code, body = request(f"{base}/v3/apps/{urllib.parse.quote(ident, safe='')}/"
+                         f"{urllib.parse.quote(version, safe='')}", {"X-Tapis-Token": token})
+    if code == 404:
+        raise Outcome(REFUSED, f"the login works but the command app named in {name} was not "
+                               "found; commands and submission will fail")
+    answered(code)
+    result = body.get("result") if isinstance(body, dict) else None
+    if isinstance(result, dict) and result.get("enabled") is False:
+        raise Outcome(REFUSED, "the login works but the command app is disabled")
+    return detail + "; the command app exists"
 
 
 def check_globus(route: dict[str, Any]) -> str:

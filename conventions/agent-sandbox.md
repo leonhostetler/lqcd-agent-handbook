@@ -219,6 +219,25 @@ writes when it exits — or the harness's own completion notice. This is
 process instead of a scheduler query. Write such a job's outputs whole, so that a duplicate
 started by mistake cannot leave a half-written file.
 
+## A credential cache the sandbox may not write looks like an expired login
+
+A sandbox can mount a credential store read-only, or hide it. A client that only needed to
+*read* a still-valid token then works, and one that must *write* fails: a login helper
+refreshing an access token, or a command-line client that opens its store for writing on every
+start. The failure arrives as the client's own error, or as no token at all, and reads as a
+login that has expired. `[observed]` 2026-12 with three clients of two facilities' remote
+interfaces, each of which worked the same minute in the operator's own terminal: one printed a
+database error naming a read-only store, and the other two could not open theirs. One had
+answered from inside the sandbox two days earlier, while its cached token was still fresh.
+
+So a remote login that fails inside a sandbox is **not checked**, which is a different answer
+from **refused**: do not tell the operator to log in again on that evidence, and never run a
+login from inside the sandbox, where what it writes may be lost. Ask the operator to run the
+same check in their own terminal. [`../tools/remote-access-status.py`](../tools/remote-access-status.py)
+keeps the two apart, and [`remote-machines.md`](remote-machines.md) owns what to do when a
+login really is refused. A tool that obtains a credential should tell a store it may not write
+from a login it was refused, by the client's own words where it gives them.
+
 ## A host allowlist does not follow redirects
 
 A sandbox network allowlist matches the host a request is sent to, and many downloads are

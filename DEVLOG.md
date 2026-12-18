@@ -9501,3 +9501,32 @@ commands had no tool: *amended*.
 
 **Not checked by any test.** That the collection's HTTPS address is still the recorded one;
 it is the facility's, and a session cannot derive it without the Globus Transfer API.
+
+## 2026-12-18 — The access tool looks for the Tapis command app; a read-only credential cache under a sandbox
+
+**What changed.** `tools/remote-access-status.py`: where a Tapis route records a `command_app`
+variable, the check now also asks Tapis for that app. `conventions/agent-sandbox.md` gains a
+section on a credential cache the sandbox may not write. `ROADMAP.md` R.4 drops the app check
+from what is owed.
+
+**The app check.** Commands and submission on a TACC machine go through an app the operator
+created, and a missing or mistyped one failed only at the first command. Four outcomes: the
+variable unset is `not configured`, with the statement that the login and the system work; an
+app Tapis does not have, or one that is disabled, is `refused`; a value without a version is
+`could not check`. Seen live for an existing app, a wrong version and a missing app (200, 404,
+404); a disabled app is from the published field and a stand-in only.
+
+**The sandbox section.** Three clients on one day gave nothing inside the agent's sandbox and
+worked in the operator's terminal: a facility token helper, the Globus command-line client and
+the Globus Compute client. The remote tools already classify this as "could not check"; the
+convention now says why, and that a login is never run from inside the sandbox. Frontmatter
+left as it was: the leaf's `observations` count and date describe its original subject, the
+site-query rule.
+
+**Existing statements about the same objects.** `conventions/remote-machines.md`, a refused
+login is renewed by the operator: *confirmed*, and now pointed to. Vista's `remote-access.md`,
+"the command app is the operator's to create": *confirmed*; the access tool now says when it
+is missing.
+
+**Not checked by any test.** That a sandbox's read-only store is recognised for a client
+whose words differ from the three seen.

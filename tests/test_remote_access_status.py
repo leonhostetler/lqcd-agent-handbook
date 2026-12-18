@@ -55,8 +55,10 @@ class _Service(http.server.BaseHTTPRequestHandler):
         sent = self.headers.get("Authorization", "") + self.headers.get("X-Tapis-Token", "")
         if MARKER not in sent or self.mode == "forbidden":
             return self._reply(403, {"detail": "Forbidden"})
-        if self.path == "/v3/systems/absent":
+        if self.path in ("/v3/systems/absent", "/v3/apps/absent/1.0"):
             return self._reply(404, {"message": "not found"})
+        if self.path.startswith("/v3/apps/"):
+            return self._reply(200, {"result": {"id": "a", "enabled": "off" not in self.path}})
         if self.mode == "broken":
             return self._reply(500, {"detail": "boom"})
         return self._reply(200, [{"name": "a-project", "contact": "private-field"}])
@@ -232,6 +234,24 @@ class Tapis(Base):
         self.assertIn("system was not found", result.stdout)
         _Service.mode = "expired"
         self.assertIn("not renewed", self.run_tool("m").stdout)
+
+    def test_a_recorded_command_app_is_looked_for(self):
+        self.stored()
+        self.machine("app", {"check": "tapis-login", "label": "Tapis", "base_url": self.base,
+                             "variables": {"login_directory": "LQCD_REMOTE_T_LOGIN",
+                                           "system": "LQCD_REMOTE_T_SYSTEM",
+                                           "command_app": "LQCD_REMOTE_T_APP"}})
+        result = self.run_tool("app")
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIn("not configured", result.stdout)
+        self.assertIn("the login and the system work; set LQCD_REMOTE_T_APP", result.stdout)
+        expected = {"mine:1.0": (0, "the command app exists"), "absent:1.0": (1, "was not found"),
+                    "off:1.0": (1, "is disabled"), "no-version": (2, "must hold ID:VERSION")}
+        for value, (status, text) in expected.items():
+            self.env["LQCD_REMOTE_T_APP"] = value
+            result = self.run_tool("app")
+            self.assertEqual(result.returncode, status, value + result.stdout)
+            self.assertIn(text, result.stdout, value)
 
     def test_an_empty_directory_and_one_unset_variable_are_not_refusals(self):
         self.assertIn("holds no stored login", self.run_tool("m").stdout)
