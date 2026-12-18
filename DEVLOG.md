@@ -9530,3 +9530,13 @@ is missing.
 
 **Not checked by any test.** That a sandbox's read-only store is recognised for a client
 whose words differ from the three seen.
+
+## 2026-12-18 — First live submission through a route tool
+
+`tools/remote-sfapi.py submit` sent its first real job, on Perlmutter, under an operator's
+declared account and ceiling. The tool's tests before a submission passed against the live
+service (checker and receipt, facility health, equal checksums), the scheduler accepted the
+script by path, and the job ran to completion; its state and accounting were then read with
+the same tool's `job`. Until now only `--check-only` had run on any route. Not shown by this:
+the submit calls of `remote-tapis.py` and `remote-iri.py`, which share those tests but send
+the job their own way; `ROADMAP.md` R.4 still lists both.
