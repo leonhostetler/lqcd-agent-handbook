@@ -9766,3 +9766,22 @@ stayed on the QIO and QMP leaves, as before, and on the two build-profile files.
 Not acted on: findings that were observations with no wrong statement, and four statements the
 reviewers could not verify from MILC source alone. The QUDA leaves were read for their
 MILC-side statements only.
+
+## 2026-12-18 — The Superfacility route tool moves past a refused client
+
+From the laptop, Perlmutter's read client answered HTTP 403 while the submit client, made the
+day before, worked. `tools/remote-sfapi.py` took the first recorded client allowed to do what an
+action needs and never looked further, so every read (`get`, `job`) failed although the submit
+client, which may also read, was valid. The tool now keeps every allowed client whose variable
+is set, in the profile's order, and moves to the next one when the service refuses a token or
+answers a call with 403, saying so on standard error. Any other answer is not retried, so a
+request the service acted on is never sent twice. Three tests: a read reaches the second client
+when the first is refused at the token endpoint or at the call; a refusal by every client is
+still a refusal; an action only the submit client may make never falls back to the read client.
+The first two fail on the earlier tool.
+
+Statements about which client a read uses, checked: the tool's docstring (amended);
+`machines/perlmutter/remote-access.md`'s variables table, "a client that may read (yellow or
+above)" (confirmed) and the sentence after the key-file description (added); the test that an
+unset submit variable still lets `job` run with the read client (confirmed). The access tool
+checks each client separately and is unchanged.

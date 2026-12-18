@@ -54,6 +54,9 @@ client the operator recreates every two days.
 
 A key file is the client's identifier on its first line and the client's private key in PEM
 form below it, readable by the operator only. The tools sign with the system `openssl` command.
+A read is tried with the read client first; if the service refuses it, the route tool says so
+and uses the red client, so a read client that is expired or bound to another address does not
+stop a read while a red client is alive.
 The IRI API has no variable: it refused every call when last tried.
 
 ## The route tool

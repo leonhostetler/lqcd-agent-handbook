@@ -21,6 +21,8 @@ a key or a token, and nothing starts a login.
 
 `--check-only` runs those three and stops, for handing the submission to the operator. `run`
 refuses a command line that invokes a scheduler submit command, so `submit` is the one path.
+Where the profile records several clients that may do what an action needs, they are tried in
+the profile's order: a client the service refuses is named and the next one is used.
 The budget ledger is not read here: debit it when a job number is printed.
 
 Exit status: 0 done (`run`: the remote command exited 0); 1 the remote command or job
@@ -53,8 +55,16 @@ TOKEN_LIFE = 480                       # the service's tokens last 600 s
 RUNNING = {"new", "active", "pending", "running"}
 
 
+class Refused(Stop):
+    """The service turned this client away; another recorded client may still be let in."""
+
+
 class Route:
-    """One client of the route, chosen by what the action needs."""
+    """The recorded clients that may do what the action needs, used in the profile's order.
+
+    A client the service refuses gives way to the next, so an expired or address-bound read
+    client does not stop a read the submit client may also make. Only a refusal moves on: a
+    request the service answered any other way is not repeated."""
 
     def __init__(self, root: Path, machine: str, need: str):
         try:
@@ -71,15 +81,21 @@ class Route:
         able = [r for r in routes if need in (r.get("grants") or [])]
         if not able:
             raise Stop(f"no recorded Superfacility client on {machine} is allowed to {need}")
-        unset = []
+        self.machine, self.need = machine, need
+        self.clients, unset = [], []
         for entry in able:
             variable = entry["variables"]["key_file"]
             if os.environ.get(variable, "").strip():
-                self.entry, self.key = entry, Path(os.environ[variable].strip())
-                break
-            unset.append(variable)
-        else:
+                self.clients.append((entry, Path(os.environ[variable].strip())))
+            else:
+                unset.append(variable)
+        if not self.clients:
             raise Stop("not configured: set " + " or ".join(unset))
+        self._use(0)
+
+    def _use(self, index: int) -> None:
+        self._index = index
+        self.entry, self.key = self.clients[index]
         self.base, self.resource = self.entry["base_url"], self.entry["resource"]
         self._token, self._minted = None, 0.0
 
@@ -113,20 +129,31 @@ class Route:
         code, body = http("POST", url, {}, urllib.parse.urlencode(form).encode())
         token = body.get("access_token") if isinstance(body, dict) else None
         if code != 200 or not token:
-            raise Stop(f"the client was refused a token (HTTP {code}); it may have expired. "
-                       f"The operator: {self.entry.get('renew', 'renew the client')}")
+            raise Refused(f"the client was refused a token (HTTP {code}); it may have expired. "
+                          f"The operator: {self.entry.get('renew', 'renew the client')}")
         self._token, self._minted = token, time.time()
         return token
 
     def call(self, method: str, path: str, data: bytes | None = None,
              content_type: str | None = None) -> Any:
+        while True:
+            try:
+                return self._call(method, path, data, content_type)
+            except Refused as refusal:
+                if self._index + 1 == len(self.clients):
+                    raise
+                print(f"[{self.machine}] {self.entry['label']}: {refusal}\n[{self.machine}] "
+                      f"trying the next recorded client that may {self.need}", file=sys.stderr)
+                self._use(self._index + 1)
+
+    def _call(self, method: str, path: str, data: bytes | None, content_type: str | None) -> Any:
         headers = {"Authorization": f"Bearer {self.token()}"}
         if content_type:
             headers["Content-Type"] = content_type
         code, body = http(method, self.base + path, headers, data)
         if code == 403:
-            raise Stop("HTTP 403: is this machine's address on the client's list, and is the "
-                       "client's level high enough for this action?")
+            raise Refused("HTTP 403: is this machine's address on the client's list, and is the "
+                          "client's level high enough for this action?")
         if code != 200:
             detail = body.get("detail") or body.get("error") if isinstance(body, dict) else None
             raise Stop(f"the service answered HTTP {code}" + (f": {str(detail)[:200]}" if detail

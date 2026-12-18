@@ -50,6 +50,8 @@ class _Machine(http.server.BaseHTTPRequestHandler):
     outages: list[dict] = []
     accept_job = True
     tasks: dict[str, dict] = {}
+    no_token: set[str] = set()       # clients the token endpoint turns away
+    forbidden: set[str] = set()      # clients given a token that every call then refuses
 
     def _reply(self, code, body):
         raw = json.dumps(body).encode()
@@ -70,12 +72,17 @@ class _Machine(http.server.BaseHTTPRequestHandler):
         form = dict(urllib.parse.parse_qsl(body.decode("latin-1"))) if self.command == "POST" else {}
         type(self).calls.append((self.command, path, form))
         if path == "/token":
-            return self._reply(200, {"access_token": "stand-in"})
+            claims = form["client_assertion"].split(".")[1]
+            client = json.loads(base64.urlsafe_b64decode(claims + "=" * (-len(claims) % 4)))["iss"]
+            if client in self.no_token:
+                return self._reply(401, {"error": "invalid_client"})
+            return self._reply(200, {"access_token": f"stand-in.{client}"})
         if path == "/api/status/m":
             return self._reply(200, {"status": self.status})
         if path == "/api/status/outages/m":
             return self._reply(200, self.outages)
-        if "stand-in" not in self.headers.get("Authorization", ""):
+        bearer = self.headers.get("Authorization", "")
+        if "stand-in." not in bearer or bearer.rsplit(".", 1)[1] in self.forbidden:
             return self._reply(403, {"detail": "Forbidden"})
         if path.startswith("/api/tasks/"):
             return self._reply(200, self.tasks[path.rsplit("/", 1)[1]])
@@ -127,6 +134,7 @@ class Base(unittest.TestCase):
         base = f"http://127.0.0.1:{self.server.server_port}"
         _Machine.files, _Machine.calls, _Machine.tasks = {}, [], {}
         _Machine.status, _Machine.outages, _Machine.accept_job = "active", [], True
+        _Machine.no_token, _Machine.forbidden = set(), set()
 
         # A handbook copy whose one machine, "perlmutter", points at the stand-in: the checker
         # and the harness still read the real profile's scheduler facts.
@@ -150,8 +158,9 @@ class Base(unittest.TestCase):
         key = subprocess.run(["openssl", "genrsa", "2048"], capture_output=True, text=True,
                              check=True).stdout
         (work / "client.pem").write_text("synthetic-client\n" + key)
+        (work / "reader.pem").write_text("synthetic-reader\n" + key)
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("LQCD_REMOTE_")}
-        self.env.update(LQCD_REMOTE_T_READ=str(work / "client.pem"),
+        self.env.update(LQCD_REMOTE_T_READ=str(work / "reader.pem"),
                         LQCD_REMOTE_T_SUBMIT=str(work / "client.pem"), TMPDIR=self.temp.name)
 
         self.jobdir = work / "trial"
@@ -305,6 +314,34 @@ class OtherActions(Base):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("COMPLETED", result.stdout)
         self.assertIn("1.0000", result.stdout)
+
+
+class ARefusedClient(Base):
+    def test_a_read_moves_to_the_next_client_when_the_first_is_refused(self):
+        plain = self.run_tool("job", "4242")
+        self.assertEqual(plain.returncode, 0, plain.stderr)
+        self.assertNotIn("next recorded client", plain.stderr)      # the control: no refusal
+        for refusal in ("forbidden", "no_token"):
+            setattr(_Machine, refusal, {"synthetic-reader"})
+            result = self.run_tool("job", "4242")
+            self.assertEqual(result.returncode, 0, refusal + result.stderr)
+            self.assertIn("COMPLETED", result.stdout)
+            self.assertIn("trying the next recorded client that may read", result.stderr)
+            setattr(_Machine, refusal, set())
+
+    def test_refused_by_every_client_is_still_a_refusal(self):
+        _Machine.forbidden = {"synthetic-reader", "synthetic-client"}
+        result = self.run_tool("job", "4242")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("HTTP 403", result.stderr)
+        self.assertIn("next recorded client", result.stderr)
+
+    def test_an_action_the_read_client_may_not_make_never_reaches_it(self):
+        _Machine.forbidden = {"synthetic-client"}
+        result = self.run_tool("run", "true")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("HTTP 403", result.stderr)
+        self.assertNotIn("next recorded client", result.stderr)
 
 
 class GuardSeesRemote(Base):
