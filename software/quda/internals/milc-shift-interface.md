@@ -8,10 +8,10 @@ sources:
   - https://github.com/lattice/quda/issues/1614
   - https://github.com/lattice/quda/pull/1615
   - https://github.com/lattice/quda/commit/e318708117360dc09c1f0808615bee93ef372aae
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/CMakeLists.txt
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/quda.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/interface_quda.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/milc_interface.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda.h
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Makefile
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ext_src/make_ext_src.c
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/f_meas_current.c
@@ -24,7 +24,7 @@ observed: "2026-10-09"
 observed_on:
   software:
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
       commit: ab5011f5722dd423c9c459dea312ad0b6d565f45

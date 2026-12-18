@@ -5,28 +5,28 @@ scope: [software:quda]
 load_when: Sizing or diagnosing QUDA device memory, reconciling a measured high-water mark against a computed field total, deciding whether a memory saving is recoverable, or changing how a deflation space or gauge tower is allocated.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/targets/cuda/malloc.cpp
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/gauge_field.cpp
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/include/quda_ptr.h
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/solver.cpp
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/eigensolve_quda.cpp
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/color_spinor_field.cpp
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/check_params.h
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/interface_quda.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/malloc.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/gauge_field.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/quda_ptr.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eigensolve_quda.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/color_spinor_field.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/check_params.h
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp
   - https://github.com/lattice/quda/commit/01c0fb8839f22ed3b1d32af52aa164bd734758c8
   - https://github.com/lattice/quda/pull/1604
   - https://github.com/lattice/quda/issues/1665
   - https://github.com/lattice/quda/commit/d4257aa1e7a959ee378c55a0a12c9fd7275b0a00
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/quda_ptr.cpp
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/lattice_field.h
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/quda_ptr.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/lattice_field.h
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic_ks/ks_multicg_offset_quda.c
   - operator's screened memory-model records
 observed: "2026-10-27"
 observed_on:
   software:
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 ---
 

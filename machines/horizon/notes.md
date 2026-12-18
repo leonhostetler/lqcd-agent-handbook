@@ -690,10 +690,11 @@ validated stack, and record exact module versions in the stack, not in the profi
 **The `cmake/4.4.0` module is unusable, and `module reset` loads it.** Its binaries lack execute
 permission, so `cmake` silently resolves to the system `/usr/bin/cmake` `[reproduced]`. That was
 3.30.5 when the first stacks were built, and 3.31.8 (`cmake-3.31.8-1.el10`) on 2026-10-21 after a
-site package update. QUDA needs 3.18 or newer, so the validated stacks use the system cmake. In a
-build script, `module unload cmake`, assert that the module is no longer loaded, and record the
-live `cmake --version` instead of pinning the version a stack recorded: a guard pinned to 3.30.5
-failed its preflight on 3.31.8 `[observed]`.
+site package update. QUDA needed 3.18 or newer when those stacks were built and needs 3.25.2 or
+newer from merge `016b02c97`; both system versions satisfy either, so the validated stacks use the
+system cmake. In a build script, `module unload cmake`, assert that the module is no longer loaded,
+and record the live `cmake --version` instead of pinning the version a stack recorded: a guard
+pinned to 3.30.5 failed its preflight on 3.31.8 `[observed]`.
 
 **Inside an agent sandbox, unload `xalt` before linking.** XALT's `ld` wrapper writes under a
 hard-coded `/tmp`, which a sandbox that confines writes makes read-only, and every link then

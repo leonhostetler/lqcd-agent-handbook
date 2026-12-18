@@ -5,39 +5,42 @@ scope: [software:quda, solver:eigensolver]
 load_when: Configuring, debugging, or validating QUDA eigensolvers, polynomial acceleration, the Chebyshev filter window, or eigensolver-backed deflation through any entry point.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/enum_quda.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/quda.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/eigensolve_quda.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/eigensolve_quda.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/eig_trlm.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/eig_block_trlm.cpp
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/eig_trlm.cpp#L227-L233
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/eig_trlm.cpp#L87-L96
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/eig_block_trlm.cpp#L100-L120
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/eig_block_trlm.cpp#L239-L275
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/eig_trlm_3d.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/eig_iram.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/tests/eigensolve_test.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/tests/eigensolve_test_gtest.hpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/tests/staggered_eigensolve_test.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/tests/staggered_eigensolve_test_gtest.hpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/tests/utils/command_line_params.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/milc_interface_internal.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/quda_milc_interface.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/enum_quda.h
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/eigensolve_quda.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eigensolve_quda.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_trlm.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_trlm.cpp#L230-L236
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_trlm.cpp#L88-L97
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp#L101-L121
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp#L242-L278
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_trlm_3d.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_iram.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/eigensolve_test.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/eigensolve_test_gtest.hpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/staggered_eigensolve_test.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/staggered_eigensolve_test_gtest.hpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/utils/command_line_params.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda_milc_interface.h
   - operator's screened tuning records
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/eig_block_trlm.cpp#L186
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/eig_block_trlm.cpp#L205-L226
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/eig_trlm.cpp#L128
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/eig_trlm.cpp#L209
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/eig_block_trlm.cpp#L158
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/eig_block_trlm.cpp#L285
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/eigensolve_quda.cpp#L600-L640
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/eigensolve_quda.cpp#L273-L280
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp#L187
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp#L208-L229
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_trlm.cpp#L129
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_trlm.cpp#L212
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp#L159
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp#L288
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eigensolve_quda.cpp#L647-L687
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eigensolve_quda.cpp#L312-L319
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eigensolve_quda.cpp#L228-L236
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp#L210-L219
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda.h#L600
 observed: "2026-10-07"
 observed_on:
   software:
     quda:
-      commit: f2df42ac4caa0cd51b96b01006a1c25c8d753425
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 ---
 
@@ -64,7 +67,7 @@ QUDA field name, or the reverse, is a silent misconfiguration rather than an err
 | `block_size` | `deflate_block_size` | `--eig-block-size` | `--mg-eig-block-size` |
 | `use_poly_acc` | `deflate_use_poly_acc` | `--eig-use-poly-acc` | `--mg-eig-use-poly-acc` |
 | `poly_deg` | `deflate_poly_deg` | `--eig-poly-deg` | `--mg-eig-poly-deg` |
-| `a_min` | `deflate_a_min` | `--eig-a-min` | `--mg-eig-a-min` |
+| `a_min` | `deflate_a_min` | `--eig-amin` | `--mg-eig-amin` |
 
 **The `deflate_` prefix is specific to the MILC multigrid parameter file**, where those keys
 are parsed and copied into the level's `QudaEigParam`. It is not a QUDA field prefix and it
@@ -175,12 +178,13 @@ boundary. The common final check applies the original operator to recompute eige
 residuals; use those results when deciding whether the requested spectrum was returned.
 
 **The convergence tolerance and the printed residual measure different operators.** `[source]`
-at QUDA `00c7ef33d`, when polynomial acceleration is on: TRLM and block TRLM run their Lanczos
-steps through the filtered operator (`eig_trlm.cpp:209`, `eig_block_trlm.cpp:285`; with
-`use_poly_acc` off the same call is the bare operator, `eigensolve_quda.cpp:273-280`) and
-lock or converge a vector when its Ritz residual estimate there falls below `tol` (`eig_trlm.cpp:128`, `eig_block_trlm.cpp:158`).
+at QUDA `c1224c588`, when polynomial acceleration is on: TRLM and block TRLM run their Lanczos
+steps through the filtered operator (`eig_trlm.cpp:212`, `eig_block_trlm.cpp:288`; with
+`use_poly_acc` off the same call is the bare operator, `eigensolve_quda.cpp:312-319`) and
+lock or converge a vector when its Ritz residual estimate there falls below `tol` times that
+operator's Ritz value (`eig_trlm.cpp:129`, `eig_block_trlm.cpp:159`).
 The final `Eval[...] ... Residual =` lines come from re-applying the unfiltered operator
-(`eigensolve_quda.cpp:600-640`). So a printed residual above `tol` on a converged run is not a
+(`eigensolve_quda.cpp:647-687`). So a printed residual above `tol` on a converged run is not a
 failure, and a residual band compared across runs is only meaningful at matched filter
 parameters.
 
@@ -193,6 +197,14 @@ discover the expensive way.
 together at the end; a run that does not finish emits none of them. **A failed attempt
 therefore cannot be mined for the value that would have fixed it** — there is no partial
 spectrum to read. Every recipe for establishing a filter window follows from this.
+
+`[source]` From merge `016b02c97` (PR #1654) a finished eigensolve also prints
+`Operator norm estimate: <value>` at `QUDA_VERBOSE` and returns it in the new
+`QudaEigParam::mat_norm`: the upper filter bound when polynomial acceleration is on, otherwise
+the solver's own Krylov estimate. Unlike the `Eval[...]` lines it is printed when the restart loop
+ends, converged or not: a run that exhausts `max_restarts` prints it just before the failure
+message, and only a run cut off mid-eigensolve prints nothing. The struct grew, so a MILC
+built against earlier QUDA headers must be recompiled.
 
 **Deflation application is announced in two forms that are not the same quantity.** At
 `QUDA_VERBOSE` the eigensolver prints one of
@@ -216,12 +228,14 @@ by the caller, not the eigensolver: native deflated CG prints one per projection
 plus its repeated deflations in each solve ([`staggered-deflated-cg.md`](staggered-deflated-cg.md)).
 
 **The block variant reports as the scalar one does, and only a finished eigensolve reports.**
-`block_size > 1` selects the block Lanczos variant. `[source]` at `f2df42ac`, and present since
+`block_size > 1` selects the block Lanczos variant. `[source]` at `c1224c588`, and present since
 the eigensolvers were split into their own files in 2020: it prints the converged count at each
 restart at `QUDA_VERBOSE`; on convergence, at `QUDA_SUMMARIZE`,
 `BLOCK TRLM computed the requested <N> vectors in <R> restart steps with <b> block size and <K>
 BLOCKED OP*x operations`; and on failure a named warning or error giving the request, search
-space, block size, Krylov space and restart count. On Horizon, every block-TRLM eigensolve of
+space, block size, Krylov space and restart count. In that failure message the block size and
+Krylov space are printed in each other's place through `8a9f5ead7`; merge `9b4d3cc76`
+(PR #1675) corrects the order. On Horizon, every block-TRLM eigensolve of
 one four-level campaign that finished printed the summary, 55 of 55, and the only two without
 one were cut off mid-eigensolve by their time limits `[reproduced]`. An earlier record of a
 silent block eigensolve fits the same reading. **So a missing summary means the eigensolve did
@@ -231,10 +245,10 @@ fallback, not an equivalent source. **Prefer `block_size = 1` while diagnosing**
 reasons in the staggered-MG coarse-deflation leaf, and treat a larger block as a later
 performance choice.
 
-From `f2df42ac4` both variants also print, at `QUDA_DEBUG_VERBOSE` and only during the first
-two restarts, the arrow-matrix coefficients, the first few Ritz values, and the residual
-estimates. That is a debug aid for the opening restarts, beside the restart summary. Read from
-source.
+From `f2df42ac4` both variants also print, at `QUDA_DEBUG_VERBOSE` and only during the first two
+restarts, the arrow-matrix coefficients and the first few Ritz values, and the block variant also
+its first residual estimates. That is a debug aid for the opening restarts, beside the restart
+summary. Read from source.
 
 ## Establishing `a_min` when the spectrum is not yet known
 

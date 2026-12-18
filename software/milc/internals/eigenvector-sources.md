@@ -19,7 +19,7 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Make_template_combos#L171-L198
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Make_template_combos#L330-L340
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Makefile#L771-L787
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/vector_io.cpp#L40-L75
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/vector_io.cpp#L40-L75
 observed: "2026-10-09"
 observed_on:
   machine: deltaai
@@ -28,7 +28,7 @@ observed_on:
       commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
       branch: develop
     quda:
-      commit: ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 ---
 

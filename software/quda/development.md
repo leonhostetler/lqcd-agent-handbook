@@ -11,43 +11,50 @@ sources:
   - https://github.com/lattice/quda/wiki/Adding-new-QUDA-features
   - https://github.com/lattice/quda/wiki/Checking-that-new-QUDA-features-preserve-Dslash-behavior
   - https://github.com/lattice/quda/wiki/Validating-Large-Multigrid-Changes
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/.clang-format
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/CMakeLists.txt
-  - https://github.com/lattice/quda/tree/b6998853f6b605e22d67ea2ddfa3cab0d752679a/.github/workflows
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/ci/pipeline.yml
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/blas_quda.cu
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/copy_color_spinor_mg.in.hpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/milc_interface.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/tests/CMakeLists.txt
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/enum_quda_fortran.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/quda_fortran.F90
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/.clang-format
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt
+  - https://github.com/lattice/quda/tree/c1224c5881a3cd947952de7ebf817319b9a6af61/.github/workflows
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/ci/pipeline.yml
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/blas_quda.hpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/copy_color_spinor_mg.in.hpp
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/CMakeLists.txt
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/enum_quda_fortran.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/quda_fortran.F90
   - https://github.com/lattice/quda/commit/1757c406e32c5b8aa97a7e38a13627654d651bd8
   - https://github.com/lattice/quda/commit/79af44a6fe6d258de260c1dc0293af524f1c4d7b
   - https://github.com/lattice/quda/pull/1644
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/gauge_backup.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/gauge_backup.h
   - https://github.com/lattice/quda/commit/321f728fb59bbf963814dc5f6941312b26b56310
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/CMakeLists.txt#L7-L11
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/gauge_field.h#L479-L488
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/CMakeLists.txt#L7-L11
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/gauge_field.h#L482-L491
   - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/utils/host_utils.cpp#L1100-L1113
   - https://github.com/lattice/quda/commit/13eb7e1d901604e87d4c3a3d6249e97ce0d3885f
   - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/host_reference/hisq_force_reference.cpp#L18-L41
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/utils/index_utils.cpp#L56-L72
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/utils/index_utils.cpp#L56-L72
   - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/hisq_paths_force_test.cpp#L330-L382
   - https://github.com/lattice/quda/pull/1662
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/utils/command_line_params.cpp#L1000-L1004
-  - https://github.com/lattice/quda/blob/2e7dd81894bb75101c86ee63520349fdab03fa74/include/communicator_quda.h#L438-L466
-  - https://github.com/lattice/quda/blob/2e7dd81894bb75101c86ee63520349fdab03fa74/include/communicator_quda.h#L596-L613
-  - https://github.com/lattice/quda/blob/2e7dd81894bb75101c86ee63520349fdab03fa74/include/communicator_quda.h#L638-L660
-  - https://github.com/lattice/quda/blob/2e7dd81894bb75101c86ee63520349fdab03fa74/lib/color_spinor_pack.in.cu#L92-L93
-  - https://github.com/lattice/quda/blob/2e7dd81894bb75101c86ee63520349fdab03fa74/lib/hisq_paths_force_quda.cu#L51
-  - https://github.com/lattice/quda/blob/2e7dd81894bb75101c86ee63520349fdab03fa74/lib/dslash_policy.hpp#L2039
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/utils/host_utils.cpp#L1124-L1141
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/host_reference/hisq_force_reference.cpp#L19-L52
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/register_traits.h#L236-L258
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/quda_internal.h#L101-L113
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L1640-L1656
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp#L525-L530
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/gauge_field.h#L645
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/utils/command_line_params.cpp#L1033-L1037
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/communicator_quda.h#L533-L561
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/communicator_quda.h#L692-L709
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/communicator_quda.h#L765-L787
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/color_spinor_pack.in.cu#L92-L93
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/hisq_paths_force.hpp#L53
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/dslash_policy.hpp#L2071
   - operator's screened prior QUDA development records
   - https://github.com/llvm/llvm-project/blob/main/clang/tools/clang-format/git-clang-format
 observed: "2026-10-07"
 observed_on:
   software:
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 ---
 
@@ -129,6 +136,19 @@ the relevant field tuple, such as color, spin, order, location, and precision, t
 and the generated instantiation lists; an exposed API can compile yet reject an unsupported
 combination at runtime. Validate every affected precision and representation path.
 
+**A double-precision field is not always IEEE doubles.** `[source]` From merge `016b02c97`
+(PR #1654), a CUDA build with `QUDA_FPMP_FLOATFLOAT=ON` stores each real of a native-order
+`QUDA_DOUBLE_PRECISION` field as a pair of floats in the same eight bytes; host-order fields keep
+IEEE double. Some architectures take that build by default ([`project.yaml`](project.yaml)).
+So, in the core, an adapter or a test, never read or write the bytes of a native double-precision
+field, or of a device accumulator, as `double`: use the field accessors or a field copy, and for a
+raw complex accumulator convert as `copyInternalComplexToHost` in `lib/interface_quda.cpp` does.
+Take a tolerance on device-computed values from `compute_epsilon`, not from
+`std::numeric_limits<double>::epsilon()`; `Solver::precisionEpsilon` and `GaugeField::toleranceSU3`
+already do. An IEEE-double build passing says nothing about either, so validate a change that
+touches double-precision storage, reductions or tolerances on a build configured with
+`-DQUDA_FPMP_FLOATFLOAT=ON` as well.
+
 - Add or update a focused regression test in the repository that owns the changed behavior when
   it can be expressed by the current test harness, then run the relevant CTest registration or
   narrow test executable. An end-to-end consumer test does not replace repo-native coverage for
@@ -141,7 +161,7 @@ combination at runtime. Validate every affected precision and representation pat
 
   **QUDA's tunecache already holds that marker**, written by the run itself, provided each leg has
   its own fresh tunecache: a shared or reused one mixes runs. Two fields of the tuning keys carry
-  it, read from `include/communicator_quda.h` at `develop` `2e7dd8189` `[source]`:
+  it, read from `include/communicator_quda.h` at `develop` `c1224c588` `[source]`:
 
   - `topo=xyzt` is the rank grid, `comm_dim(d)` for each dimension, and a test's forced
     partitioning does not change it. Ghost-pack and multi-GPU dslash policy keys carry it, so any
@@ -159,7 +179,8 @@ combination at runtime. Validate every affected precision and representation pat
   AND of its `comm=` masks, and record the masks beside the result. A leg missing an intended
   dimension did not exercise that dimension's communication, whatever `--gridsize` it was given.
   This complements an in-job placement probe and does not replace it: neither field records
-  ranks per node. `[observed]` once, on one four-GPU node: `hisq_endtoend_test` at one rank
+  ranks per node. `[observed]` once, on one four-GPU node: `hisq_endtoend_test` (merged as
+  `hisq_end_to_end_test` in `35a8be707`) at one rank
   showed `topo=1111` and, under `--all-partitions`, all sixteen `comm=` masks including `0000`;
   at `--gridsize 1 1 1 2` and `1 1 2 2` it showed `topo=1112` and `topo=1122`, with `comm=` ANDs
   of `0001` and `0011`. `tools/quda-tunecache-policies.py` reads the policy rows' separate
@@ -207,7 +228,9 @@ shifts, the change leaked out of the layer it was scoped to.
 ## Know what QUDA's own tests cannot see
 
 Three properties of QUDA's test harness make a check silent instead of failing it. Each is read
-from `develop` at `00c7ef33d` and is unchanged at `e75ee8835` `[source]` unless tagged otherwise.
+from `develop` at `00c7ef33d` `[source]` unless tagged otherwise. The first two still hold at
+`c1224c588`; the two instances recorded under the second and third were fixed by merge
+`35a8be707` (PR #1662), as each says.
 
 - **A RELEASE build compiles QUDA's tests with every warning suppressed.** `tests/CMakeLists.txt`
   gives the `quda_test` support library `$<IF:$<CONFIG:RELEASE>,-w,-Wall -Wextra>` as a `PUBLIC`
@@ -220,18 +243,21 @@ from `develop` at `00c7ef33d` and is unchanged at `e75ee8835` `[source]` unless 
   the test library, so it is no evidence either way about warnings in `lib/`.
 - **`GaugeField::raw_pointer()` returns the same array on every call for a pointer-array field.**
   For a per-dimension (QDP-style) order it fills a function-static `void *data_array[8]` and
-  returns it (`include/gauge_field.h:479-488`), so the next call on *any* field overwrites what an
+  returns it (`include/gauge_field.h:482-491`), so the next call on *any* field overwrites what an
   earlier call returned. A function passed `a.raw_pointer()` and `b.raw_pointer()` as two
   arguments receives `b`'s pointers twice. That is why
-  `compare_link(const GaugeField &, const GaugeField &)` (`tests/utils/host_utils.cpp:1100-1113`)
-  has compared its second field with itself since `13eb7e1d9` (2023-05); its only caller,
-  `hisq_paths_force_test`, ignores the result, so only its printed agreement table is vacuous,
-  reporting zero differences down to 1e-16 between a host and a device computation `[observed]`
-  once. A fix is proposed in lattice/quda#1662, unmerged at this writing. Where code needs two
+  `compare_link(const GaugeField &, const GaugeField &)` (`tests/utils/host_utils.cpp:1124-1141`)
+  compared its second field with itself from `13eb7e1d9` (2023-05) until merge `35a8be707`
+  (PR #1662, 2026-11-04), which takes each field's pointers through `data_array`; its only
+  caller, `hisq_paths_force_test`, ignored the result, so only its printed agreement table was
+  vacuous, reporting zero differences down to 1e-16 between a host and a device computation
+  `[observed]` once. `raw_pointer()` itself is unchanged. Where code needs two
   fields' per-dimension pointers at once, take them with `data<T>(d)`, or copy each returned array
   before the next call. Exact agreement between independently computed floating-point fields is
   itself the signal to check that two different buffers reached the comparison.
-- **QUDA's host outer-product reference is correct only on one rank.**
+- **Through `2e7dd8189`, QUDA's host outer-product reference is correct only on one rank.** From
+  merge `35a8be707` (PR #1662) it exchanges ghosts and reads the neighbour rank; the paragraph
+  below describes builds before it, and its closing rule holds for any host reference.
   `computeLinkOrderedOuterProduct` (`tests/host_reference/hisq_force_reference.cpp:18-41`) takes
   each site's 1- or 3-hop neighbour through `neighborIndexFullLattice`, whose `neighborIndex`
   wraps modulo the local extents and reads no ghost zone (`tests/utils/index_utils.cpp:56-72`).
@@ -247,8 +273,9 @@ from `develop` at `00c7ef33d` and is unchanged at `e75ee8835` `[source]` unless 
   one rank, check how it finds neighbours, and validate a test that compares against one on a real
   rank grid split in the directions it checks.
 
-**One harness option cannot be passed at all.** At `00c7ef33d`, `--mg-eig-save-prec <level>
-<precision>` is registered as a per-level option and then given `->transform(prec_transform)`
+**One harness option cannot be passed at all.** At `00c7ef33d` and still at `c1224c588`,
+`--mg-eig-save-prec <level> <precision>` is registered as a per-level option and then given
+`->transform(prec_transform)`
 on the whole option (`tests/utils/command_line_params.cpp`), so the level token also goes
 through the precision transform and every value is rejected `[source]`, `[observed]` once.
 Eigenvectors saved by `staggered_invert_test` therefore land in the default precision,

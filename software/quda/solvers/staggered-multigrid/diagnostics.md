@@ -5,31 +5,31 @@ scope: [software:quda, software:milc, solver:multigrid, fermion:staggered]
 load_when: A staggered-MG setup, eigensolve, convergence result, or performance comparison looks unhealthy or inconsistent.
 evidence: experiment
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/multigrid.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/eig_block_trlm.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/transfer.cpp
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/eig_block_trlm.cpp#L186
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/eig_block_trlm.cpp#L205-L226
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/solver.cpp#L483-L520
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/inv_gcr_quda.cpp#L289-L411
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/transfer.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp#L187
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eig_block_trlm.cpp#L208-L229
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp#L486-L523
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_gcr_quda.cpp#L291-L413
   - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.in.hpp#L32-L41
   - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/dslash_coarse.in.cpp#L105-L121
   - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/field_cache.h#L17-L41
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface_internal.cpp#L133-L134
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L137-L138
   - https://github.com/lattice/quda/issues/1664
   - https://github.com/lattice/quda/pull/1666
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/multigrid.cpp#L1298-L1299
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/inv_cg_quda.cpp#L242-L304
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/inv_cg_quda.cpp#L338-L361
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/solver.cpp#L440-L454
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/include/kernels/dslash_coarse.cuh#L168-L193
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/include/reliable_updates.h#L205-L221
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L1401-L1402
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_cg_quda.cpp#L244-L306
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_cg_quda.cpp#L340-L363
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp#L443-L457
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/kernels/dslash_coarse.cuh#L162-L187
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/reliable_updates.h#L205-L221
   - operator's screened tuning records
 observed: "2026-10-07"
 observed_on:
   software:
     quda:
-      commit: f2df42ac4caa0cd51b96b01006a1c25c8d753425
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
       commit: 6b9b8a06eec5746187bbfd197eac2629ab8d8e72
@@ -145,7 +145,7 @@ tool together. A field the tool reports `unavailable` is missing data, never a z
 
 - **Capped coarse solves:** count a coarse GCR solve as capped when its printed iteration
   count equals that level's `coarse_solver_maxiter`, never by counting
-  `MG level <n> (GPU): WARNING: Exceeded maximum iterations` lines. At `00c7ef33d` GCR tests
+  `MG level <n> (GPU): WARNING: Exceeded maximum iterations` lines. At `c1224c588` GCR tests
   `k`, the iterations since its last solution update, against `maxiter`, not the running
   total, and resets `k` at every restart and reliable update, so a solve that updated once
   before reaching its cap prints no warning (`lib/inv_gcr_quda.cpp`) `[source]`. Observed
@@ -281,25 +281,26 @@ whose first two levels were loaded rather than generated showed them at `MG leve
 level above the coarsest. **The printed `<r,r>` is a recurrence
 estimate, not a computed norm, and the line is not a health signal.**
 
-Mechanism, `[source]` at QUDA `ba501e4f8`:
+Mechanism, `[source]`, read at QUDA `ba501e4f8` and unchanged at `c1224c588`, whose line numbers
+are given:
 
 - Near-null generation forces a pipelined CG for every setup solver except BiCGStab
-  (`solverParam.pipeline = 4`, `lib/multigrid.cpp:1298-1299`) and solves the level's streams in
+  (`solverParam.pipeline = 4`, `lib/multigrid.cpp:1401-1402`) and solves the level's streams in
   batches, indexed by `n = <j>` (batch width as in the extraction contract above).
 - In the pipelined branch each iteration starts from a true `|r|^2`, but the value carried
   forward and printed is `sigma = alpha (alpha |Ap|^2 - <p,Ap>)` with `alpha = |r|^2 / <p,Ap>`
-  (`lib/inv_cg_quda.cpp:242-271`). That equals `|r - alpha Ap|^2` only while
+  (`lib/inv_cg_quda.cpp:244-273`). That equals `|r - alpha Ap|^2` only while
   `<r,Ap> = <p,Ap>`, which needs a Hermitian operator and intact conjugacy. After a step that
   contracts the residual strongly it is a small difference of large terms and can go negative.
 - The fallback to a true norm tests only the batch's first system,
-  `if (sigma[0] < 0.0 || ...)` (`lib/inv_cg_quda.cpp:265`). Systems `n = 1` and up keep a
+  `if (sigma[0] < 0.0 || ...)` (`lib/inv_cg_quda.cpp:267`). Systems `n = 1` and up keep a
   negative value: it is printed, it makes that system's `beta = sigma / |r_old|^2` negative for
-  one step (line 304), and `convergenceL2` counts it as below tolerance (`lib/solver.cpp:450`).
+  one step (line 306), and `convergenceL2` counts it as below tolerance (`lib/solver.cpp:453`).
 - A batch cannot stop on it. When the recurrence makes every system look converged, a reliable
-  update is forced (`lib/inv_cg_quda.cpp:300`) and recomputes every true residual (lines
-  338-340) before the convergence test.
+  update is forced (`lib/inv_cg_quda.cpp:302`) and recomputes every true residual (lines
+  340-342) before the convergence test.
 - The coarse dslash applies `M^dagger` from a separately stored link array: the forward hop
-  reads `Y(d+4)` for `M` and `Y(d)` for `M^dagger` (`include/kernels/dslash_coarse.cuh:168-193`).
+  reads `Y(d+4)` for `M` and `Y(d)` for `M^dagger` (`include/kernels/dslash_coarse.cuh:162-187`).
   With fixed-point (half) coarse-link storage the two arrays are quantised separately, so the
   normal operator the setup CG applies is Hermitian only to storage precision. That breaks the
   identity above independently of `dagger_approximation` `[inferred]`.
@@ -342,12 +343,12 @@ summary line carries the count: take it from the raw log, per job.
 ## Batched setup streams can finish above `setup_tol`
 
 In a batched near-null setup the CG takes its reliable-update decisions from the batch's first
-system (`ru.update_rNorm(sqrt(r2[0]))`, `lib/inv_cg_quda.cpp:295`), including the stagnation
-exit `ru.reliable_break(r2[0], stop[0], ...)` (line 361), which logs
+system (`ru.update_rNorm(sqrt(r2[0]))`, `lib/inv_cg_quda.cpp:297`), including the stagnation
+exit `ru.reliable_break(r2[0], stop[0], ...)` (line 363), which logs
 `solver exiting due to too many true residual norm increases` (`include/reliable_updates.h:205-221`)
 and stops the whole batch. The other streams then print their summary,
 `Convergence at <N> iterations, n = <j>, L2 relative residual: iterated = <v>, true = <v>`, with
-`<v>` possibly above the requested `setup_tol`. `[source]` at `ba501e4f8`.
+`<v>` possibly above the requested `setup_tol`. `[source]` at `ba501e4f8`, unchanged at `c1224c588`.
 
 Observed at the same build `[reproduced]`, seven four-level hierarchies on two gauge
 configurations, 672 streams on the level above the coarsest (`MG level 2` in the log): 78

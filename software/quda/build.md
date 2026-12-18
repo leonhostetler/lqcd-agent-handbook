@@ -5,21 +5,26 @@ scope: [software:quda]
 load_when: Configuring, compiling, installing, or validating QUDA.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/README.md
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/CMakeLists.txt
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/README.md
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt
   - https://github.com/lattice/quda/blob/2c45a60ae479bf8fbe65528809b4c705ec94082c/lib/targets/cuda/target_cuda.cmake#L531-L545
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/CMakeLists.txt#L527-L530
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/tests/CMakeLists.txt#L22
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/staggered_invert_test.cpp#L574-L577
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/staggered_dslash_test.cpp#L119
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/staggered_invert_test_gtest.hpp#L30
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/dslash_improved_staggered.cpp#L23
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/CMakeLists.txt#L295-L296
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt#L20
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/target_cuda.cmake#L141-L168
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/target_cuda.cmake#L572-L587
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/utils/command_line_params.cpp#L739
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/utils/command_line_params.cpp#L1251
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt#L531-L534
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/CMakeLists.txt#L22
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/staggered_invert_test.cpp#L575-L578
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/staggered_dslash_test.cpp#L201
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/staggered_invert_test_gtest.hpp#L30
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/dslash_improved_staggered.cpp#L23
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/CMakeLists.txt#L360-L361
 observed: "2026-10-07"
 observed_on:
   software:
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 ---
 
@@ -49,8 +54,17 @@ cmake --fresh -S "$source_dir" -B "$build_dir" \
   <machine-specific options>
 ```
 
+QUDA needs CMake 3.25.2 or newer from merge `016b02c97` (PR #1654); 3.18 sufficed before it
+`[source]`.
+
 Do not infer the accelerator architecture from a login node. Resolve it from the declared
-compute-node type. When using QMP, leave `QUDA_MPI=OFF`; QUDA warns that enabling both may
+compute-node type. **From the same merge the architecture also decides what "double" means.** For
+`QUDA_GPU_ARCH` compute capabilities 72, 75, 86, 87, 89, 103, 110, 120 and 121, the CUDA target
+defaults `QUDA_FPMP_FLOATFLOAT=ON`: double-precision fields and arithmetic become float-float,
+with precision below IEEE double. Configure reports it only as a status line beginning
+`Low-FP64 arch`. On such an architecture pass `-DQUDA_FPMP_FLOATFLOAT=OFF` explicitly unless
+float-float is the intent, and record which was built; `project.yaml` owns the options
+`[source]`. When using QMP, leave `QUDA_MPI=OFF`; QUDA warns that enabling both may
 produce undefined behavior. Enabling QIO requires QMP.
 
 **Configure needs the network, and an allowlist must name three hosts.** Before resolving any
@@ -59,7 +73,8 @@ GitHub answers it with a redirect to `release-assets.githubusercontent.com` `[ob
 dependencies then come from `github.com` — QMP, QIO and CCCL, cloned by repository name — and
 `gitlab.com`, the Eigen archive `[source]`. From `2c45a60ae` (PR #1645, 2026-08-31)
 `QUDA_DOWNLOAD_CCCL=OFF` takes CCCL from the CUDA toolkit instead, which removes that one
-download and is what an NVSHMEM 3.x build needs (`project.yaml`). A sandbox or proxy that
+download and is what an NVSHMEM 3.x build needs (`project.yaml`). The downloaded CCCL is tag
+`v3.6.0-rc0` from merge `016b02c97`, `v3.3.4` before it. A sandbox or proxy that
 allows `github.com` but not the release-asset host fails inside `CPM.cmake` with
 `file DOWNLOAD cannot compute hash on failed download` and `HTTP response code said error`,
 followed by `Unknown CMake command "CPMAddPackage"`. That reads like a broken checkout; it is
@@ -103,10 +118,14 @@ verification begins.
 
 ## Validate the selected stack
 
-Run on the declared compute-node type and capture accelerator telemetry before accepting
-the result. Use a writable, node-type-specific `QUDA_RESOURCE_PATH`; a first run populates
-the tunecache and is validation, not a benchmark. Before reusing a tunecache across a source,
-build, or runtime change, apply the benchmark-scoped compatibility test in
+Run on the declared compute-node type and capture accelerator telemetry before accepting the result.
+From merge `10938a268` (PR #1669) the test executables choose their gauge field with `--gauge-input
+haar|unit|gaussian-su3|load`; `--unit-gauge` and `--heatbath-coldstart` stop with a message naming
+the replacement, and `--load-gauge <file>` takes effect only with `--gauge-input load` `[source]`. A
+stack record's validation command written before that merge must be translated before it is rerun on
+a newer build. Use a writable, node-type-specific `QUDA_RESOURCE_PATH`; a first run populates the
+tunecache and is validation, not a benchmark. Before reusing a tunecache across a source, build, or
+runtime change, apply the benchmark-scoped compatibility test in
 [`internals/autotuning.md`](internals/autotuning.md). QUDA's Git mismatch is a conservative screen,
 not proof that retuning is necessary. Bypass it only when every tuning problem exercised by the
 measured workload is demonstrably unchanged; otherwise populate a fresh cache before measurement.
@@ -120,7 +139,7 @@ links and runs; record that as a validation-scope limit until it is tested separ
 
 QUDA's test executables differ in how they reach their gtest suite, and the two ways of getting
 it wrong both exit 0. Judge a test by its gtest verdict lines, never by its exit status. At
-`00c7ef3`:
+`00c7ef3`, and every `[source]` item below re-read unchanged at `c1224c588`:
 
 - **`staggered_invert_test` runs gtest only with `--enable-testing true`** `[source]`. Without it
   a `--gtest_filter` is ignored and the executable does one plain, unscored run with default

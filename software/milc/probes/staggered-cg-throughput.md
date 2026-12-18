@@ -14,12 +14,12 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/layout_hyper_prime.c#L494-L508
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/setup.c#L517-L529
   - https://github.com/usqcd-software/qmp/blob/3010fef5b5784b3e6eeec9fff38cb9954a28ad42/lib/mpi/QMP_topology_mpi.c#L51-L62
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/tests/utils/command_line_params.cpp#L654-L658
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/tests/utils/command_line_params.cpp#L529
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/tests/staggered_invert_test.cpp#L279
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/tests/staggered_invert_test.cpp#L404-L428
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/timer.cpp#L297-L298
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/tests/staggered_dslash_test_utils.h#L349-L476
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/utils/command_line_params.cpp#L682-L686
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/utils/command_line_params.cpp#L535
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/staggered_invert_test.cpp#L278
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/staggered_invert_test.cpp#L402-L434
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/timer.cpp#L297-L298
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/staggered_dslash_test_utils.h#L349-L476
   - operator's screened Horizon probe run and dslash-iteration trial, 2026-10-10
 observed: "2026-10-10"
 observed_on:
@@ -28,7 +28,7 @@ observed_on:
       commit: a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785
       branch: develop
     quda:
-      commit: ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 ---
 
@@ -103,7 +103,7 @@ at every multi-rank point. That rests on two facts:
   slot- or block-mapped launch), and record it.
 
 **QUDA's tests default to t-fastest rank order** (`--rank-order`, default `col`,
-`command_line_params.cpp` L654–L658), which at the same `node_geometry` would put a different
+`command_line_params.cpp` L682–L686), which at the same `node_geometry` would put a different
 dimension off node. The probe passes `--rank-order row`, and `analyze` requires each QUDA log
 to print the row-major line.
 
@@ -112,12 +112,12 @@ to print the row-major line.
 | Leg | Program | Metric |
 |---|---|---|
 | MILC throughput | `ks_spectrum_hisq`, the local volume per rank | `CONGRAD5` mflops, per rank; the number the campaigns report |
-| QUDA invert | `staggered_invert_test`, `--dslash-type hisq` (which builds HISQ links from the test's random field, L529) | Gflops ÷ ranks: QUDA sums the solver's flops over ranks (`timer.cpp` L297–L298) |
+| QUDA invert | `staggered_invert_test`, `--dslash-type hisq` (which builds HISQ links from the test's random field, `command_line_params.cpp` L535) | Gflops ÷ ranks: QUDA sums the solver's flops over ranks (`timer.cpp` L297–L298) |
 | MILC consistency | `ks_spectrum_hisq`, one fixed global volume | correctness only |
 
 The QUDA 12-RHS invert runs with `--nsrc-tile 12`. Without a tile above 1 the test loops its
-sources one at a time (`staggered_invert_test.cpp` L279); with it, each block goes through
-`invertMultiSrcQuda` (L404–L428), the entry the MILC interface uses.
+sources one at a time (`staggered_invert_test.cpp` L278); with it, each block goes through
+`invertMultiSrcQuda` (L402–L434), the entry the MILC interface uses.
 
 **Reading a drop across the legs.** Both legs slower on one device points at the device or its
 node; one device fine and one node slower, at on-node links, peer-to-peer or binding; one node

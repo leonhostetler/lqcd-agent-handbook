@@ -5,30 +5,39 @@ scope: [software:quda, software:milc]
 load_when: Adding or changing a MILC-to-QUDA call, a QUDA MILC-interface entry point, or a public QUDA API function, or reviewing code in lib/milc_interface.cpp.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/quda.h#L1-L33
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/check_params.h#L51-L52
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/interface_quda.cpp#L6196-L6257
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/quda_milc_interface.h#L40-L97
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface.cpp#L1-L80
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface.cpp#L1156
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda.h#L1-L33
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/check_params.h#L51-L52
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L6287-L6348
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda_milc_interface.h#L40-L97
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L1-L80
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L1200
   - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface.cpp#L1558-L1762
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface.cpp#L1764
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface.cpp#L1978-L1979
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/CMakeLists.txt#L108
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/CMakeLists.txt#L678-L680
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/instantiate.h#L52-L58
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L1602-L1675
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/exact_current.cpp#L14-L116
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L6424-L6486
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L1640-L1656
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda.h#L1866-L1870
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L1677
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L1891-L1892
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/CMakeLists.txt#L96
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/CMakeLists.txt#L968-L970
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/instantiate.h#L52-L58
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/include/generic_quda.h#L7-L12
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic/milc_to_quda_utilities.c#L13-L48
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic_ks/d_congrad5_fn_quda.c#L115-L150
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/Makefile#L591-L629
-  - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/f_meas_current.c#L1572-L1604
+  - https://github.com/milc-qcd/milc_qcd/blob/75ae2b128ded1f128dc3d4ceb0c34b95216b70e6/generic_ks/f_meas_current.c#L1577-L1609
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Makefile#L604-L619
   - upstream QUDA maintainer guidance on the interface boundary, relayed by the operator
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda_milc_interface.h#L1128-L1164
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda.h#L1424-L1454
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L4280-L4322
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L535-L577
 observed: "2026-10-09"
 observed_on:
   software:
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
       commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
@@ -75,13 +84,15 @@ qualifier "at the observed revision" governs everything in this section:
 
 - Most `qudaXxx` adapter functions are thin. They fill parameter structs and call one public
   entry point.
-- `qudaProject`, `qudaGetDeflationSpace`, `qudaLoadDeflationSpace` and `qudaExactCurrent`
-  instead construct QUDA fields, and in some cases operators and BLAS calls, inside the
-  adapter.
-- `qudaExactCurrent` accumulates on the device and then copies each accumulator into a host
-  staging buffer and reinterprets it by precision. The comment beside that code gives the
-  reason: QUDA's generic spinor copy does not support the one-colour field shape the
-  accumulator uses.
+- `qudaProject`, `qudaGetDeflationSpace` and `qudaLoadDeflationSpace` instead construct QUDA
+  fields, and in some cases operators and BLAS calls, inside the adapter.
+- Through `35a8be707`, `qudaExactCurrent` was a fourth: it accumulated on the device, copied each
+  accumulator into a host staging buffer and reinterpreted it by precision. Merge `016b02c97`
+  (PR #1654) moved the computation into the core (`lib/exact_current.cpp`) behind the public
+  `exactCurrentQuda`, and the copy-out into a core helper that knows the storage. The adapter
+  now converts MILC's arguments and calls that entry point. That move is the rule applied, and
+  the cause was the case the rule predicts: float-float storage made the by-precision
+  reinterpretation read the wrong bytes.
 
 **Treat these as existing debt, not as templates.** When QUDA's conversion lacks the shape or
 order a feature needs, extend the conversion in the core. Do not decode the buffer in the
@@ -145,3 +156,17 @@ executable binds the QUDA it was linked against; see
   under `USE_CURRENT_GPU`, lived on a MILC feature branch until PR #99 merged it
   (`d17e9559`, 2026-10-06). Check each side's branch separately before assuming an entry
   point is in use.
+- **A feature macro lets MILC compile against either side.** `[source]` Merge `1739a0b6b`
+  (PR #1680, 2026-12-18) adds four adapter entry points for force-gradient integrators,
+  `qudaMomResidentSave`, `qudaMomResidentRestore`, `qudaGaugeResidentSave` and
+  `qudaGaugeResidentRestore`, and defines `QUDA_MILC_HAVE_FG_RESIDENT` beside them so a MILC
+  source can test for them. Each is a thin wrapper over a new public call
+  (`saveResidentMomQuda`, `restoreResidentMomQuda`, `saveResidentGaugeQuda`,
+  `restoreResidentGaugeQuda`), which is the layering this page asks for. MILC `develop` at
+  `75ae2b12` has no caller. Three properties matter to whoever writes one. A save cannot be
+  nested: a second save before the restore stops in `errorQuda`, as does a momentum save with
+  no resident momentum. The momentum save swaps in a scratch field that stays allocated on the
+  device until `endQuda`, and the gauge save holds a full device copy of the resident gauge
+  until its restore, so both add to device high-water. And the gauge pair never touches the
+  host field: when nothing was resident at the save, the restore only drops whatever became
+  resident since, and the caller must have put the host links back itself. Not run here.

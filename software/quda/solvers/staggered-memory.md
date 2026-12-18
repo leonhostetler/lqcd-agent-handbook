@@ -5,26 +5,27 @@ scope: [software:quda, software:milc, fermion:staggered]
 load_when: Sizing or diagnosing device and host memory for plain CG, deflated CG, or staggered multigrid; or finding rank decompositions under a machine-scoped node limit.
 evidence: experiment
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/quda_internal.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/color_spinor_field.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/solve.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/inv_cg_quda.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/inv_gcr_quda.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/inv_ca_gcr.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/gauge_field.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/dirac_coarse.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/lattice_field.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/multigrid.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/milc_interface.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/targets/cuda/malloc.cpp
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L340-L365
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L436-L470
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/staggered_kd_build_xinv.cu#L150-L192
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/gauge_field.cpp#L1221-L1228
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L185
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L745-L780
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/quda_internal.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/color_spinor_field.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solve.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_cg_quda.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_gcr_quda.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_ca_gcr.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/gauge_field.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/dirac_coarse.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/lattice_field.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/malloc.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L341-L366
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L437-L471
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/staggered_kd_build_xinv.cu#L151-L193
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/gauge_field.cpp#L1232-L1239
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L190
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L737-L772
   - operator's screened tuning records
   - operator's screened Horizon benchmark campaign records, 2026-10
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/malloc.cpp#L641-L650
 observed: "2026-10-07"
 observed_on:
   software:
@@ -60,11 +61,15 @@ the running allocation totals, not live memory at exit:
 
 - `Device memory used` tracks ordinary device allocation;
 - `Pinned device memory used` tracks a disjoint device communication-buffer category;
+- `VMM pinned device memory used`, printed from merge `200cc07d5` (PR #1667), tracks a further
+  disjoint category used by the multi-node NVLink path; a parser written for the earlier list
+  must not fold it into either line above;
 - `Page-locked host memory used` tracks pinned host allocation; and
 - `Total host memory used >= ...` includes another host category but explicitly remains a
   lower bound on all process memory.
 
-Add the first two before comparing QUDA-visible use with device capacity. Do not add a
+Add the first two, and on a multi-node NVLink build the third, before comparing QUDA-visible use
+with device capacity. Do not add a
 communication-pool estimate to a measured `Pinned device memory used`; that would count it
 twice. Scheduler `MaxRSS` includes the application, MPI, runtime, libraries, and untracked
 allocation, so it is not interchangeable with a QUDA host counter.
@@ -82,7 +87,7 @@ at fixed volume because communication storage scales with partitioned surfaces.
 
 ## Source-exact object layer
 
-For QUDA `b6998853f`, native unreconstructed gauge storage follows
+For QUDA `c1224c588`, native unreconstructed gauge storage follows
 
 ```text
 stride = V / 2 + pad
@@ -224,7 +229,7 @@ of one MILC block solve, not the application's total — since QUDA applies no f
 batching on the CG path; the multigrid parameter file's `block_solver_batch_size` does not
 reach it. Three matched Perlmutter A100 width-1 to width-3 cells, spanning a factor of 10.7
 in local volume, validate the per-additional-RHS device term to at most 0.04%. One cell
-records QUDA `d61517229`; the relevant field structure remains at the current `b6998853f`
+records QUDA `d61517229`; the relevant field structure remains at the current `c1224c588`
 anchor. The other two cells widen the geometry check but omit their source revision. Older
 unversioned cells form a different source/path regime and are excluded rather than fitted
 into this law.
@@ -325,7 +330,7 @@ error is one-sided — the model under-predicts — and it is not detected by an
 Measure the winner on the target stack.
 
 **One post-setup allocation is source-exact and worth pricing on its own: the full multigrid
-update's Kähler-Dirac rebuild.** `[source]` at QUDA `00c7ef33d`. A full update deletes the
+update's Kähler-Dirac rebuild.** `[source]` at QUDA `c1224c588`. A full update deletes the
 level-0 coarse operators and rebuilds the KD inverse while the previous inverse and its sloppy
 copy are still held, and the build allocates, at fine local volume and KD geometry: a
 MILC-order inverse temporary (created zeroed, so a failure surfaces as a memset), an
@@ -343,7 +348,7 @@ set type, not by a solver parameter — see
 [`staggered-multigrid.md`](staggered-multigrid.md), "Reuse, updates, and cleanup".
 
 **A second setup-tail term the model does not carry: `verify_results`.** `[source]` at QUDA
-`00c7ef33d`. With MILC's `verify_results true`, every level except the coarsest allocates `Nvec`
+`c1224c588`. With MILC's `verify_results true`, every level except the coarsest allocates `Nvec`
 fine temporaries at the sloppy precision plus `Nvec` coarse temporaries for the duration of its
 checks, and the level-1 pass runs last in setup, after the whole hierarchy is resident. Size the
 fine term with the object layer: `Nvec` full fine fields at the sloppy precision — with `64`
@@ -358,15 +363,16 @@ gate off for any run whose margin matters; a production run never allocates it.
 
 ### Phase D: the resident hierarchy plus the width-1 solve workspace, reported and not folded
 
-`[source]` After setup the device holds a **resident** set — the gauge fields at every
-precision, the Kähler-Dirac inverse and its sloppy copy, every level's near-null vectors,
-transfer fields and coarse links with their MMA copies, and the coarsest eigenspace — plus
-**solver workspaces** allocated once at first use: the outer GCR's search and operator-image
-fields at the sloppy precision, each CA-GCR smoother's basis at the preconditioner precision,
-each coarse solver's basis, and the cycle temporaries. None of it depends on the number of
-solves; it scales with the active right-hand-side width, `gcrNkrylov` and the smoother basis
-sizes. The MRHS-MG section below already enumerates the per-right-hand-side slope for one
-topology; phase D is the width-1 instance of that inventory on top of the resident set.
+`[source]` After setup the device holds a **resident** set — the gauge fields at every precision,
+the Kähler-Dirac inverse and its sloppy copy, every level's near-null vectors, transfer fields and
+coarse links with their MMA copies, and the coarsest eigenspace — plus **solver workspaces**
+allocated once at first use: the outer GCR's search and operator-image fields at the sloppy
+precision, each CA-GCR smoother's basis at the preconditioner precision (from merge `c1224c588`, PR
+#1540, one shared basis on a level whose pre- and post-smoother have the same type and iteration
+count), each coarse solver's basis, and the cycle temporaries. None of it depends on the number of
+solves; it scales with the active right-hand-side width, `gcrNkrylov` and the smoother basis sizes.
+The MRHS-MG section below already enumerates the per-right-hand-side slope for one topology; phase D
+is the width-1 instance of that inventory on top of the resident set.
 
 **Why it is a maximum candidate and not an additive term.** QUDA's pool never returns a freed
 block to the driver and serves a request from the smallest cached block that fits
@@ -572,9 +578,11 @@ separately.
 
 ### Communication pool
 
-Current source keeps four device communication buffers and grows them to the largest
-encountered ghost requirement. The current-code corpus calibration estimates the separate
-`Pinned device memory used` counter as
+Current source keeps four device communication buffers and grows them to the largest encountered
+ghost requirement. From merge `200cc07d5` (PR #1667) a multi-node NVLink build takes them out of the
+pinned-device allocator (send buffers become VMM allocations, receive buffers fabric allocations),
+so the coefficient below does not transfer to such a build. The current-code corpus calibration
+estimates the separate `Pinned device memory used` counter as
 
 ```text
 26,812 B * sum(partitioned surfaceCB).
@@ -606,11 +614,13 @@ selector.
 
 ### MRHS-MG: marginal slope only
 
-Source inspection closes a marginal production-field slope for one exact four-level
-topology: optimized KD, outer GCR(15), post CA-GCR(8), intermediate GCR(8), bottom
-Chebyshev CA-GCR(16), double outer precision, single sloppy/coarse precision, and half
-fine/pseudo-fine preconditioning. After the recursive solvers are created, each
-additional active RHS keeps the following fields live together:
+Source inspection closes a marginal production-field slope for one exact four-level topology:
+optimized KD, outer GCR(15), post CA-GCR(8), intermediate GCR(8), bottom Chebyshev CA-GCR(16),
+double outer precision, single sloppy/coarse precision, and half fine/pseudo-fine preconditioning,
+with coarse right-hand sides not collapsed (the MILC default; from merge `c1224c588`, PR #1540,
+`QUDA_MILC_MG_COLLAPSE_MRHS` can pack them into super-fields, which this inventory does not cover).
+After the recursive solvers are created, each additional active RHS keeps the following fields live
+together:
 
 ```text
 fine and KD pseudo-fine: 3 double full + 54 single full + 18 half full
@@ -762,7 +772,10 @@ first — those move the fine local volume, which is what actually sets the floo
 
 **Scope and evidence.** Empirical, a single observation on one ensemble at three levels;
 the direction of both effects is the transferable content and neither magnitude is quoted.
-Invalidated by a change in QUDA's MMA implementation or in the coarse colour.
+Invalidated by a change in QUDA's MMA implementation or in the coarse colour. **That condition
+has been met:** merge `c1224c588` (PR #1540) reworked the MMA transfer and coarse operator, and
+the observation predates it. At a build from that merge, treat even the direction as
+unestablished until both memory and time are measured again.
 
 ## Capacity decisions and A100 margin
 

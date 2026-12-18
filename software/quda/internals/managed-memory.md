@@ -5,16 +5,16 @@ scope: [software:quda]
 load_when: A QUDA run reports non-zero managed memory, a device-to-device copy runs far below device bandwidth, or a profile carries unified-memory migration events.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/targets/cuda/malloc.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/targets/hip/malloc.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/milc_interface.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/quda_milc_interface.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/color_spinor_field.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/gauge_field.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/malloc.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/hip/malloc.cpp
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda_milc_interface.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/color_spinor_field.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/gauge_field.cpp
 observed: "2026-10-07"
 observed_on:
   software:
-    quda: {commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc, branch: develop}
+    quda: {commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1, branch: develop}
 ---
 
 # QUDA managed memory and the prefetch gate
@@ -39,7 +39,8 @@ calls it directly, and it is unaffected by `QUDA_ENABLE_MANAGED_MEMORY`.
 **The prefetch gate reads only the first route.** `is_prefetch_enabled()` returns
 false unless `use_managed_memory() || use_qdp_managed()` is true, and only then does
 it consult `QUDA_ENABLE_MANAGED_PREFETCH`. Setting that variable alone therefore does
-nothing at all. Since `managed_malloc_` prefetches only `if (is_prefetch_enabled())`,
+nothing at all. Since `managed_malloc_` itself never prefetches (the one allocation-time prefetch is
+`device_malloc_`'s, on its unmanaged CUDA branch, under `if (is_prefetch_enabled())`),
 and the field-level prefetches in `color_spinor_field.cpp` and `gauge_field.cpp` are
 gated the same way, **memory obtained through `qudaAllocateManaged` can never be
 prefetched unless the application also converts every QUDA device allocation to

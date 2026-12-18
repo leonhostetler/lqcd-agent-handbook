@@ -5,36 +5,39 @@ scope: [software:quda]
 load_when: Reusing, migrating, or validating a QUDA tunecache for tuning or benchmarking, or reading one to establish cache warmth or the build revision while interpreting a GPU profile.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/README.md
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/NEWS
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/CMakeLists.txt
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/CMakeLists.txt
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/targets/cuda/target_cuda.cmake
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/targets/hip/target_hip.cmake
-  - https://github.com/lattice/quda/blob/8c9321ed26d35dbfa5b20b1ae1f957648851a865/lib/targets/hip/target_hip.cmake#L94-L104
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/coarse_op.cuh#L792-L820
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/tune_key.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/tune_quda.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/targets/cuda/tunable_kernel.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/color_spinor_field.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/gauge_field.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/communicator_quda.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/util_quda.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/tune.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/dslash.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/dslash_policy.hpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/README.md
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/NEWS
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/CMakeLists.txt
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/target_cuda.cmake
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/hip/target_hip.cmake
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/hip/target_hip.cmake#L102-L112
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/coarse_op.cuh#L792-L820
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/tune_key.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/tune_quda.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/targets/cuda/tunable_kernel.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/color_spinor_field.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/gauge_field.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/communicator_quda.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/util_quda.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/tune.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/dslash.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/dslash_policy.hpp
   - https://github.com/lattice/quda/commit/d96a56f4e04cfe7158a923e06cc706af4e8a36cf
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/tune.cpp#L397-L437
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/tune.cpp#L1206-L1218
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/tune.cpp#L1039
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L232-L237
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/milc_interface_internal.hpp#L348-L363
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/tune.cpp#L397-L437
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/tune.cpp#L1206-L1218
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/tune.cpp#L1039
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/lattice_field.cpp#L720-L751
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/lattice_field.h#L804-L814
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/communicator_quda.h#L722-L761
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L237-L242
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/milc_interface_internal.hpp#L351-L366
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/milc_to_quda_utilities.c#L14-L25
 observed: "2026-10-07"
 observed_on:
   software:
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 ---
 
@@ -94,9 +97,11 @@ complete schema. Representative keys encode local field dimensions, operation or
 precision, field order, spin and color, vector layout, right-hand-side count and tiling, dslash
 subtype, dagger and xpay state, and selected compile-time policies. Multi-GPU dslash policy keys
 also append partition topology, visible-device ordering, P2P/GDR/NVSHMEM state, and the enabled
-policy set. That `p2p=`/`gdr=` suffix is also the only reliable witness of the GDR setting under
-the QMP communicator backend, where QUDA's announcement line cannot print — see
-[`../runtime-environment.md`](../runtime-environment.md).
+policy set. From merge `8a9f5ead7` (PR #1668) that state includes `p2p_force=`, so every key that
+carries it, the fine dslash policy keys and the coarse dslash keys alike, changed text at that merge
+and matches no row tuned by an earlier build. That `p2p=`/`gdr=` suffix is also the only reliable
+witness of the GDR setting under the QMP communicator backend, where QUDA's announcement line cannot
+print — see [`../runtime-environment.md`](../runtime-environment.md).
 
 These are strong distinctions, but they are not a proof that every performance-relevant input is
 encoded. For example, `QUDA_ENABLE_TUNING_SHARED` can change generic shared-memory candidate
@@ -159,12 +164,15 @@ Four fields in a policy key look as though they carry placement, and none does:
 | partitioned-dimension mask | which dimensions are partitioned at all | no |
 | `p2p=` | see below | **no** |
 
-`p2p=` is the decisive-looking one. It is built from a count of peer-to-peer-enabled directions
-that is **globally reduced across the job and then collapsed to a boolean**, multiplied by a
-build-time constant describing which peer-to-peer features are compiled and enabled. It
-therefore decodes as *"peer-to-peer exists somewhere in this job, and all its features are
-enabled"*, and takes the same value under any placement that co-locates ranks at all. **The key
-string is byte-identical across two placements whose tuned answers differ.**
+`p2p=` is the decisive-looking one. It is built from a count of peer-to-peer-enabled directions that
+is **globally reduced across the job and then collapsed to a boolean**, multiplied by the run-time
+peer-to-peer mask: the `QUDA_ENABLE_P2P` value, `3` when unset, plus `4` when GDR is on in a build
+through `200cc07d5` and never from merge `8a9f5ead7`. It therefore decodes as *"peer-to-peer exists
+somewhere in this job, and all its features are enabled"*, and takes the same value under any
+placement that co-locates ranks at all. **The key string is byte-identical across two placements
+whose tuned answers differ.** `[source]` In a `-DQUDA_MNNVL=ON` build, from merge `200cc07d5`, every
+neighbour rank is a peer-to-peer candidate whatever its host, so there `p2p=` does not record even
+co-location; see [`rank-placement.md`](rank-placement.md).
 
 Every other knob in a staggered campaign — geometry, partitioning, right-hand-side count — changes
 a local volume, a communication dimension, or the RHS count, so the cache misses and retunes
@@ -209,8 +217,8 @@ grep -n "<first solve marker>" <log> | head -1
 ```
 
 **A `Tuned` line is printed only at `QUDA_VERBOSE` or above, so the count misses quiet tuning.**
-`[source]` at `00c7ef33`: the line is logged at `QUDA_VERBOSE`, judged against the verbosity in force
-when the kernel tunes. Inside a multigrid level that is the level's `mg_verbosity`, pushed on
+`[source]` at `c1224c588`: the line is logged at `QUDA_VERBOSE`, judged against the verbosity in
+force when the kernel tunes. Inside a multigrid level that is the level's `mg_verbosity`, pushed on
 entry, where MILC's `true` means `QUDA_VERBOSE`. Everywhere else — CG, the outer solve, link
 construction, BLAS outside a level — it is the verbosity MILC initialises QUDA with, which is
 `QUDA_SUMMARIZE` unless MILC was built with `SET_QUDA_VERBOSE`. So under MILC defaults a CG
@@ -291,7 +299,7 @@ truncated, and a guard asserting cold state must test **absence**: a size test s
 recorded submission was lost to this.
 
 **A cache whose header does not match the running library aborts as well; it is never a cold
-start.** `[source]` at QUDA `00c7ef33d`, unchanged at `b6998853f` and `2e7dd818`: `loadTuneCache`
+start.** `[source]` at QUDA `c1224c588`, unchanged from `b6998853f`: `loadTuneCache`
 compares the header's semantic version, Git descriptor and `QUDA_HASH` with the library's and calls
 `errorQuda` on the first mismatch (`lib/tune.cpp`). Every "rejection" in this leaf is therefore a
 failed process, not an ignored file. A cache copied forward across a rebuild — any new commit, the
@@ -435,6 +443,20 @@ same stored number, and will do so however much their actual execution differed.
 Use a level-2 trace as a key and execution-order inventory, not as proof of present performance.
 Base a benchmark comparison on measurements made by the current run, with tunecache population
 outside the measured region.
+
+## Tuning backs up the fields a kernel overwrites
+
+`[source]` Before a tunable's candidates are timed, the fields it overwrites are copied aside, and
+they are restored after the last candidate, so one backup of each such field lives for the whole
+tune of that tunable. Through `00c7ef33d` the copy is always pageable host memory. From merge
+`bb4a95a60` (PR #1671), `QUDA_TUNE_BACKUP_MEMORY` chooses `host` (the default), `pinned` or `device`
+for device fields; host fields always back up to host memory. A `device` backup is allocated
+outside the device pool, so it adds the field's size to the device high-water of a cold run for
+the length of that tune and is not reused afterwards; under `QUDA_ENABLE_MANAGED_MEMORY=1` it is
+managed memory like any other device allocation. A `pinned` backup is drawn from the pinned pool.
+The tunecache file and its keys are the same for all three. None of the three was run here, so the
+effect on QUDA's printed memory counters is read from the allocation paths, not measured.
+[`../runtime-environment.md`](../runtime-environment.md) owns the default.
 
 ## Evidence limits
 

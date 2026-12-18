@@ -6,18 +6,18 @@ load_when: A QUDA run prints "double free or corruption", "Attempt to free inval
 evidence: reproduced
 observations: 22
 sources:
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/util_quda.cpp#L178-L191
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/communicator_qmp.cpp#L505-L509
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/communicator_single.cpp#L130
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/interface_quda.cpp#L1505-L1605
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/targets/cuda/malloc.cpp#L71
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/targets/cuda/malloc.cpp#L144-L151
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/targets/cuda/malloc.cpp#L489-L493
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/targets/cuda/malloc.cpp#L611-L626
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/include/field_cache.h#L49
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/field_cache.cpp#L6
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/color_spinor_field.cpp#L286
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/tune.cpp#L104-L123
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/util_quda.cpp#L178-L191
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/communicator_qmp.cpp#L626-L630
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/communicator_single.cpp#L175
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L1513-L1619
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/malloc.cpp#L71
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/malloc.cpp#L148-L157
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/malloc.cpp#L597-L601
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/malloc.cpp#L726-L741
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/field_cache.h#L52
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/field_cache.cpp#L23
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/color_spinor_field.cpp#L287
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/tune.cpp#L104-L123
   - https://github.com/usqcd-software/qmp/blob/3010fef5b5784b3e6eeec9fff38cb9954a28ad42/lib/QMP_init.c#L330-L339
   - https://github.com/lattice/quda/pull/1654
   - operator's screened QUDA pull-request review records
@@ -45,7 +45,8 @@ them is the cause of the failure the `ERROR` line already reported. Do not debug
 
 ## Mechanism
 
-Read from source at `ba501e4f8`, and traced under gdb at one and four ranks.
+Read from source at `ba501e4f8`, re-read at `c1224c588` with every step unchanged, and traced under
+gdb at one and four ranks on the builds in the table below.
 
 1. **The abort reaches `exit()`, with QUDA still initialized.**
    - `errorQuda_` saves the tunecache and calls `comm_abort(1)`.
@@ -76,9 +77,9 @@ malloc_printerr <- free <- quda::track_free <- quda::host_free_
 <- MPI_Abort <- QMP_abort <- comm_abort <- errorQuda_
 ```
 
-**The hang has the same cause.** When the lookup in the destroyed map misses instead,
-`host_free_` prints `Attempt to free invalid host pointer (color_spinor_field.cpp:286 in
-destroy())` and calls `errorQuda("Aborting")` again. That call:
+**The hang has the same cause.** When the lookup in the destroyed map misses instead, `host_free_`
+prints `Attempt to free invalid host pointer (color_spinor_field.cpp:286 in destroy())` and calls
+`errorQuda("Aborting")` again; from merge `c1224c588` that call site is line 287. That call:
 
 - re-saves the tunecache through `get_resource_path()`'s function-local `static std::string`,
   which has already been destroyed — hence the file with a garbage name and header;
@@ -94,7 +95,7 @@ before they reach their exit handlers.
 
 | Where | Aborts reaching `errorQuda` | Heap error | Other |
 |---|---|---|---|
-| `develop` `00c7ef33` and builds of lattice/quda#1654 forked from it | 13: eigensolver test (6), MILC CG divergence (7) | 12 | 1 hang (garbage tunecache file, invalid-pointer message) |
+| `develop` `00c7ef33` and builds of lattice/quda#1654 (merged later as `016b02c97`) forked from it | 13: eigensolver test (6), MILC CG divergence (7) | 12 | 1 hang (garbage tunecache file, invalid-pointer message) |
 | `develop` `ba501e4f8` | 9: eigensolver test at TRLM and BLOCK TRLM (4), MILC eigensolve through `qudaLoadDeflationSpace` (4), MILC deflated CG divergence (1) | 8 | 1 ended by signal before printing |
 
 There were three `errorQuda` sites (TRLM restart exhaustion, BLOCK TRLM restart exhaustion, and

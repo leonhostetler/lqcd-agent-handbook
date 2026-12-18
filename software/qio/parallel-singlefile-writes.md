@@ -7,8 +7,8 @@ evidence: experiment
 sources:
   - https://github.com/usqcd-software/qio/issues/19
   - https://github.com/lattice/quda/issues/1655
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/qio_field.cpp#L93-L113
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/qio_field.cpp#L400-L431
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/qio_field.cpp#L93-L113
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/qio_field.cpp#L400-L431
   - https://github.com/usqcd-software/qio/blob/273841537392f9465d229c957228755e923408eb/lib/qio/QIO_open_write.c#L203-L214
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_scidac.c#L380-L410
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/io_scidac.c#L494-L500
@@ -18,12 +18,13 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic/com_qmp.c#L483-L490
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/io_helpers_ks.c#L849-L892
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/io_helpers_ks_eigen.c#L373-L379
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/io_test.cpp#L245-L278
+  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/tests/io_test.cpp#L242-L277
   - https://github.com/torvalds/linux/blob/v5.14/fs/nfs/write.c#L1319-L1352
   - https://github.com/torvalds/linux/blob/v5.14/fs/nfs/write.c#L1377-L1380
   - https://github.com/torvalds/linux/blob/v5.14/fs/nfs/file.c#L352-L380
   - https://vastnfs.vastdata.com/version/4.0.34/source/vastnfs-4.0.34.tar.xz
   - operator's screened diagnostic-rig records
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/io_test.cpp#L247-L258
 observed: "2026-10-09"
 observed_on:
   machine: vista
@@ -189,13 +190,14 @@ checksum of data that never reached disk intact, and the mismatch a reader repor
 
 ## Checking a fix
 
-The warning's removal needs a multi-node write on Vista's NFS, validated by read-back. With
-QUDA's `io_test`, use `Gauge/GaugeIOTest.*` for the gauge path. **At QUDA `00c7ef33` the
-`ColorSpinorIOTest` names state the file format backwards** `[source]`: the name gets
-`_singlefile` when the `partfile` parameter is true and `_partfile` when it is false, so a test
-named `..._singlefile_...` writes partfile and passes on NFS. Confirm the format from the test's
-own log line, `Start saving ... in PARTFILE format` or `in SINGLEFILE format`, before counting a
-pass. The gtest summary line is colored; strip escape codes before matching it.
+The warning's removal needs a multi-node write on Vista's NFS, validated by read-back. With QUDA's
+`io_test`, use `Gauge/GaugeIOTest.*` for the gauge path. **At QUDA `00c7ef33` the
+`ColorSpinorIOTest` names state the file format backwards** `[source]`: the name gets `_singlefile`
+when the `partfile` parameter is true and `_partfile` when it is false, so a test named
+`..._singlefile_...` writes partfile and passes on NFS. From merge `10938a268` (PR #1669) the names
+are correct; the write path this page warns about is untouched by that merge. Confirm the format
+from the test's own log line, `Start saving ... in PARTFILE format` or `in SINGLEFILE format`,
+before counting a pass. The gtest summary line is colored; strip escape codes before matching it.
 
 ## Evidence
 

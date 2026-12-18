@@ -57,7 +57,9 @@ build_options:
       spin-taste paths and, from MILC d17e9559, by qudaExactCurrent for ks_measure's exact
       low-mode current. A build without it still compiles and links those entry points; the
       first covariant-derivative application then stops in errorQuda with "Covariant
-      derivative kernels have not been built" (read from source at ba501e4f8).
+      derivative kernels have not been built" (read from source at ba501e4f8). From merge
+      016b02c97 the exact current's use of the operator is in the core, lib/exact_current.cpp,
+      behind exactCurrentQuda; the requirement is unchanged.
     type: boolean
     capabilities:
       - covariant derivative
@@ -133,12 +135,19 @@ build_options:
       float128 needs a compiler with one of those types (configure fails otherwise) and links
       libquadmath on GNU toolchains. Every public-API, Fortran, and MILC-interface boundary
       converts to and from double, as do QUDA's own printed values, so applications see double
-      whatever the choice.
+      whatever the choice. From merge 016b02c97 float128 cannot be combined with
+      QUDA_FPMP_FLOATFLOAT: configure fails, and an architecture that would default to
+      float-float stays on IEEE double when float128 is selected.
     type: string
   QUDA_REDUCTION_TYPE:
     meaning: >-
       From f2df42ac4: the accumulation type of device reductions (norms, inner products, and
       the multi-reductions) and of their cross-rank sum; double (the default) or doubledouble.
+      From merge 016b02c97 (PR #1654) the accepted values are double, doubledouble and
+      floatfloat, the last two also with a _low, _mid or _high accuracy suffix, and the default
+      is no longer always double: on a CUDA architecture that takes the float-float default
+      (QUDA_FPMP_FLOATFLOAT) it is floatfloat_mid, unless QUDA_FPMP_FLOATFLOAT=OFF is passed
+      explicitly at the first configure.
     type: string
   QUDA_REDUCTION_ALGORITHM:
     meaning: >-
@@ -151,7 +160,8 @@ build_options:
       launch geometries, and rank decompositions of the same summands; nothing is claimed for
       kernels that are not reductions. An accumulator holds six doubles at the default fold of
       three, so reduction buffers grow accordingly, and the reduction kernels are different
-      kernels from NAIVE's. Read from source, not run.
+      kernels from NAIVE's. From merge 016b02c97 configure rejects REPRODUCIBLE unless
+      QUDA_REDUCTION_TYPE is double. Read from source, not run.
     type: string
   QUDA_NVSHMEM:
     meaning: >-
@@ -161,10 +171,49 @@ build_options:
       are linked privately so that consumers of QUDA's own package, such as MILC's CMake build,
       need no nvshmem targets, and endQuda finalizes NVSHMEM before tearing down the device,
       because NVSHMEM 3.7.0 otherwise dlcloses its transport plugin from an atexit handler
-      while its progress thread is still running and segfaults.
+      while its progress thread is still running and segfaults. From merge 200cc07d5
+      (PR #1667) an NVSHMEM build initializes NVSHMEM only when QUDA_ENABLE_NVSHMEM leaves it
+      enabled on every rank, and stops when ranks disagree, so QUDA_ENABLE_NVSHMEM=0 runs such
+      a build without NVSHMEM.
     type: boolean
     capabilities:
       - NVSHMEM communication
+  QUDA_MNNVL:
+    meaning: >-
+      From merge 200cc07d5 (PR #1667), CUDA target only, and not a declared option: pass
+      -DQUDA_MNNVL=ON. Compiles the multi-node NVLink path, in which peer-to-peer halo
+      exchange between ranks on different nodes maps buffers through CUDA Fabric handles.
+      Needs CUDA Toolkit 12.3 or newer (configure fails otherwise). It changes how
+      peer-to-peer links are chosen; see internals/rank-placement.md. Read from source; no
+      stack here builds it.
+    type: boolean
+  QUDA_FPMP_FLOATFLOAT:
+    meaning: >-
+      From merge 016b02c97 (PR #1654), CUDA target only: QUDA_DOUBLE_PRECISION device fields
+      and kernel arithmetic use CCCL's float-float type, a pair of floats in the same eight
+      bytes, instead of IEEE double. Its precision is below IEEE double's, so every "double"
+      residual floor, tolerance and reproducibility statement in this handbook is for a
+      build with it OFF. The default depends on QUDA_GPU_ARCH: ON, with accuracy low and
+      reductions floatfloat_mid, for compute capabilities 72, 75, 86, 87, 89, 103, 110, 120
+      and 121, whose double-precision throughput is a small fraction of single; OFF
+      elsewhere, which includes sm_80, sm_90 and sm_100. On a listed architecture the build
+      is therefore float-float unless -DQUDA_FPMP_FLOATFLOAT=OFF is passed, and configure
+      says so only in a status line beginning "Low-FP64 arch". Needs a CCCL that ships
+      <cuda/fpmp>. Read from source; no stack here builds it, and its achievable residual is
+      not measured here.
+    type: boolean
+  QUDA_FPMP_FLOATFLOAT_ACCURACY:
+    meaning: >-
+      From merge 016b02c97: low, mid or high, the CCCL float-float arithmetic accuracy used
+      for fields and kernels; default low where float-float defaults ON and high elsewhere.
+    type: string
+  QUDA_FPMP_DOUBLEDOUBLE:
+    meaning: >-
+      From merge 016b02c97, CUDA target only: implements QUDA's double-double type with
+      CCCL's instead of QUDA's own; QUDA_FPMP_DOUBLEDOUBLE_ACCURACY (low, mid or high) sets
+      its accuracy. Whether results stay bitwise equal to the earlier implementation is not
+      established here.
+    type: boolean
   QUDA_NVSHMEM_HOME:
     meaning: The NVSHMEM installation prefix; required when QUDA_NVSHMEM is set.
     type: path
@@ -172,7 +221,11 @@ build_options:
     meaning: >-
       From 2c45a60ae: ON (the default) downloads the pinned CCCL through CPM as before; OFF
       uses the CUDA toolkit's own CCCL, which an NVSHMEM 3.x build needs so that QUDA and
-      NVSHMEM share one CCCL rather than clashing on libcudacxx and CUB versions.
+      NVSHMEM share one CCCL rather than clashing on libcudacxx and CUB versions. The pin is
+      v3.3.4 through 35a8be707 and v3.6.0-rc0 from merge 016b02c97 (PR #1654), which also
+      installs the downloaded CCCL beside QUDA's headers. From that merge, OFF with a toolkit
+      whose CCCL has no <cuda/fpmp> header fails at configure when QUDA_FPMP_FLOATFLOAT or
+      QUDA_FPMP_DOUBLEDOUBLE is on, and only then.
     type: boolean
   QUDA_64BIT_INDEXING:
     meaning: >-
@@ -194,29 +247,38 @@ observed: "2026-10-07"
 observed_on:
   software:
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/README.md
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/CMakeLists.txt
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/CMakeLists.txt#L436-L469
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/README.md
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/CMakeLists.txt#L657-L690
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/CMakeLists.txt#L752-L790
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/CMakeLists.txt#L1093-L1158
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/target_cuda.cmake#L79-L86
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/target_cuda.cmake#L141-L168
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/target_cuda.cmake#L572-L601
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/target_cuda.cmake#L660-L676
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/target_cuda.cmake#L693-L695
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/malloc.cpp#L775-L790
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/exact_current.cpp#L25-L31
   - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/CMakeLists.txt#L807-L831
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/include/targets/cuda/reproducible_floating_accumulator.hpp#L1-L20
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/communicator_qmp.cpp#L362-L387
-  - https://github.com/lattice/quda/blob/f2df42ac4caa0cd51b96b01006a1c25c8d753425/lib/targets/cuda/target_cuda.cmake#L282-L289
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/targets/cuda/reproducible_floating_accumulator.hpp#L1-L20
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/communicator_qmp.cpp#L483-L508
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/target_cuda.cmake#L318-L325
   - https://github.com/lattice/quda/blob/2c45a60ae479bf8fbe65528809b4c705ec94082c/lib/targets/cuda/target_cuda.cmake#L531-L545
-  - https://github.com/lattice/quda/blob/2c45a60ae479bf8fbe65528809b4c705ec94082c/lib/targets/cuda/target_cuda.cmake#L596-L660
-  - https://github.com/lattice/quda/blob/2c45a60ae479bf8fbe65528809b4c705ec94082c/lib/targets/cuda/malloc.cpp#L669-L679
-  - https://github.com/lattice/quda/blob/2c45a60ae479bf8fbe65528809b4c705ec94082c/lib/interface_quda.cpp#L1545-L1553
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/CMakeLists.txt#L229
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/register_traits.h#L263-L270
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/tests/staggered_invert_test.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/multigrid.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/kernels/dslash_staggered.cuh
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/dslash.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/milc_interface.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/CMakeLists.txt#L105
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/CMakeLists.txt#L633-L635
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/instantiate.h#L52
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/covariant_derivative.cu#L162-L170
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/target_cuda.cmake#L746-L810
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/malloc.cpp#L794-L805
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L1559-L1567
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt#L233
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/register_traits.h#L434-L441
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/tests/staggered_invert_test.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/kernels/dslash_staggered.cuh
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/dslash.h
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/CMakeLists.txt#L96
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/CMakeLists.txt#L968-L970
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/instantiate.h#L52
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/covariant_derivative.cu#L162-L170
   - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/milc_interface.cpp#L1614-L1625

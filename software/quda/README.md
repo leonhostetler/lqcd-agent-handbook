@@ -5,12 +5,12 @@ scope: [software:quda]
 load_when: Selecting QUDA capabilities, interfaces, or build guidance.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/7733f60bb744204576f82574ece8d8bd454fbcfd/README.md
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/README.md
 observed: "2026-08-15"
 observed_on:
   software:
     quda:
-      commit: 7733f60bb744204576f82574ece8d8bd454fbcfd
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 ---
 

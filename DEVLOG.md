@@ -9589,3 +9589,85 @@ tools has submitted a job that ran.
 because Tapis runs it as a job of its own on the login node. Watching a queued job by polling
 is therefore slow and leaves one Tapis job directory per poll; ask the scheduler for its
 estimated start once and wait for it.
+
+## 2026-12-18 — QUDA `develop` drain, `00c7ef33d` to `c1224c588`
+
+The QUDA leaves were brought up to `develop` at `c1224c588`, sixteen first-parent merges past
+the commit most of them were observed at. `tools/run-upstream-drift` flagged 37 leaves; six
+read-only reviewers read the merges against them, and the highest-impact findings were checked
+again against the source before any edit. Nothing was built or run: every new statement is
+`source` evidence and says so.
+
+**One commit, by operator instruction.** `modes/developer.md` asks for one merge and one fact
+class per commit. The operator judged sixteen merges too many for that and directed a single
+commit for this drain. The approval gate was kept: the edits were shown and approved as four
+numbered batches.
+
+**Decisions the operator made.**
+
+- `QUDA_ENABLE_P2P_FORCE=1` is the default wherever GDR is on and peer-to-peer is not disabled,
+  to keep the policy set earlier builds had under GDR. It rests on source reading, so
+  `ROADMAP.md` X.21 owes the measurement.
+- The source-backed half of the float-float review was admitted and the deferred-decision row
+  rewritten; measured precision floors stay out.
+- The time-slice smearing defect was admitted as a version-scoped warning on MILC's
+  `WANT_GSMEAR_GPU`, not reproduced.
+
+**Existing statements reconciled.**
+
+- `software/quda/runtime-environment.md`: the `QUDA_ENABLE_P2P` row, the `p2p=7` witness and
+  the two-node experiment were amended, each scoped to builds through `200cc07d5`; the
+  `gdr=1` witness was confirmed.
+- `software/quda/internals/rank-placement.md`: the two sentences on a two-rank guard were
+  deleted, because the guard existed only for negative `QUDA_ENABLE_P2P` values and is gone;
+  the hostname test was amended to exclude MNNVL builds.
+- `software/quda/internals/autotuning.md`: the `p2p=` multiplier was amended from a build-time
+  constant to the run-time mask.
+- `software/quda/interface-layers.md`: `qudaExactCurrent` was removed from the adapter-debt
+  list; the other three functions were confirmed.
+- `software/quda/development.md`: the `compare_link` and outer-product-reference defects were
+  amended to fixed-by-merge; the warning-suppression and `raw_pointer()` statements were
+  confirmed.
+- `software/quda/solvers/staggered-multigrid.md`: the batched-GCR update test and the
+  `fixed_iteration` condition were amended; `software/quda/solvers/staggered-memory.md`
+  records that the MMA observation's own invalidation condition has been met.
+- `software/qio/parallel-singlefile-writes.md`: the reversed test names were amended to fixed;
+  the QIO #19 and QUDA #1655 warnings were confirmed and stay.
+- `machines/horizon/notes.md` and `software/quda/build.md`: the CMake minimum was amended.
+
+**The full re-read.** The first pass was merge by merge and left most leaves flagged. On the
+operator's question a second pass went leaf by leaf: six reviewers re-read all 34 flagged
+leaves in full against `c1224c588`, and their findings were spot-checked against the source.
+Every QUDA citation that describes current behaviour now points at that commit, body line
+numbers moved with them, and `observed_on` moved on each leaf that was fully re-read and holds.
+The pass found errors the merges did not cause, each amended: in
+`software/quda/solvers/eigensolver.md`, the convergence test (`tol` times the Ritz value, not
+`tol`) and the `a_min` option spellings; in
+`software/quda/solvers/staggered-multigrid/coarse-deflation.md`, the Krylov rotation, which
+the MILC interface runs unbatched; in `software/quda/solvers/staggered-multigrid.md`, `cacg`
+and `cg3nr` listed as coarsest solvers the MILC parser does not accept; in
+`software/quda/internals/managed-memory.md`, which allocator prefetches; in
+`software/quda/profiling.md`, which HISQ force directions are template parameters. It also
+corrected two sentences written earlier the same day, on when a coarse solver's
+`compute_true_res` copy is taken and on the operator norm estimate printing only on
+completion.
+
+**What was not done.** Three leaves still flag, by design:
+`software/qio/parallel-singlefile-writes.md` and
+`software/quda/internals/error-exit-teardown.md` keep the commit of the runs they record, and
+`software/quda/profiling.md` keeps one citation to a file since removed, which it names as the
+earlier location. `software/quda/solvers/staggered-memory.md` and
+`software/quda/internals/staggered-mg-setup-allocation.md` kept their `observed_on`: their
+inventories were not re-derived at the new commit. Whether the padded-batch stall in
+`software/quda/solvers/staggered-multigrid/diagnostics.md` can still occur was not
+established; it needs a run. Citations in tool comments were left at their pinned commits.
+Stack records were not touched: several carry `p2p=7`, `--unit-gauge true` or CCCL `v3.3.4`,
+which a rebuild at the new commit will not reproduce.
+
+**One more merge, the same day.** PR #1680 merged as `1739a0b6b` while the drain was open, and
+the operator asked for it in the same commit. It only adds code: four resident momentum and
+gauge save and restore calls for force-gradient integrators, with MILC wrappers and a feature
+macro. Its whole diff was read. No existing statement needed amending; the calls are recorded
+in `software/quda/interface-layers.md`. Citations into the four files it touched, and
+`observed_on` on every leaf already at `c1224c588`, moved to `1739a0b6b`; citations into files
+it did not touch stay at `c1224c588`.

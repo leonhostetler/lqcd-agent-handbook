@@ -5,13 +5,13 @@ scope: [software:quda, software:milc, solver:deflated-cg, fermion:staggered]
 load_when: Selecting, configuring, sizing, debugging, or validating QUDA low-mode-deflated CG for a MILC staggered solve.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/CMakeLists.txt
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/invert_quda.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/quda_milc_interface.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/solver.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/inv_cg_quda.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/eigensolve_quda.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/milc_interface.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/invert_quda.h
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda_milc_interface.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_cg_quda.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eigensolve_quda.cpp
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/CMakeLists.txt
   - https://github.com/milc-qcd/milc_qcd/blob/6b9b8a06eec5746187bbfd197eac2629ab8d8e72/generic_ks/d_congrad5_fn_quda.c
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/d_congrad5_fn_quda.c#L136-L160
@@ -19,14 +19,14 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/generic_ks/eigen_stuff_QUDA.c#L112-L260
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/CMakeLists.txt#L207-L265
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Makefile#L604-L619
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/inv_cg_quda.cpp#L158-L160
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/inv_cg_quda.cpp#L342-L344
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/eigensolve_quda.cpp#L646-L657
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_cg_quda.cpp#L160-L162
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_cg_quda.cpp#L344-L346
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eigensolve_quda.cpp#L693-L710
 observed: "2026-10-09"
 observed_on:
   software:
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
       commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
@@ -262,11 +262,11 @@ QUDA` and `Time to load deflation space = ...` before the first solve, and one
 `tools/extract-milc-timings.py solves` counts these markers per input set and judges every
 deflated solve by its true residual and MILC's status line rather than by a `Convergence at` line.
 
-**Count `Deflating <N> vectors` per projection, never per solve.** `[source]` at `00c7ef33`,
+**Count `Deflating <N> vectors` per projection, never per solve.** `[source]` at `c1224c588`,
 `EigenSolver::deflate` prints the line at `QUDA_VERBOSE`, once per call however many fields the
-call deflates (`lib/eigensolve_quda.cpp:646-657`). Native CG calls it once for the initial
-projection (`lib/inv_cg_quda.cpp:158-160`) and once more at every reliable update that passes
-the repeated-deflation test above (`:342-344`). So a solve prints one line plus one per
+call deflates (`lib/eigensolve_quda.cpp:693-710`). Native CG calls it once for the initial
+projection (`lib/inv_cg_quda.cpp:160-162`) and once more at every reliable update that passes
+the repeated-deflation test above (`:344-346`). So a solve prints one line plus one per
 repeated deflation, and that number moves with `tol_restart`, the target residual and the
 source. A check that expects one line per solve, or the same count before and after a
 `tol_restart` change, fails every correctly deflated solve. Read the count as the answer to

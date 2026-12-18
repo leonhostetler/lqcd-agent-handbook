@@ -5,14 +5,16 @@ scope: [software:quda, software:milc, solver:multigrid, fermion:staggered]
 load_when: Sizing, auditing, or explaining device memory during staggered-MG setup, or reasoning about which fields a coarse level allocates.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface_internal.cpp#L310-L325
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L1275-L1330
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L400-L425
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/inv_cg_quda.cpp#L30-L62
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/inv_cgnr.cpp#L22-L31
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/coarse_op.in.cu#L215-L248
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/dirac_coarse.cpp#L55-L215
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/block_orthogonalize.in.cu#L51-L95
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L345-L360
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L1378-L1433
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L401-L426
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_cg_quda.cpp#L30-L63
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_cgnr.cpp#L22-L33
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/coarse_op.in.cu#L215-L248
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/dirac_coarse.cpp#L55-L215
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/block_orthogonalize.hpp#L54-L95
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/coarse_op_preconditioned.in.cu#L162-L179
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/transfer.cpp#L145-L167
 observed: "2026-09-21"
 observed_on:
   software:
@@ -71,6 +73,13 @@ an **empty body**. So `diracCoarseResidual`, `diracCoarseSmoother` and
 `diracCoarseSmootherSloppy` are three operators over **one** set of coarse links, not three
 sets. With MMA, `need_aos_gauge_copy` adds exactly **one** MILC-order copy of each field,
 not two.
+
+`[source]` Merge `c1224c588` (PR #1540) changed two allocations this page counts, and the
+counts above were not re-derived at it. Building `Yhat` on the device now always copies its
+input `X`, because the batched inversion overwrites it, where an input already in MILC order
+was previously used in place. And an MMA transfer holds its vectors as one field in the MMA
+order, replacing the native-order field while MMA is on. Re-read both before relying on a
+setup high-water figure at a build from that merge.
 
 ## Which operator a level gets depends on the level below it
 

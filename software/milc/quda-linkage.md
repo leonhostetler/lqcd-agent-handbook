@@ -7,8 +7,8 @@ evidence: experiment
 sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Makefile
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Make_template_scidac
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/CMakeLists.txt#L516-L520
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/CMakeLists.txt#L529-L532
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt#L518-L522
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt#L531-L534
   - a controlled NVHPC 26.9 link through Open MPI 5.0.11's mpicc on Horizon, and the dynamic section of a ks_spectrum_hisq linked there, 2026-10-21
   - controlled links with nvc and with Open MPI 5.0.11's mpicc over NVHPC 26.9 on Horizon, with -Wl,--disable-new-dtags, and mpicc --showme:link, 2026-10-24
 observed: "2026-10-21"

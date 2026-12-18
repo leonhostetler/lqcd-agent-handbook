@@ -5,15 +5,17 @@ scope: [software:quda]
 load_when: Choosing a rank grid or rank ordering, comparing decompositions of equal volume, or explaining why two decompositions with identical total halo differ in speed.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/communicator_quda.h
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/comm_quda.h
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/communicator_stack.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/communicator_quda.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/comm_quda.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/communicator_stack.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/communicator_quda.h#L328-L425
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/targets/cuda/comm_target.cpp#L253-L306
   - operator's screened decomposition records
 observed: "2026-09-21"
 observed_on:
   software:
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 ---
 
@@ -27,20 +29,30 @@ rank-to-node mapping, not by the rank grid alone.
 ## QUDA decides the path per direction, by hostname
 
 `comm_peer2peer_enabled(dir, dim)` is a per-direction, per-dimension flag. It is set during
-communicator initialisation, and the test is a hostname comparison against the neighbour rank
-followed by a device-accessibility check:
+communicator initialisation. In every build but one configured with `-DQUDA_MNNVL=ON` (below), the
+test is a hostname comparison against the neighbour rank followed by a device-accessibility check:
 
 ```cpp
 // if the neighbors are on the same [host]
 if (!strncmp(hostname, &hostname_recv_buf[QUDA_MAX_HOSTNAME_STRING * neighbor_rank], ...)) {
   bool can_access_peer = comm_peer2peer_possible(gpuid, neighbor_gpuid);
   int access_rank = comm_peer2peer_performance(gpuid, neighbor_gpuid);
-  if ((can_access_peer && access_rank <= enable_p2p_max_access_rank) || gpuid == neighbor_gpuid) {
+  // same_island is true unless the test variable QUDA_TEST_P2P_ISLANDS is set (from merge 8a9f5ead7)
+  if (same_island && ((can_access_peer && access_rank <= enable_p2p_max_access_rank) || gpuid == neighbor_gpuid)) {
     peer2peer_enabled[dir][dim] = true;
 ```
 
 So each of a rank's eight neighbours is independently on the peer-to-peer path or the fabric path,
 and the decision is a property of **where that neighbour's rank was placed**.
+
+`[source]` **A `QUDA_MNNVL` build decides differently.** From merge `200cc07d5` (PR #1667), a CUDA
+build configured with `-DQUDA_MNNVL=ON` skips the hostname test: every neighbour other than the
+rank itself is a peer-to-peer candidate, and a candidate is kept only if the two ranks can map each
+other's halo buffers through CUDA Fabric handles in both directions. A link that fails is disabled
+with `Disabling peer-to-peer access to rank ... because the ... remote mapping is not
+bidirectional`. The split between the peer-to-peer and fabric paths is then set by Fabric
+reachability, not by which ranks share a node, so the geometry below does not say which faces leave
+the peer-to-peer path in such a build. No stack in this catalogue is an MNNVL build.
 
 ### Restricting device visibility breaks this test, and the MPS flag makes it worse
 
@@ -88,16 +100,16 @@ recommended response, and the recipe — measured at two nodes, untested at scal
 not yet the recommendation — with its one attachment pitfall are in
 [`../../../machines/perlmutter/gpu-aware-mpi-device-context.md`](../../../machines/perlmutter/gpu-aware-mpi-device-context.md).
 
-**Evidence:** source at the observed revision, where `QUDA_ENABLE_MPS` occurs once in the whole
-tree. One operator observation of *worse* performance under the flag is consistent with this
-mechanism and is not independent confirmation of it.
+**Evidence:** source at the observed revision, where `QUDA_ENABLE_MPS` is read once in the whole
+tree; from merge `8a9f5ead7` a test's header comment also names it. One operator observation of
+*worse* performance under the flag is consistent with this mechanism and is not independent
+confirmation of it.
 
 **Sharing a node is necessary and not sufficient.** The accessibility check can still fail, the
 access rank must be within `enable_p2p_max_access_rank`, and the whole mechanism is off when
-`enable_p2p` is false. There is also an explicit guard that suppresses one direction of a
-bidirectional pair when a dimension holds exactly two ranks. Do not infer the path from the
-placement alone when it matters — the correctness consequences of the two paths differ, and
-[`../development.md`](../development.md) owns that hazard.
+`enable_p2p` is false. Do not infer the path from the placement alone when it matters — the
+correctness consequences of the two paths differ, and [`../development.md`](../development.md) owns
+that hazard.
 
 ## The geometry that follows
 
@@ -107,8 +119,7 @@ Let a node hold some number of consecutive ranks in each direction. Then, per di
 - a direction in which a node holds **more than one** rank keeps the interior exchanges on-node and
   sends only the two boundary faces off-node; and
 - a direction in which **every** rank of the communicator lives on one node sends **neither** face
-  off-node, because the periodic wrap lands on the same node. This is the case QUDA's
-  two-rank guard above is about.
+  off-node, because the periodic wrap lands on the same node.
 
 **The consequence is that the rank ordering is a performance parameter, not bookkeeping.** Holding
 the rank grid fixed and changing which ranks are co-located changes the off-node face set, and

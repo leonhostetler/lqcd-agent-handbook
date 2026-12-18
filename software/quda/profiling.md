@@ -5,21 +5,22 @@ scope: [software:quda]
 load_when: Interpreting QUDA kernel names, call counts, launch geometry, or duration spread in a GPU profile.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/targets/cuda/kernel.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/tunable_nd.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/kernels/dslash_staggered.cuh
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/tune_quda.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/tune.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/targets/cuda/kernel.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/tunable_nd.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/kernels/dslash_staggered.cuh
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/tune_quda.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/tune.cpp
   - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/hisq_paths_force_quda.cu
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/multi_blas_quda.cu
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/interface_quda.cpp#L6196-L6286
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/timer.cpp#L42
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/timer.h#L142
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/hisq_paths_force.hpp#L123-L133
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multi_blas_quda.hpp
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L6287-L6377
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/timer.cpp#L42
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/timer.h#L142
   - operator's screened QUDA-contraction runs and timer accounting (Horizon, 2026-10-09)
 observed: "2026-10-09"
 observed_on:
   software:
-    quda: {commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc, branch: develop}
+    quda: {commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1, branch: develop}
 ---
 
 # Reading a QUDA kernel in a GPU profile
@@ -157,13 +158,13 @@ differing only in `aux` are indistinguishable in a profile, so the tunecache the
 remains the thing that settles it; [`internals/autotuning.md`](internals/autotuning.md) owns
 how to read it.
 
-**The HISQ force kernels are where this gap is widest, and they are the worked example to
-reach for.** `hisq_paths_force_quda.cu` appends the path directions to the `aux` string —
-`,sig=±<dim>`, then `,mu=±<dim>`, then `,lepage` or `,nu=`/`,nu_next=` — so every combination of
-path directions is its own tune key, tuned independently, free to land on its own `block.x`.
-The demangled name is identical across all of them, because the directions enter the kernel as
-`int` template parameters on the functor's `Param` rather than as anything the mangling
-distinguishes.
+**The HISQ force kernels are where this gap is widest, and they are the worked example to reach
+for.** `hisq_paths_force_quda.cu` (`lib/hisq_paths_force.hpp` from merge `016b02c97`) appends the
+path directions to the `aux` string — `,sig=±<dim>`, then `,mu=±<dim>`, then `,lepage` and
+`,mu_next=`, or `,nu=`/`,nu_next=` — so every combination of path directions is its own tune key,
+tuned independently, free to land on its own `block.x`. One demangled name still covers many of
+them: only each direction's sign is an `int` template parameter on the functor's `Param`, which the
+name shows, while the dimensions are runtime members of the argument, which it does not.
 
 The scale is the part worth carrying: on one observed tunecache a single demangled
 `AllFiveAllSevenLinkForce` name covered **480 tune keys across five distinct `block.x` values**,

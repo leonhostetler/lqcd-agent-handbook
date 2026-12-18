@@ -5,82 +5,87 @@ scope: [software:quda, software:milc, solver:multigrid, fermion:staggered]
 load_when: Selecting, configuring, sizing, debugging, or validating QUDA staggered multigrid through MILC.
 evidence: source
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/CMakeLists.txt
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/CMakeLists.txt
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/milc_interface_internal.hpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/include/multigrid.h
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/solver.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/solve.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/transfer.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/block_orthogonalize.in.cu
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/multigrid.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/coarse_op.cuh
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/interface_quda.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/milc_interface.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/milc_interface_internal.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/CMakeLists.txt
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/CMakeLists.txt
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/milc_interface_internal.hpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/multigrid.h
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solve.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/transfer.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/block_orthogonalize.hpp#L86-L95
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/coarse_op.cuh
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/CMakeLists.txt#L34-L48
   - https://github.com/milc-qcd/milc_qcd/blob/ab5011f5722dd423c9c459dea312ad0b6d565f45/CMakeLists.txt#L207-L265
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/mat_invert.c
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface.cpp#L2405-L2434
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface.cpp#L2329-L2343
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface.cpp#L2440-L2460
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/milc_interface_internal.hpp#L42
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/interface_quda.cpp#L2957-L3058
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L72-L197
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L199-L232
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L340-L365
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L436-L470
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface_internal.cpp#L315
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface_internal.cpp#L495
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L185
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L745-L780
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/coarse_op_mma_launch.h#L338-L356
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface_internal.cpp#L63-L68
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface_internal.cpp#L104-L105
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface_internal.cpp#L500-L510
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L600-L622
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L1227-L1263
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L1466-L1470
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/vector_io.cpp#L86-L133
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/eigensolve_quda.cpp#L256-L265
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/milc_interface_internal.hpp#L270-L291
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface_internal.cpp#L52-L84
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface_internal.cpp#L367-L379
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/milc_interface_internal.cpp#L498
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L540-L548
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/multigrid.cpp#L670-L693
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/invert_quda.h#L780-L822
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/include/invert_quda.h#L641
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/solver.cpp#L80-L155
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/solver.cpp#L262-L282
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L2318-L2347
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L2242-L2256
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp#L2353-L2373
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/milc_interface_internal.hpp#L45
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L2994-L3095
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L73-L202
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L204-L237
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L341-L366
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L437-L471
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L350
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L530
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L190
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L737-L772
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/coarse_op_mma_launch.h#L338-L356
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L66-L71
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L107-L108
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L535-L545
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L602-L619
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L1285-L1321
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L1553-L1557
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/vector_io.cpp#L86-L133
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eigensolve_quda.cpp#L295-L304
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/milc_interface_internal.hpp#L273-L294
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L55-L87
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L402-L414
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L533
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L541-L549
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L667-L690
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/invert_quda.h#L824-L866
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/invert_quda.h#L685
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp#L83-L158
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp#L265-L285
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/mat_invert.c#L619-L664
   - https://github.com/milc-qcd/milc_qcd/commit/db6adc7d7bdc58910b58ff6fbca10e055a86c216
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/setup.c#L559-L577
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/ks_spectrum/setup.c#L748-L826
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/generic_ks/mat_invert.c#L645-L656
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/milc_interface_internal.cpp#L155-L158
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/milc_interface_internal.cpp#L463-L470
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/multigrid.cpp#L653-L660
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/include/invert_quda.h#L1381-L1403
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/dirac_coarse.cpp#L570-L579
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/solver.cpp#L262-L306
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/inv_gcr_quda.cpp#L205-L211
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/eigensolve_quda.cpp#L257-L265
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/check_params.h#L1084-L1088
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/include/milc_interface_internal.hpp#L38-L39
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/milc_interface_internal.cpp#L42-L43
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/milc_interface_internal.cpp#L263-L264
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/multigrid.cpp#L467-L468
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/staggered_kd_build_xinv.cu#L208-L250
-  - https://github.com/lattice/quda/blob/ba501e4f8c661a84e73ac0f50ab56bfecbcdd28e/lib/staggered_kd_reorder_xinv.cu#L82-L86
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/solver.cpp#L400-L422
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/inv_gcr_quda.cpp#L305
-  - https://github.com/lattice/quda/blob/00c7ef33dacadfb94860e3ca1cc06862926182dc/lib/inv_gcr_quda.cpp#L346-L349
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L161-L164
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L498-L505
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L650-L657
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp#L666-L689
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/dirac_coarse.cpp#L578-L587
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp#L265-L309
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_gcr_quda.cpp#L207-L213
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/eigensolve_quda.cpp#L296-L304
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/check_params.h#L1106-L1110
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/include/milc_interface_internal.hpp#L41-L42
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L45-L46
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L269-L270
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp#L468-L469
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/staggered_kd_build_xinv.cu#L209-L251
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/staggered_kd_reorder_xinv.cu#L82-L86
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp#L403-L425
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_gcr_quda.cpp#L307
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_gcr_quda.cpp#L348-L351
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_gcr_quda.cpp#L350-L351
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/inv_ca_gcr.cpp#L150
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/transfer.cpp#L145-L167
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/include/quda.h#L688-L689
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/milc_interface_internal.cpp#L275-L325
 observed: "2026-10-09"
 observed_on:
   software:
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
       commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
@@ -139,18 +144,18 @@ build coarse link fields.
 
 **`dagger_approximation` changes how the KD block inverse is built, not the hierarchy's shape.**
 With optimized KD the KD-transformed level applies the inverse of the fine operator's
-Kähler–Dirac block (`lib/multigrid.cpp:467-468`), and every coarser operator is built from that
+Kähler–Dirac block (`lib/multigrid.cpp:468-469`), and every coarser operator is built from that
 level. The default is `false` in both QUDA
-(`lib/check_params.h:1084-1088`) and the MILC interface
-(`include/milc_interface_internal.hpp:39`; parsed at `lib/milc_interface_internal.cpp:42-43`,
-passed on at lines 263-264): the inverse is built by a batched matrix inversion in single
-precision (`lib/staggered_kd_build_xinv.cu:208-233`). `dagger_approximation true` copies the block
+(`lib/check_params.h:1106-1110`) and the MILC interface
+(`include/milc_interface_internal.hpp:42`; parsed at `lib/milc_interface_internal.cpp:45-46`,
+passed on at lines 269-270): the inverse is built by a batched matrix inversion in single
+precision (`lib/staggered_kd_build_xinv.cu:209-234`). `dagger_approximation true` copies the block
 `X` in its place, rescaled by `1/(4 (max|X|^2 + m^2))` so that its norm matches the inverse's in
 the free field (`lib/staggered_kd_reorder_xinv.cu:82-86`): a scaled `X^dagger` standing in for
-`X^-1`. The field has the same geometry either way (`lib/staggered_kd_build_xinv.cu:250`), so
+`X^-1`. The field has the same geometry either way (`lib/staggered_kd_build_xinv.cu:251`), so
 the approximation saves only the one-time inversion in setup. QUDA logs
-`Using the dagger approximation to Xinv` at verbose level when it is on (line 239), which
-confirms the executed path. `[source]` at `ba501e4f8`. Call `false` the true KD inverse, not an
+`Using the dagger approximation to Xinv` at verbose level when it is on (line 240), which
+confirms the executed path. `[source]` at `c1224c588`. Call `false` the true KD inverse, not an
 "exact dagger": setting it restores QUDA's default rather than selecting a special mode.
 
 The parameter file controls level count, preconditioner precision, KD transfer type,
@@ -216,6 +221,16 @@ observed memory path it can retain extra MILC-order/AoS coarse-gauge copies and 
 It is independent of active multi-right-hand-side batch width: `use_mma = true` does not
 mean multiple sources, and a batch-width setting does not by itself enable MMA.
 
+`[source]` Merge `c1224c588` (PR #1540) reworked this path. `QudaMultigridParam` gained a
+per-level `collapse_mrhs` flag, which packs a batch of right-hand sides into one wider coarse
+field and requires the MMA dslash on that level and the MMA transfer on the level above; the
+MILC interface sets it only from the environment variable `QUDA_MILC_MG_COLLAPSE_MRHS`
+([`../runtime-environment.md`](../runtime-environment.md)), which no stack here has run. An
+MMA transfer now keeps its vectors in one field of the MMA order in place of the native-order
+field, which was previously its only copy. Because the struct grew, a MILC built against
+earlier QUDA headers must be recompiled, not relinked. Every `use_mma` memory and throughput
+observation in this handbook predates the merge.
+
 ## Reuse, updates, and cleanup
 
 MILC stores the MG object in one static process-global `mg_preconditioner` pointer.
@@ -227,7 +242,7 @@ same code path that created the hierarchy, so the first solve after setup always
 update at unchanged links and mass. From merge `db6adc7d` (PR #100, 2026-10-06) the create
 consumes the signal and the first solve runs no update, announced by
 `fresh-link signal consumed by hierarchy creation; no first-solve MG update`. `[source]` at
-QUDA `00c7ef33d` / MILC `6b9b8a06` and `a5f8f9fa`. Which kind is decided by the
+QUDA `c1224c588` / MILC `6b9b8a06` and `a5f8f9fa`. Which kind is decided by the
 `mg_rebuild_type` argument MILC passes, and the two are not a "cheap" and "thorough" version of
 one thing:
 
@@ -245,24 +260,23 @@ one thing:
   the MILC interface hard-codes `setup_maxiter_refresh` to zero, so the refresh branch is dead.
   What it does with a resident coarsest eigenspace depends on the coarsest solver; see below.
 
-**A full update keeps the coarsest eigenspace only when the coarsest solver is not a
-normal-equation wrapper.** `[source]` at QUDA `00c7ef33d`. The MILC interface sets
-`preserve_deflation` true unconditionally (`milc_interface_internal.cpp:498`). On a full update
-`MG::reset` destroys the coarse solver, extracting its deflation space first when
-`deflationSpaceSize()` is nonzero (`multigrid.cpp:540-548`), and the rebuilt solver takes it back
-and recomputes only the eigenvalues in a one-iteration dummy solve (`:670-693`). That size query
-is not virtual: it reads the outer solver object's own vector list (`invert_quda.h:641`). `gcr`,
-`ca-gcr`, `cacg` and `bicgstab-l` are direct solvers and preserve the space. `cgnr`, `ca-cgnr` and
-`cg3nr` are all built as one wrapper that holds an inner solver (`solver.cpp:86-88`, `:153-155`;
-`invert_quda.h:822`), so the query returns zero, nothing is extracted, and the rebuilt solver's
-dummy solve reconstructs the space (`solver.cpp:262-282`): it reloads the coarsest
-`mg_vec_infile` when one is named and otherwise **reruns the whole coarsest eigensolve**. The
-`cgne` forms are built the same way and are affected by the same construction. `[observed]` once
-for `cgnr` with a vector file: the file was read again inside the full update, with no
-extract or transfer line in the log; the no-file rerun is read from source. **Actionable
-consequence:** with a normal-equation coarsest solver, price every full update as a coarsest
-reload or a fresh eigensolve, and prefer a thin-update policy, or a direct coarsest solver, where
-full updates recur.
+**A full update keeps the coarsest eigenspace only when the coarsest solver is not a normal-equation
+wrapper.** `[source]` at QUDA `c1224c588`. The MILC interface sets `preserve_deflation` true
+unconditionally (`milc_interface_internal.cpp:533`). On a full update `MG::reset` destroys the
+coarse solver, extracting its deflation space first when `deflationSpaceSize()` is nonzero
+(`multigrid.cpp:541-549`), and the rebuilt solver takes it back and recomputes only the eigenvalues
+in a one-iteration dummy solve (`:668-690`). That size query is not virtual: it reads the outer
+solver object's own vector list (`invert_quda.h:685`). `gcr`, `ca-gcr` and `bicgstab-l` are direct
+solvers and preserve the space. `cgnr` and `ca-cgnr` (and `cg3nr`, which the MILC parser does not
+accept) are all built as one wrapper that holds an inner solver (`solver.cpp:89-91`, `:156-158`;
+`invert_quda.h:866`), so the query returns zero, nothing is extracted, and the rebuilt solver's
+dummy solve reconstructs the space (`solver.cpp:265-285`): it reloads the coarsest `mg_vec_infile`
+when one is named and otherwise **reruns the whole coarsest eigensolve**. The `cgne` forms are built
+the same way and are affected by the same construction. `[observed]` once for `cgnr` with a vector
+file: the file was read again inside the full update, with no extract or transfer line in the log;
+the no-file rerun is read from source. **Actionable consequence:** with a normal-equation coarsest
+solver, price every full update as a coarsest reload or a fresh eigensolve, and prefer a thin-update
+policy, or a direct coarsest solver, where full updates recur.
 
 **The full update's KD rebuild is a memory transient in the steady-solve phase**, sized in
 [`staggered-memory.md`](staggered-memory.md); it has been observed to be the allocation that fails
@@ -304,8 +318,7 @@ vectors across a placement change.
 <a id="vector-files"></a>
 ### Saving and loading the hierarchy's vectors
 
-The MG parameter file names the files level by level `[source]` at QUDA `00c7ef33`, and the
-files involved are unchanged at `ba501e4f`:
+The MG parameter file names the files level by level `[source]` at QUDA `c1224c588`:
 
 - `mg_vec_outfile <L> <prefix>` saves level `L`'s near-null vectors when that level's
   generation ends, to `<prefix>_level_<L>_nvec_<n>`, where `n` is the file's `nvec <L>`.
@@ -322,7 +335,7 @@ files involved are unchanged at `ba501e4f`:
   solver clones its deflation space from that source, and the MILC MG path sets
   `io_parity_inflate` false, so the save writes the vectors as they are. Under `direct` both
   the space and the file cover both parities. Size a vector bank and its write time from the
-  parity actually solved. Read at `ba501e4f`. Observed once, in a four-level partfile save: the
+  parity actually solved. Read at `c1224c588`. Observed once, in a four-level partfile save: the
   coarsest file was exactly half the both-parity byte count, while levels 1 and 2 matched
   theirs to within QIO headers.
 - **The coarsest level's file format comes from `deflate_vec_partfile`; `mg_vec_partfile` on
@@ -387,7 +400,7 @@ size was instantiated. A batch padded up to an instantiated width can stall at Q
 `00c7ef33d`; see [the padded-batch stall](staggered-multigrid/diagnostics.md#padded-batch-stall).
 
 **The active width is the parameter file's `block_solver_batch_size`, and a value of `1` silently
-unblocks.** `[source]` at QUDA `00c7ef33d`, unchanged at `2e7dd818`: `qudaInvertMsrcMG` solves a
+unblocks.** `[source]` at QUDA `c1224c588`: `qudaInvertMsrcMG` solves a
 multi-source set in consecutive batches of that many right-hand sides, and `-1`, the default when
 the line is absent, means the whole set in one batch (`lib/milc_interface.cpp`,
 `include/milc_interface_internal.hpp`). The single-source entry point calls the same function with
@@ -459,7 +472,7 @@ Additional hard constraints include:
   cost, which scales as `(2*nvec)^2`, is the other.
 
   **That colour rule is necessary, not sufficient: the coarse-to-coarse build is
-  instantiated per colour PAIR.** `[source]` at QUDA `00c7ef33d`,
+  instantiated per colour PAIR.** `[source]` at QUDA `c1224c588`,
   `lib/coarse_op_mma_launch.h`: a coarse operator built from an already-coarse level has
   MMA kernels only for the (fine colour, coarse colour) pairs `6->6, 24->24, 24->32,
   24->64, 24->96, 32->32, 32->64, 64->64, 64->96, 96->96`, and every other pair reaches a
@@ -630,7 +643,7 @@ tunables.
 
 ### `verify_results` is a correctness gate on the transfer, and it costs memory and time
 
-MILC's `verify_results` sets QUDA's `run_verify`. `[source]` at QUDA `00c7ef33d`. When it is
+MILC's `verify_results` sets QUDA's `run_verify`. `[source]` at QUDA `c1224c588`. When it is
 true, `MG::verify` runs at every level except the coarsest, **after** that level's sub-hierarchy
 exists — so the level-1 pass runs **last** in setup — and again on every full update. It checks
 that restriction then prolongation reproduces the near-null vectors, that a random coarse vector
@@ -658,10 +671,10 @@ across any pair being compared. Pricing is in
 
 ### A misspelled solver name is not rejected when the file is read
 
-`[source]` at QUDA `00c7ef33d`. The MILC-interface parser maps `setup_inv`, `coarse_solver` and
-`smoother` names through one lookup (`milc_interface_internal.cpp:52-84`) whose final branch
+`[source]` at QUDA `c1224c588`. The MILC-interface parser maps `setup_inv`, `coarse_solver` and
+`smoother` names through one lookup (`milc_interface_internal.cpp:55-87`) whose final branch
 returns `QUDA_INVALID_INVERTER` for any string it does not know, with no message
-(`milc_interface_internal.hpp:270-291`). A misspelled name therefore leaves the parse silently;
+(`milc_interface_internal.hpp:273-294`). A misspelled name therefore leaves the parse silently;
 what the setup then does with an invalid type is not established here. **Actionable
 consequence:** check every solver name against the accepted list in that lookup before a run,
 and confirm from QUDA's per-level solver report in the log that each level runs the solver
@@ -669,14 +682,15 @@ the file names.
 
 ### A CA coarse solver's `maxiter` and basis size jointly select its execution mode
 
-`coarse_solver_maxiter` and `coarse_solver_ca_basis_size` are not independent knobs. For a
-coarse CA solver, QUDA sets `fixed_iteration` when
-`param.sloppy_converge && n_krylov == param.maxiter && !param.compute_true_res`, where the
-local `n_krylov` comes from the solver parameter field `Nkrylov`. The multigrid setup
-already forces `sloppy_converge` true and `compute_true_res` false for **every** coarse
-solver, so the condition reduces to **`Nkrylov == maxiter`** — and at level `l` the
-multigrid setup assigns `Nkrylov` from the MILC key `coarse_solver_ca_basis_size` and
-`maxiter` from `coarse_solver_maxiter`.
+`coarse_solver_maxiter` and `coarse_solver_ca_basis_size` are not independent knobs. For a coarse CA
+solver, QUDA sets `fixed_iteration` when `param.sloppy_converge && n_krylov == param.maxiter &&
+!param.compute_true_res`, where the local `n_krylov` comes from the solver parameter field
+`Nkrylov`. The multigrid setup already forces `sloppy_converge` true and `compute_true_res` false
+for **every** coarse solver (from merge `c1224c588` the test reads the solver's own copy of
+`compute_true_res`, taken from the parameters when the solver is constructed, to the same effect),
+so the condition reduces to **`Nkrylov == maxiter`** — and at level `l` the multigrid setup assigns
+`Nkrylov` from the MILC key `coarse_solver_ca_basis_size` and `maxiter` from
+`coarse_solver_maxiter`.
 
 Under `fixed_iteration` the solver stops being a restarted convergent solver and becomes a
 **fixed-degree polynomial preconditioner**: it computes no residual norm and applies no
@@ -696,10 +710,10 @@ type, and a solver-name change alone can silently change it too. QUDA emits an
 approximate-lambda-max line only on the Chebyshev branch, so the **absence** of that line
 is how to confirm the power branch actually executed.
 
-**The smoother has the same switch on a different key.** `[source]` at QUDA `00c7ef33d`: a
+**The smoother has the same switch on a different key.** `[source]` at QUDA `c1224c588`: a
 `ca-gcr` smoother gets a power basis only while both `nu_pre` and `nu_post` are at most `8`,
 and a Chebyshev basis with its lower bound fixed at zero otherwise
-(`milc_interface_internal.cpp:367-379`). Raising one level's `nu_pre` or `nu_post` past `8`
+(`milc_interface_internal.cpp:402-414`). Raising one level's `nu_pre` or `nu_post` past `8`
 therefore changes the smoother's basis as well as its sweep count, which is not visible in a
 parameter-file diff; attribute such a change to the pair.
 
@@ -763,9 +777,12 @@ than assuming the returned scalar describes every right-hand side.
 
 <a id="batched-gcr"></a>
 **A batched GCR iterates until its slowest right-hand side converges, at every level.** `[source]` at QUDA
-`00c7ef33d`, unchanged at `2e7dd818`: `Solver::convergence` returns false while any right-hand side is above its
-tolerance (`lib/solver.cpp:400-422`), GCR iterates on that test (`lib/inv_gcr_quda.cpp:305`), and its solution-update
-and restart decisions read the first system only (`:346-349`). The coarse GCR solves inside a blocked outer solve are
+`c1224c588`: `Solver::convergence` returns false while any right-hand side is above its
+tolerance (`lib/solver.cpp:403-425`), GCR iterates on that test (`lib/inv_gcr_quda.cpp:307`), and its solution-update
+and restart decisions read the first system only through `2e7dd818` (now `:348-351`). From merge `c1224c588`
+(PR #1540) the convergence half
+of that update test compares the whole residual vector with the whole target vector, and only the reliable-update
+half, the `delta` ratio, still reads the first system. The coarse GCR solves inside a blocked outer solve are
 batched the same way, so every right-hand side is solved to at least its `coarse_solver_tol` and all but the slowest
 past it: a batched coarse call prints one iteration count for every `n = <j>`, with different reached residuals. A
 blocked solve's preconditioner is therefore slightly stronger than the one-RHS one. `[observed]` once, on a four-level

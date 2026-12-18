@@ -5,9 +5,9 @@ scope: [software:quda, software:milc, fermion:staggered]
 load_when: Choosing among plain CG, deflated CG, and multigrid for a MILC staggered workload with a stated compatible-solve count.
 evidence: inferred
 sources:
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/milc_interface.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/solver.cpp
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/multigrid.cpp
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/milc_interface.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/solver.cpp
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/multigrid.cpp
   - https://github.com/leonhostetler/lqcd-agent-handbook/blob/7abade7bc3a2c1ca6ce33027dca2691970cbcbb2/machines/perlmutter/stacks/quda-cuda13-mg-staggered-2026q3/stack.yaml
   - https://github.com/leonhostetler/lqcd-agent-handbook/blob/e3231ea22d190127499eb35d8f8758020f79e5c9/machines/deltaai/stacks/quda-cuda12-milc-cg-2026q4/stack.yaml
   - https://github.com/leonhostetler/lqcd-agent-handbook/blob/e3231ea22d190127499eb35d8f8758020f79e5c9/machines/deltaai/stacks/milc-cuda12-quda-ks-spectrum-2026q4/stack.yaml
@@ -18,7 +18,7 @@ observed: "2026-10-07"
 observed_on:
   software:
     quda:
-      commit: f2df42ac4caa0cd51b96b01006a1c25c8d753425
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
     milc:
       commit: a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785

@@ -18,9 +18,9 @@ sources:
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/Makefile#L145-L180
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/wilson_flow/test/wilson_flow_bbb.symanzik.2.sample-in
   - https://github.com/milc-qcd/milc_qcd/blob/a5f8f9fa2b473abb2cf2b4465a34ae4b71c5e785/wilson_flow/test/wilson_flow_bbb.symanzik.2.sample-out
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/CMakeLists.txt#L25-L39
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/interface_quda.cpp#L899-L948
-  - https://github.com/lattice/quda/blob/b6998853f6b605e22d67ea2ddfa3cab0d752679a/lib/interface_quda.cpp#L5385-L5481
+  - https://github.com/lattice/quda/blob/c1224c5881a3cd947952de7ebf817319b9a6af61/lib/CMakeLists.txt#L25-L39
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L907-L956
+  - https://github.com/lattice/quda/blob/1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1/lib/interface_quda.cpp#L5488-L5584
 observed: "2026-10-09"
 observed_on:
   software:
@@ -28,7 +28,7 @@ observed_on:
       commit: ab5011f5722dd423c9c459dea312ad0b6d565f45
       branch: develop
     quda:
-      commit: 00c7ef33dacadfb94860e3ca1cc06862926182dc
+      commit: 1739a0b6b6a0c7ad7e89183da25fe734f8e74dc1
       branch: develop
 ---
 
@@ -236,8 +236,8 @@ unit or gauge-configuration workflow, not by the single process-level `RUNNING C
 ## Coverage
 
 The CPU and QUDA source claims were read at upstream MILC `6b9b8a06` and re-read at `a5f8f9fa`
-on `develop`, where the cited `wilson_flow` sources are unchanged, and at QUDA `b6998853` and
-`00c7ef33d` on `develop`. The DeltaAI stack compiled both
+on `develop`, where the cited `wilson_flow` sources are unchanged, and at QUDA `b6998853`,
+`00c7ef33d` and `c1224c588` on `develop`. The DeltaAI stack compiled both
 `wilson_flow` and `wilson_flow_bbb` and ran one short four-rank `wilson_flow_bbb` workload through
 QUDA with a Wilson action, a QIO reload, two steps, finite output rows, and normal application and
 scheduler completion.
