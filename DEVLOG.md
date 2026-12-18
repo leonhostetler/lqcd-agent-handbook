@@ -9416,3 +9416,51 @@ still untried. The accounting query uses fields the installed Slurm accepted onc
 
 **Not checked by any test.** That the command app is the documented one: the tool cannot see
 what an app does, only its name.
+
+## 2026-12-18 — The IRI route tool builds the job specification (R.4 for Aurora, R.5)
+
+**What changed.** New operational tool `tools/remote-iri.py` (runner `tools/run-remote-iri`,
+`tests/test_remote_iri.py`): `job`, `checksum` and `submit` through a facility's IRI API.
+`tools/submission-guard.py` gains `directive_prefix_for` and knows the tool by name. The schema
+admits `files_resource`; Aurora's access entry gains it, `resource` and `grants`.
+`conventions/remote-machines.md` and `ARCHITECTURE.md` replace "show the operator the
+specification" with "never write one"; Aurora's `remote-access.md` documents the tool;
+`ROADMAP.md` gains R.7.
+
+**Rulings (operator, 2026-12-18).** The tool generates the job specification from the checked
+script's directives and accepts no hand-written one; it prints the specification and needs no
+approval per submission; the command route becomes its own tool, so that submission works
+under any Python; the endpoint is named by a variable. And: Aurora's routes are to be revisited
+as the IRI API changes, aiming at a pure IRI route in place of Globus Compute (R.7).
+
+**Why generation and not a check.** R.5 asked for a check of a specification against its
+script. Two statements of one request need a check for ever; one statement needs none. The
+earlier Aurora job carried no directives at all and kept its account and walltime in a JSON
+file beside the script, where the checker's directive checks could not see them and reported
+them skipped. With the directives in the script, the checker reads them, and the tool is the
+only writer of the specification.
+
+**What is translated.** The eight things the one accepted job stated: account, queue, name,
+node count, walltime, filesystems, and the two output paths. Anything else is refused by
+name, including `-j` and a `select` with chunk resources, because a directive left out of the
+specification is a request the scheduler never saw. The facility adds its own placement and
+per-node selection to what it is sent; that was seen once and is not modelled.
+
+**Only the read-only half has run against the facility.** The agent's sandbox cannot use the
+ALCF token helper, so its tests are against a stand-in whose replies were written from the
+records of 2026-12-14 to 2026-12-16 and from the published interface. The operator then ran two
+calls in their own terminal: `job` on a finished job, given its bare number, returned its state
+and exit code; `checksum` on a script on Flare returned the SHA-256 of the local copy.
+**`submit` has not run against the facility**, nor has its `--check-only` form, because no
+Aurora script yet carries `#PBS` lines. Still unverified: whether a job whose script holds
+those lines behaves as one without them when run as `/bin/bash -l SCRIPT`. The first such job
+decides it, and this entry is to be amended then.
+
+**Existing statements about the same objects.** `conventions/remote-machines.md` "show the
+operator the whole specification": *amended*; it now applies only where no route tool builds
+one. `ARCHITECTURE.md` on the same: *amended*. Aurora's `remote-access.md` submission row
+(`executable`, `arguments`, account form): *confirmed* and now produced by the tool. Its note
+that the `Idempotency-Key` header is refused: *confirmed*; the tool sends none.
+
+**Not checked by any test.** That the generated specification satisfies the facility's
+published schema; that a multi-node or non-debug request is accepted.

@@ -27,7 +27,9 @@
         "remote-sfapi.py",
         "run-remote-sfapi",
         "remote-tapis.py",
-        "run-remote-tapis"
+        "run-remote-tapis",
+        "remote-iri.py",
+        "run-remote-iri"
       ],
       "frontends": {
         "claude": {

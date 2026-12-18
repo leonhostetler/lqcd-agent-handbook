@@ -92,6 +92,16 @@ def submit_command_for(machine: str) -> str:
     return str(surface["submit_command"])
 
 
+def directive_prefix_for(machine: str) -> str:
+    """The directive prefix of a profiled machine's scheduler, with its trailing space."""
+    profile = _CBS.runtime_data.machine(HANDBOOK, machine) or {}
+    kind = (profile.get("scheduler") or {}).get("type")
+    surface = _CBS.runtime_data.scheduler_surfaces(HANDBOOK)["surfaces"].get(kind) or {}
+    if not surface.get("directive_prefix"):
+        raise ValueError(f"no directive prefix is recorded for {machine}")
+    return str(surface["directive_prefix"]).rstrip() + " "
+
+
 def remote_tools() -> set[str]:
     """File names of the route tools through which a remote submission is made."""
     block = _CBS.runtime_data.handbook(HANDBOOK).get("submission_guard") or {}

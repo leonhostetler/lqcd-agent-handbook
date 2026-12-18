@@ -1566,9 +1566,11 @@ needs a script that passed the checker and the dry-run harness, modelled at its 
 target ([§batch-scripts](#batch-scripts)). The ledger and the authority records stay in the
 local working directory, which is the campaign. Where a route can submit an ordinary batch
 script by path, that route is used, because every existing check then applies unchanged. Where a
-route takes only a structured job specification, that specification is a second statement of the
-resource request which no checker reads, so it is shown to the operator in full before
-submission. And a remote submission is made only through a shipped tool, so that the guard has a
+route takes only a structured job specification, a hand-written one is a second statement of the
+resource request which no checker reads. So the route tool **builds it from the checked script's
+own directives**, prints it before sending it, and refuses a directive it cannot carry; there is
+then one statement of the request, in the file the checker and the harness read. Where no such
+tool exists, the specification is shown to the operator in full before submission. And a remote submission is made only through a shipped tool, so that the guard has a
 command to recognise; a hand-written request is not a sanctioned route. **The route tool's
 `submit` carries the tests itself and the guard repeats them**: the local script must pass the
 checker and hold a receipt modelled at a path on the machine, the copy on the machine must have

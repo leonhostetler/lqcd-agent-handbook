@@ -48,6 +48,28 @@ can read.
 
 The Globus Compute endpoint has no variable yet: no shipped tool uses it.
 
+## The route tool for the IRI API
+
+`"$LQCD_HANDBOOK/tools/run-remote-iri" aurora ACTION ...`, with
+`LQCD_REMOTE_AURORA_IRI_TOKEN_HELPER`. It needs only Python and the token helper.
+
+| Action | Does |
+|---|---|
+| `job JOBID` | the job's state and exit code; this API gives no times |
+| `checksum /REMOTE/PATH ...` | SHA-256 of files on Flare |
+| `submit SCRIPT --remote-path /REMOTE/PATH` | submit the checked script; `--check-only` stops before submitting |
+
+**Write an Aurora script with ordinary `#PBS` lines**, though a job submitted this way never
+passes through `qsub`. `submit` builds the job specification from them and sends
+`/bin/bash -l SCRIPT`, so the lines are read once, by the checker and by this tool. It carries
+`-A`, `-q`, `-N`, `-o`, `-e`, `-l walltime=`, `-l filesystems=` and `-l select=N` with a plain
+number, requires all but `-N`, and refuses anything else, `-j` and a chunked `select` included.
+The job's directory is the one the dry run was modelled at (`--job-dir-as`).
+
+Uploading, downloading and running a command are not in this tool: the IRI API here refuses
+the first two and has no call for the third (below). Until those routes have tools, use the
+facility's Globus services by hand, by the rules in `conventions/remote-machines.md`.
+
 ## Capabilities
 
 | Capability | State | Route | What was seen |

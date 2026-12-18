@@ -158,6 +158,9 @@ remote_access:
       label: ALCF IRI API (job state, submission, reading files)
       variables:
         token_helper: LQCD_REMOTE_AURORA_IRI_TOKEN_HELPER
+      resource: Aurora
+      files_resource: Flare
+      grants: [read, submit]
       base_url: https://api.alcf.anl.gov/api/v2
       helper_arguments: [get-token, iri]
       renew: run `alcf-tokens login iri` in your own terminal (about weekly)

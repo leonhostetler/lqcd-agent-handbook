@@ -146,9 +146,12 @@ What is particular to a remote machine:
   supports it.
 - **Submit an ordinary batch script by path where the route allows.** The checker and the
   dry-run receipt then cover exactly what runs.
-- **Where the route takes only a structured job specification**, no checker reads it. Show the
-  operator the whole specification before submitting, and check its account, queue, walltime,
-  node count and output paths against the script it launches.
+- **Where the route takes only a structured job specification, never write one.** Give the
+  script the scheduler's ordinary directives, so the checker reads them, and let the route tool
+  build the specification from them; it prints the specification before sending it and
+  refuses a directive it cannot carry. A specification written by hand is a second statement
+  of the request that no checker reads. On a route with no such tool, show the operator the
+  whole specification before submitting.
 - **Debit the ledger at submission and reconcile from the scheduler's accounting record**, read
   after the job ends. A record the job writes about itself still says it is running.
 

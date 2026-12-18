@@ -343,6 +343,10 @@
               "resource": {
                 "type": "string",
                 "description": "This machine's name in the route's addresses."
+              },
+              "files_resource": {
+                "type": "string",
+                "description": "The name, in the route's resource list, of the storage its file calls act on."
               }
             },
             "allOf": [
