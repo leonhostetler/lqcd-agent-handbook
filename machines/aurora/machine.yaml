@@ -160,7 +160,12 @@ remote_access:
         token_helper: LQCD_REMOTE_AURORA_IRI_TOKEN_HELPER
       resource: Aurora
       files_resource: Flare
-      grants: [read, submit]
+      files_url: https://m-829534.e5f4f1.bd7c.data.globus.org
+      files_root: /lus/flare/projects
+      files_collection: flare
+      files_token_call: "alcf_tokens.auth:get_https_authorizer"
+      files_renew: run `alcf-tokens login iri --authorize-transfer flare:https` in your own terminal
+      grants: [read, write, submit]
       base_url: https://api.alcf.anl.gov/api/v2
       helper_arguments: [get-token, iri]
       renew: run `alcf-tokens login iri` in your own terminal (about weekly)

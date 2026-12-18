@@ -9464,3 +9464,40 @@ that the `Idempotency-Key` header is refused: *confirmed*; the tool sends none.
 
 **Not checked by any test.** That the generated specification satisfies the facility's
 published schema; that a multi-node or non-debug request is accepted.
+
+## 2026-12-18 — Files on Aurora over the collection's HTTPS address (R.4)
+
+**What changed.** New operational tool `tools/remote-globus-https.py` (runner
+`tools/run-remote-globus-https`, `tests/test_remote_globus_https.py`): `put` and `get`. The
+schema admits `files_url`, `files_root`, `files_collection`, `files_token_call` and
+`files_renew` on an access entry; Aurora's IRI entry carries them and gains the `write` grant.
+Aurora's `remote-access.md` documents the tool.
+
+**Ruling (operator, 2026-12-18).** Of three ways to get a token for the collection's HTTPS
+address, borrow the token helper's interpreter, for now.
+
+**Why that needs saying.** ALCF's helper prints tokens for five services and the collection's
+HTTPS address is not among them; the working prototype imported the helper's package. An
+operational tool may not import it, so this one reads the interpreter line of the helper
+program and runs that interpreter with a three-line request for the authorisation header. The
+function it calls is the helper's own, undocumented as an interface, and is named in the
+profile so that a rename is a one-line correction. The failure for a renamed function is
+separate from the failure for an expired login and from the sandbox's read-only cache.
+
+**This is a stopgap by design.** ROADMAP R.7 has the IRI API's own upload and download replace
+it once ALCF answers them with something other than "not implemented".
+
+**One round trip has run against the facility.** The agent's sandbox cannot use the ALCF token
+helper, so its tests are against a stand-in. The operator then ran two calls in their own
+terminal: `put` uploaded a one-line file to Flare, read it back and matched its checksum; `get`
+downloaded it with the same checksum. So the borrowed interpreter yields a usable authorisation
+header, and the address mapping, `PUT` and `GET` are as the prototype used them on 2026-12-14
+and 2026-12-16. Not seen live: a file of more than a few bytes, an overwrite of an existing
+file, and each of the three failure messages.
+
+**Existing statements about the same objects.** Aurora's `remote-access.md` "Write files" row
+(Globus HTTPS, no execute permission): *confirmed*, and now a tool. Its sentence that files and
+commands had no tool: *amended*.
+
+**Not checked by any test.** That the collection's HTTPS address is still the recorded one;
+it is the facility's, and a session cannot derive it without the Globus Transfer API.

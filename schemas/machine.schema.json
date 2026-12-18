@@ -347,6 +347,29 @@
               "files_resource": {
                 "type": "string",
                 "description": "The name, in the route's resource list, of the storage its file calls act on."
+              },
+              "files_url": {
+                "type": "string",
+                "pattern": "^https://[^ ]+[^/ ]$",
+                "description": "The HTTPS address of the facility's transfer collection for this machine's storage."
+              },
+              "files_root": {
+                "type": "string",
+                "pattern": "^/",
+                "description": "The directory tree on the machine that files_url serves; a path below it maps onto the address."
+              },
+              "files_collection": {
+                "type": "string",
+                "description": "The collection's name as the facility's token helper knows it."
+              },
+              "files_token_call": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_.]*:[A-Za-z_][A-Za-z0-9_]*$",
+                "description": "module:function in the token helper's own Python package that returns an authorizer for a collection. The helper's, and liable to change."
+              },
+              "files_renew": {
+                "type": "string",
+                "description": "What the operator does when the collection refuses. Printed, never run."
               }
             },
             "allOf": [

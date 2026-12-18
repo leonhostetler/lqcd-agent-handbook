@@ -67,8 +67,31 @@ number, requires all but `-N`, and refuses anything else, `-j` and a chunked `se
 The job's directory is the one the dry run was modelled at (`--job-dir-as`).
 
 Uploading, downloading and running a command are not in this tool: the IRI API here refuses
-the first two and has no call for the third (below). Until those routes have tools, use the
-facility's Globus services by hand, by the rules in `conventions/remote-machines.md`.
+the first two and has no call for the third (below).
+
+## The route tool for files
+
+`"$LQCD_HANDBOOK/tools/run-remote-globus-https" aurora ACTION ...`, with the same variable.
+
+| Action | Does |
+|---|---|
+| `put LOCAL /REMOTE/PATH` | upload one file over the Flare collection's HTTPS address, read it back and compare checksums |
+| `get /REMOTE/PATH ... --into DIR` | download files and print each checksum |
+
+Paths are Aurora's absolute paths under the Flare projects directory, the only tree the
+collection serves. The login needs the collection's transfer consent
+(`alcf-tokens login iri --authorize-transfer flare:https`). An uploaded file has no execute
+permission, and needs none to be submitted, since a job runs it as `/bin/bash -l SCRIPT`.
+
+**This tool leans on something ALCF does not promise.** The helper's command line prints no
+token for a collection's HTTPS address; its Python package can produce one. The tool finds the
+interpreter the helper runs under and asks it, through the function named in the profile
+(`files_token_call`). If ALCF renames that function the tool says so, and the profile is where
+to correct it. It is to be replaced by the IRI API's own upload and download when ALCF
+implements them.
+
+Running a command has no tool yet: it goes through the operator's Globus Compute endpoint, by
+hand, by the rules in `conventions/remote-machines.md`.
 
 ## Capabilities
 

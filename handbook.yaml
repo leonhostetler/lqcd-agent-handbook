@@ -59,6 +59,7 @@ runtime_data:
     - tools/remote_route.py
     - tools/remote-tapis.py
     - tools/remote-iri.py
+    - tools/remote-globus-https.py
 submission_guard:
   # PreToolUse interception of the scheduler submit command: refuses a script that has not
   # passed the checker and the dry-run harness. Offer-only installer; the shim it installs
