@@ -285,7 +285,8 @@
                     "token_helper",
                     "login_directory",
                     "system",
-                    "cli"
+                    "cli",
+                    "command_app"
                   ]
                 },
                 "additionalProperties": {

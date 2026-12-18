@@ -211,8 +211,15 @@
           "label": "Tapis (login-node commands, files)",
           "variables": {
             "login_directory": "LQCD_REMOTE_VISTA_TAPIS_LOGIN",
-            "system": "LQCD_REMOTE_VISTA_TAPIS_SYSTEM"
+            "system": "LQCD_REMOTE_VISTA_TAPIS_SYSTEM",
+            "command_app": "LQCD_REMOTE_VISTA_TAPIS_COMMAND_APP"
           },
+          "grants": [
+            "read",
+            "write",
+            "command",
+            "submit"
+          ],
           "base_url": "https://tacc.tapis.io",
           "observed": "2026-12-17"
         }

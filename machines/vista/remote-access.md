@@ -38,10 +38,39 @@ seen when it was used. A row is dated by its last successful use.
 |---|---|
 | `LQCD_REMOTE_VISTA_TAPIS_LOGIN` | the directory of the stored Tapis login |
 | `LQCD_REMOTE_VISTA_TAPIS_SYSTEM` | the name of the operator's private Tapis system |
+| `LQCD_REMOTE_VISTA_TAPIS_COMMAND_APP` | the operator's command app, as `ID:VERSION` |
 
 The login directory holds either `client.json` (fields `client_id`, `client_key`) with
 `credential.json` (field `refresh_token.refresh_token`), from which a short token is made in
 memory and nothing is written, or a file `token` holding a short access token.
+
+## The route tool
+
+`"$LQCD_HANDBOOK/tools/run-remote-tapis" vista ACTION ...` covers the rows below, with the
+variables above. It needs only Python.
+
+| Action | Does |
+|---|---|
+| `run 'COMMAND'` | one command line in a login shell on a login node; refuses a scheduler submit command |
+| `put LOCAL /REMOTE/PATH` | upload one file, read it back and compare checksums; `--executable` sets the execute bit |
+| `get /REMOTE/PATH ... --into DIR` | download files and print each checksum |
+| `job JOBID` | the Slurm accounting record, with node-hours for the ledger |
+| `submit SCRIPT --remote-path /REMOTE/PATH` | submit the checked script by path; `--check-only` stops before submitting |
+
+Paths are Vista's absolute paths. `put`, `get` and the script given to `submit` must lie under
+the private system's root directory, because Tapis Files sees nothing else. Vista has no
+health call, so `submit` always stops until it is given `--operator-informed`.
+
+**The command app is the operator's to create**, once, on their own Tapis account: a `FORK`
+app in the `ZIP` runtime on the private system, whose archive holds this `tapisjob_app.sh`.
+
+```
+#!/bin/bash
+cmd=$(printf '%s' "$1" | base64 -d) || { echo "cannot decode the command"; exit 2; }
+exec bash -l -c "$cmd"
+```
+
+It runs whatever its token holder sends, as the operator. Say so when proposing it.
 
 ## Capabilities
 
@@ -64,6 +93,9 @@ system exists for Horizon or Ranch.
   directory Tapis resolves for a job on a system rooted at `/`.
 - **An app in the plain runtime is an archive holding `tapisjob_app.sh`.** Tapis unpacks it in a
   per-job directory and writes standard output to `output/tapisjob.out` there.
+- **Tapis reports a command's job as finished whatever the command returned**, with a result of
+  0, and folds error output into standard output. The route tool carries the command's own exit
+  status back; a hand-made call must do the same or it will read a failed build as a success.
 - **Each command costs a Tapis job**, so batch several steps into one call and poll logs
   through Tapis Files.
 - **A Tapis HTTP 500 has occurred on a valid request** and cleared on retry. Before retrying a

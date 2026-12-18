@@ -1058,7 +1058,7 @@ the validator, the index builders, the change-proposal harness and the test suit
 someone is maintaining the handbook and can build an environment for them
 ([§session-logging](#session-logging)'s tool Python). **Operational tools** run in every
 session, some of them inside hooks: the batch-script checker, the dry-run harness, the
-submission guard, the facility-health and remote-access status tools, a route tool that needs
+submission guard, the facility-health and remote-access status tools, the route tools that need
 no client package, and the session-logging and submission-guard checkers and installers. One
 that cannot import its parser fails exactly when it is wanted, and the submission guard fails
 closed, so a missing package on a machine blocks every submission made there.
@@ -1574,7 +1574,9 @@ command to recognise; a hand-written request is not a sanctioned route. **The ro
 checker and hold a receipt modelled at a path on the machine, the copy on the machine must have
 the same checksum, and the facility must read healthy unless the operator has been told
 otherwise. The tool's `run` and the guard both refuse a command line that invokes a scheduler's
-submit command, so a remote job has one way in whether or not the guard is installed.
+submit command, so a remote job has one way in whether or not the guard is installed. Those
+tests live once, in `tools/remote_route.py`, which every route tool calls, so no route can
+submit with a weaker set.
 
 **A command channel is part of remote access, and a remote command is a shell command.** A
 build, source acquisition and a site query have no other route. It runs on a login node as the

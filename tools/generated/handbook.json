@@ -25,7 +25,9 @@
       "installer": "tools/install-submission-guard.py",
       "remote_submit_tools": [
         "remote-sfapi.py",
-        "run-remote-sfapi"
+        "run-remote-sfapi",
+        "remote-tapis.py",
+        "run-remote-tapis"
       ],
       "frontends": {
         "claude": {

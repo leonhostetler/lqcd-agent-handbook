@@ -9371,3 +9371,48 @@ running; nothing reads it back.
 
 **Not checked by any test.** That the ledger was debited, by design. That a remote command
 stays inside a bounded directory: the tool cannot see the filesystem it acts on.
+
+## 2026-12-17 — The Tapis route tool, and one home for the tests before a submission (R.4, Vista)
+
+**What changed.** New operational tools `tools/remote-tapis.py` (runner
+`tools/run-remote-tapis`, `tests/test_remote_tapis.py`) and `tools/remote_route.py`, the module
+both route tools now share. `tools/remote-sfapi.py` is refactored onto it with no change in
+behaviour; its tests pass unaltered. `tools/submission-guard.py` gains `submit_command_for` and
+knows the new tool by name. The schema admits a `command_app` variable; Vista's access entry
+gains it and its `grants`. Vista's `remote-access.md` documents the tool and the app it needs.
+
+**Why a shared module after one tool.** The second route would otherwise have carried a copy of
+the tests a submission must pass, and the copy that drifts is the one on the route used less.
+The module holds the checker-and-receipt test, the health test and the checksum comparison;
+a route supplies only how to read a checksum on its machine and how to hand over the script.
+
+**What Tapis does with a command (seen in a live call).** A command that exited 3 came back as
+a job in state `FINISHED` with a result of `0`, and its error output was in the standard-output
+file. The prototype had printed that result as the exit status for two days. The tool wraps
+the command so that its own status is printed after a one-time marker and removed from what
+is shown; a command whose marker never appears is reported as unknown and counts as a failure.
+
+**Files go through Tapis Files, not through a command.** A checksum read by downloading takes
+seconds; one read by a command costs a Tapis job of a minute or more. So `put` verifies by
+reading back, and `submit` compares against the downloaded copy. The price is that all three
+are confined to the private system's root directory, and a path outside it is refused.
+
+**Vista has no health call**, so its `submit` always needs `--operator-informed`. That is the
+flag meaning what it says: with no notice to read, the operator is told that none can be read.
+
+**Evidence.** Live on Vista from a laptop: `run` with a non-zero exit carried back, `run`
+refusing a submit command, `put` and `get` of one small file, a refused path outside the root,
+`job` on a finished Slurm job, and `submit --check-only` on the script of a job that had run
+the day before, which matched its copy on the machine. **No submission was made**: the
+operator's ceiling for Vista was spent. The submit line itself (`sbatch` by path through the
+command app) is the one both earlier Vista jobs used.
+
+**Existing statements about the same objects.** Vista's `remote-access.md` rows for commands
+and job state: *confirmed*. Its "Each command costs a Tapis job": *confirmed*. Nothing there
+had said how the exit status travels: *added*.
+
+**Evidence limits.** One system, one app, one operator account. Tapis's own batch job type is
+still untried. The accounting query uses fields the installed Slurm accepted once.
+
+**Not checked by any test.** That the command app is the documented one: the tool cannot see
+what an app does, only its name.

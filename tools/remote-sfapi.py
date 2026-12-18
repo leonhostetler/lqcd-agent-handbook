@@ -30,46 +30,27 @@ from __future__ import annotations
 
 import argparse
 import base64
-import datetime as dt
-import hashlib
-import importlib.util
 import json
 import os
 import shlex
 import subprocess
 import sys
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 import uuid
 from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import remote_route  # noqa: E402
 import runtime_data  # noqa: E402
+from remote_route import Stop, absolute, sha256  # noqa: E402
 
 AGENT = "lqcd-agent-handbook remote-sfapi"
 CHECK = "nersc-superfacility-client"
-TIMEOUT = 60
 TOKEN_LIFE = 480                       # the service's tokens last 600 s
 RUNNING = {"new", "active", "pending", "running"}
-
-
-class Stop(Exception):
-    """The action cannot proceed; the message is for the session and the operator."""
-
-
-def sibling(filename: str):
-    spec = importlib.util.spec_from_file_location(filename.replace("-", "_")[:-3], HERE / filename)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
 
 
 class Route:
@@ -188,28 +169,7 @@ class Route:
 
 
 def http(method: str, url: str, headers: dict[str, str], data: bytes | None) -> tuple[int, Any]:
-    request = urllib.request.Request(url, data=data, method=method, headers={
-        "Accept": "application/json", "User-Agent": AGENT, **headers})
-    try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as reply:
-            code, text = reply.status, reply.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as exc:
-        code, text = exc.code, exc.read().decode("utf-8", "replace")
-    except (urllib.error.URLError, OSError) as exc:
-        host = urllib.parse.urlsplit(url).netloc
-        raise Stop(f"could not reach {host}: {getattr(exc, 'reason', exc)}. Inside an agent "
-                   "sandbox the host may need allowing; this says nothing about the machine. If "
-                   "the request was a submission, look at the queue before repeating it") from None
-    try:
-        return code, json.loads(text)
-    except json.JSONDecodeError:
-        return code, None
-
-
-def absolute(path: str, what: str) -> str:
-    if not path.startswith("/") or "\n" in path:
-        raise Stop(f"{what} must be an absolute path on the machine, got {path!r}")
-    return path
+    return remote_route.http(method, url, headers, data, AGENT)
 
 
 def remote_sha256(route: Route, path: str) -> str:
@@ -221,10 +181,7 @@ def remote_sha256(route: Route, path: str) -> str:
 
 
 def do_run(args) -> int:
-    guard = sibling("submission-guard.py")
-    if guard.find_submission(args.command, guard.submit_commands()) is not None:
-        raise Stop("refused: the command line invokes a scheduler submit command. A job is "
-                   "submitted only with this tool's `submit`, which checks the script first")
+    remote_route.refuse_submit_command(args.command)
     route = Route(args.root, args.machine, "command")
     code, out, err = route.command(args.command, args.wait)
     sys.stdout.write(out)
@@ -241,13 +198,9 @@ def do_put(args) -> int:
     except OSError as exc:
         raise Stop(f"cannot read {args.local}: {exc.strerror}") from None
     route = Route(args.root, args.machine, "write")
-    boundary = uuid.uuid4().hex
-    name = remote.rsplit("/", 1)[1]
-    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; "
-            f"filename=\"{name}\"\r\nContent-Type: application/octet-stream\r\n\r\n").encode() \
-        + data + f"\r\n--{boundary}--\r\n".encode()
+    body, content_type = remote_route.multipart(remote.rsplit("/", 1)[1], data)
     route.call("PUT", f"/utilities/upload/{route.resource}/{urllib.parse.quote(remote)}", body,
-               f"multipart/form-data; boundary={boundary}")
+               content_type)
     if args.executable:
         code, _, err = route.command("chmod u+x -- " + shlex.quote(remote), 120)
         if code != 0:
@@ -321,39 +274,11 @@ def do_job(args) -> int:
 
 def do_submit(args) -> int:
     remote = absolute(args.remote_path, "--remote-path")
-    script = args.script.resolve()
-    if not script.is_file():
-        raise Stop(f"no local script at {args.script}")
-    guard = sibling("submission-guard.py")
-    problems = guard.script_problems(script, args.machine, remote=True)
-    if problems:
-        raise Stop("submission refused for " + str(script) + ":\n" + "\n".join(
-            f"  - {p}" for p in problems) + "\n  See conventions/batch-scripts.md, 'Review before "
-            "submission', and conventions/remote-machines.md.")
+    script = remote_route.local_script_checked(args.script, args.machine)
     route = Route(args.root, args.machine, "submit")
-
-    health = sibling("facility-health.py")
-    record = (route.profile.get("remote_access") or {}).get("health")
-    try:
-        report = health.health(record, dt.datetime.now(dt.timezone.utc), TIMEOUT)
-        health.show(args.machine, report)
-        concern = None if report["healthy"] and not report["active"] else \
-            "the facility does not read healthy, or has an active outage"
-    except health.Unknown as unknown:
-        print(f"{args.machine}: UNKNOWN\n  note: {unknown}")
-        concern = "the facility's health could not be established"
-    if concern and not args.operator_informed:
-        raise Stop(f"submission refused: {concern}. Tell the operator what is printed above; "
-                   "if they still want the job submitted, repeat with --operator-informed")
-
-    here = guard.file_sha256(script)
-    there = remote_sha256(route, remote)
-    if here != there:
-        raise Stop(f"submission refused: {remote} on the machine is not the script that was "
-                   f"checked (local {here}, on the machine {there}). Upload it again with `put`")
-    print(f"checked script and the copy on the machine match: {here}")
-    if args.check_only:
-        print("check only: every condition holds; nothing was submitted")
+    if not remote_route.cleared_to_submit(args.machine, route.profile, script, remote,
+                                          lambda path: remote_sha256(route, path),
+                                          args.operator_informed, args.check_only):
         return 0
     result = route.task(route.form("POST", f"/compute/jobs/{route.resource}", isPath="true",
                                    job=remote), 180)
@@ -386,11 +311,7 @@ def main() -> int:
     job = actions.add_parser("job", help="one job's accounting record")
     job.add_argument("jobid")
     submit = actions.add_parser("submit", help="submit a checked batch script by its path")
-    submit.add_argument("script", type=Path, help="the local, checked copy")
-    submit.add_argument("--remote-path", required=True, help="the same script on the machine")
-    submit.add_argument("--operator-informed", action="store_true",
-                        help="the operator was told what the health check printed")
-    submit.add_argument("--check-only", action="store_true", help="check and do not submit")
+    remote_route.add_submit_arguments(submit)
     args = parser.parse_args()
     try:
         return {"run": do_run, "put": do_put, "get": do_get, "job": do_job,
